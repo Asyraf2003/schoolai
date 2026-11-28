@@ -16,6 +16,16 @@ their existing ignored .env.production. Verify cPanel backup/database before upl
 
 # UI/UX Engineering — Current State and Progress Ledger
 
+## Testimonials inward rainbow glow — 2026-11-28
+
+FACT: main `b54da2c5` used narrow side gradients. The local working copy used a masked rainbow outline.
+OWNER DECISION / BLUEPRINT: the Testimonials sides wash inward on hover or tap, fading toward a clear center. One CSS treatment covers all six width tiers and ID/EN/AR. The decorative layer sits behind the content and uses the existing hover/tap state, reduced-motion fallback, and forced-colors fallback.
+EXECUTION: widened the radial gradient layers from 12% to 23% (clamped to 2.5–7.5rem), adjusted overlap and tint, and made the browser regression test hover a fully visible card.
+PROOF: `git diff --check`, `npm run check:structure` (281 files), `npm run build`, and `php artisan test --compact` (273 passed, 1 opt-in skip) passed. Chromium 158 on Arch Linux passed all 3 Testimonials browser tests using avatar fixtures. The layout test covered 14 widths per locale plus four switch-back profiles, along with hover, keyboard, increased text size, and reduced motion. Tap lifecycle and no-JS content passed.
+STATUS: implementation and Chromium proof PASS. Full release certification is `BLOCKED_BY_MISSING_EVIDENCE` for Safari/WebKit parity, production performance, and owner visual review.
+NEXT VALID STEP: owner reviews the glow on the published source.
+
+
 ## Header Beranda path parity, Pendidikan items (TK/SD/Kursus Bahasa/Tahfidzh) & 3-row desktop grid — 2026-11-28
 
 FACT: `SiteNavbarMenuPresenter` forced `Beranda` (`home` route pattern) to `#` instead of matching `logoHref` (`#beranda` on `/`, `route('home')` on subpages). `Pendidikan` dropdown still listed `Visi & Misi`, `Nilai QIII`, `Program Unggulan`, and `.site-header__links` used `repeat(4, minmax(0, 1fr))` unconditionally rather than a 3-row multi-column desktop grid matching the `3:2` media height.

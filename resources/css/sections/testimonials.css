@@ -107,34 +107,34 @@
     .testimonials__lighting::before, .testimonials__lighting::after {
         position: absolute;
         inset-block: -12%;
-        inline-size: clamp(2rem, 12%, 4rem);
+        inline-size: clamp(2.5rem, 23%, 7.5rem);
         content: "";
         animation: var(--testimonials-light-animation, none) 1.1s ease-in-out infinite alternate;
     }
     .testimonials__lighting::before {
         left: 0;
         background:
-            radial-gradient(ellipse 100% 28% at 0% 15%, #739dfcb0, transparent),
-            radial-gradient(ellipse 100% 28% at 0% 48%, #ee796aab, transparent),
-            radial-gradient(ellipse 100% 30% at 0% 82%, #69c991b0, transparent);
+            radial-gradient(ellipse 100% 40% at 0% 12%, #739dfcbb, #739dfc80 32%, transparent),
+            radial-gradient(ellipse 100% 41% at 0% 48%, #ee796ab3, #ee796a70 32%, transparent),
+            radial-gradient(ellipse 100% 43% at 0% 85%, #69c991b3, #69c99170 32%, transparent);
     }
     .testimonials__lighting::after {
         right: 0;
         background:
-            radial-gradient(ellipse 100% 28% at 100% 15%, #a777f3ab, transparent),
-            radial-gradient(ellipse 100% 28% at 100% 49%, #f5ca5cb0, transparent),
-            radial-gradient(ellipse 100% 30% at 100% 83%, #65a1f5b0, transparent),
-            radial-gradient(ellipse 96% 20% at 100% 71%, #69d4e875, transparent);
+            radial-gradient(ellipse 100% 40% at 100% 12%, #a777f3b3, #a777f375 32%, transparent),
+            radial-gradient(ellipse 100% 41% at 100% 47%, #f5ca5cbb, #f5ca5c75 32%, transparent),
+            radial-gradient(ellipse 100% 43% at 100% 86%, #65a1f5b3, #65a1f575 32%, transparent),
+            radial-gradient(ellipse 100% 26% at 100% 68%, #69d4e880, transparent);
         animation-direction: alternate-reverse;
     }
     [data-testimonial-lit] .testimonials__lighting {
         --testimonials-light-animation: testimonial-light-drift;
-        opacity: .66;
+        opacity: .88;
     }
     @media (hover: hover) and (pointer: fine) {
         .testimonials__card:hover .testimonials__lighting {
             --testimonials-light-animation: testimonial-light-drift;
-            opacity: .66;
+            opacity: .88;
         }
     }
 }

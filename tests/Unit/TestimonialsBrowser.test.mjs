@@ -115,24 +115,32 @@ for (const engine of engines) {
             await openSection(page);
             const heading = page.locator('#testimonials-title');
             assert.ok((await page.locator('[data-testimonials]').ariaSnapshot()).includes(await heading.textContent()));
-            const card = page.locator(testimonial).nth(1);
+            const row = page.locator('[data-testimonials-row]').first();
+            await row.focus();
+            const index = await row.locator(testimonial).evaluateAll(cards => cards.findIndex(card => {
+                const box = card.getBoundingClientRect();
+                const rail = card.closest('[data-testimonials-row]').getBoundingClientRect();
+                return box.left >= rail.left && box.right <= rail.right;
+            }));
+            assert.ok(index >= 0, 'a full card is visible on the paused rail');
+            const card = row.locator(testimonial).nth(index);
             const idle = await lighting(card);
             assert.equal(idle.opacity, 0);
             assert.equal(idle.animation, 'none');
             assert.equal(idle.background, 'rgb(255, 255, 255)');
-            const cardBox = await card.boundingBox();
-            await page.mouse.move(cardBox.x + cardBox.width / 2, cardBox.y + 9);
-            await page.waitForFunction(() => Number(getComputedStyle(document.querySelectorAll('.testimonials__lighting')[1]).opacity) > .64);
+            await card.hover({ timeout: 8000 });
+            const light = await card.locator('.testimonials__lighting').elementHandle();
+            await page.waitForFunction(light => Number(getComputedStyle(light).opacity) > .84, light, { timeout: 3000 });
             const hover = await lighting(card);
             assert.equal(hover.animation, 'testimonial-light-drift');
             assert.equal(hover.clip, 'hidden');
-            assert.ok(hover.rim <= hover.width * .13, 'the tint is confined to each side');
+            assert.ok(hover.rim >= hover.width * .19 && hover.rim <= hover.width * .25, 'the glow spreads into each side and leaves the center clear');
             assert.ok(Math.abs(hover.width - idle.width) < .5 && Math.abs(hover.height - idle.height) < .5
                 && hover.border === idle.border);
             assert.notEqual(hover.left, hover.right);
             await shot(page, `${engine}-hover`);
             assert.notEqual((await lighting(card)).left, hover.left);
-            await page.mouse.click(cardBox.x + cardBox.width / 2, cardBox.y + 9);
+            await card.click();
             assert.equal(new URL(page.url()).pathname, '/');
             await page.emulateMedia({ reducedMotion: 'reduce' });
             await openSection(page);
