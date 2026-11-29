@@ -70,7 +70,7 @@ final class SiteNavbarMenuPresenter
         unset($item);
 
         foreach ($menuItems as &$item) {
-            if (($item['type'] ?? null) === 'language') {
+            if (($item['type'] ?? null) === 'language' || $item['href'] === $homeAnchor('#kontak')) {
                 continue;
             }
 
