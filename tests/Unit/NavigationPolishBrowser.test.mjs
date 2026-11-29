@@ -37,7 +37,6 @@ for (const engine of engines) {
                         color: getComputedStyle(link).color,
                         weight: getComputedStyle(link).fontWeight,
                         underline: getComputedStyle(link.querySelector('[data-menu-label]')).borderBlockEndColor,
-                        underlineWidth: getComputedStyle(link.querySelector('[data-menu-label]')).borderBlockEndWidth,
                         surface: link.closest('[data-header]').dataset.surface,
                         last: !link.parentElement.nextElementSibling,
                         arrow: !!link.querySelector('svg'),
@@ -46,10 +45,9 @@ for (const engine of engines) {
                     }));
                     assert.equal(cta.href, '/ppdb');
                     assert.equal(cta.background, 'rgba(0, 0, 0, 0)');
-                    assert.equal(cta.color, cta.surface === 'light' ? 'rgb(148, 98, 0)' : 'rgb(247, 178, 75)');
-                    assert.equal(cta.weight, '700');
-                    assert.equal(cta.underline, 'rgb(17, 17, 17)');
-                    assert.equal(cta.underlineWidth, '2px');
+                    assert.equal(cta.color, cta.surface === 'light' ? 'rgb(180, 35, 45)' : 'rgb(255, 133, 138)');
+                    assert.equal(cta.weight, desktop ? '600' : '400');
+                    assert.equal(cta.underline, desktop ? 'rgba(0, 0, 0, 0)' : cta.color);
                     assert.ok(cta.last && cta.fits && !cta.arrow);
                     const trigger = page.locator('[data-panel] > summary').first();
                     const font = await trigger.evaluate(element => getComputedStyle(element).fontFamily);
@@ -71,6 +69,19 @@ for (const engine of engines) {
                     assert.equal(opened.surface, 'light');
                     assert.equal(opened.color, 'rgb(17, 17, 17)');
                     assert.match(opened.background, /rgb\(255, 255, 255\)/);
+                    await page.keyboard.press('Tab');
+                    await admission.focus();
+                    await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('[data-header]'), '::after').opacity) === 1);
+                    const wash = await page.locator('[data-header]').evaluate(header => ({
+                        mask: getComputedStyle(header, '::after').maskImage || getComputedStyle(header, '::after').webkitMaskImage,
+                        direction: getComputedStyle(header).getPropertyValue('--admission-fade').trim(),
+                        pointer: getComputedStyle(header, '::after').pointerEvents,
+                    }));
+                    assert.equal(wash.direction, desktop ? (language === 'ar' ? 'to right' : 'to left') : 'to top');
+                    assert.match(wash.mask, /linear-gradient/);
+                    assert.equal(wash.pointer, 'none');
+                    await trigger.focus();
+                    await page.waitForFunction(() => Number(getComputedStyle(document.querySelector('[data-header]'), '::after').opacity) === 0);
                     if (width >= 768) assert.equal(await image.evaluate(img => img.complete && img.naturalWidth > 0 && img.parentElement.dataset.ready === 'true'), true);
                     const alignment = await trigger.evaluate(summary => {
                         const textBox = summary.querySelector('.menu-roll').getBoundingClientRect();

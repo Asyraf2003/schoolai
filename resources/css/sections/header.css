@@ -164,14 +164,27 @@ html[data-landing-menu-open] { overflow: hidden; }
     .site-header__links small { font-size: .75rem; }
 }
 
-/* Admission stays a normal menu item, with a permanent label underline. */
-.site-header__items > li > a.site-header__admission {
-    color: #f7b24b; font-weight: 700;
-}
-.site-header[data-surface="light"] .site-header__items > li > a.site-header__admission { color: #946200; }
-.site-header__items > li > a.site-header__admission [data-menu-label] {
-    border-block-end: 2px solid #111; padding-block-end: .25em;
-}
-@media (forced-colors: active) {
-    .site-header__items > li > a.site-header__admission [data-menu-label] { border-block-end-color: LinkText; }
+/* Admission: normal link, with a decorative paper wash on the white header only. */
+.site-header__items > li > a.site-header__admission { color: #ff858a; }
+.site-header[data-surface="light"] .site-header__items > li > a.site-header__admission { color: #b4232d; }
+@supports selector(:has(*)) {
+    .site-header[data-enhanced][data-surface="light"] { --admission-fade: to left; }
+    [dir="rtl"] .site-header[data-enhanced][data-surface="light"] { --admission-fade: to right; }
+    .site-header[data-enhanced][data-surface="light"][data-mode="compact"] { --admission-fade: to top; }
+    .site-header[data-enhanced][data-surface="light"]::after {
+        content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22520%22%20height%3D%22120%22%20viewBox%3D%220%200%20520%20120%22%20fill%3D%22none%22%20stroke%3D%22%23736b61%22%20stroke-width%3D%221.1%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22grain%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.65%22%20numOctaves%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M0%200h520v120H0z%22%20fill%3D%22%2388796a%22%20stroke%3D%22none%22%20opacity%3D%22.055%22%20filter%3D%22url(%23grain)%22%2F%3E%3Cg%20opacity%3D%22.28%22%3E%3Cg%20transform%3D%22translate(20%2017)%20rotate(-11%2034%2036)%22%3E%3Cpath%20d%3D%22M0%2012q17-9%2034%200q16-9%2034-2v49q-18-6-34%203q-17-9-34-2z%20M34%2012v50%20M5%2020l24-2%20M5%2027l24-1%20M5%2034h24%20M40%2019l23-2%20M40%2026l23-2%20M40%2033l23-2%20M-3%2012l2%2051%2035%203%2037-5V8%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(135%2048)%20rotate(24)%22%3E%3Cpath%20d%3D%22M0%203h67l12%206-12%206H0z%20M9%203v12%20M66%203v12%20M72%206v6%20M3%208h62%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(259%2023)%20rotate(-8%2036%2030)%22%3E%3Cpath%20d%3D%22M0%2025%2036%203l36%2022H0z%20M5%2027h62v34H5z%20M13%2030v28%20M25%2030v28%20M36%2030v28%20M47%2030v28%20M59%2030v28%20M-5%2064h82%20M-4%2023%2036%200l40%2023%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(395%2015)%22%3E%3Cpath%20d%3D%22m0%2019%2010-18%209%2018%2020%203-15%2013%204%2020-18-10-18%2010%204-20-15-13z%20M59%2012l6-10%205%2010%2012%202-9%207%202%2012-10-6-11%206%203-12-10-7z%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M12%20105q50-7%2098-2%20M162%2012q29-4%2065%200%20M349%20103q42-7%2078-2%20M472%2077l32%2011%20M470%2083l30%2010%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), linear-gradient(125deg, #ffd1d8, #ffe2b7 23%, #fff1b8 40%, #ccebdc 58%, #d4defa 78%, #ead2f2);
+        background-size: auto 120px, 100% 100%;
+        background-color: #faf7ef;
+        -webkit-mask-image: linear-gradient(var(--admission-fade), #000 0%, #000b 25%, transparent 88%);
+        mask-image: linear-gradient(var(--admission-fade), #000 0%, #000b 25%, transparent 88%);
+        opacity: 0;
+    }
+    .site-header[data-enhanced][data-surface="light"]:not([data-language-open="true"]):has(.site-header__admission:focus-visible)::after { opacity: 1; }
+    @media (hover: hover) and (pointer: fine) {
+        .site-header[data-enhanced][data-surface="light"]:not([data-language-open="true"]):has(.site-header__admission:hover)::after { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .site-header[data-enhanced][data-surface="light"]::after { transition: opacity 350ms ease; }
+    }
 }

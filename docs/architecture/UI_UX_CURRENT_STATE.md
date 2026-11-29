@@ -16,6 +16,13 @@ their existing ignored .env.production. Verify cPanel backup/database before upl
 
 # UI/UX Engineering — Current State and Progress Ledger
 
+## PPDB paper and rainbow hover — 2026-11-29
+
+OWNER DECISION: [Issue #125](https://github.com/Asyraf2003/schoolai/issues/125) selects Paper & Pencil with a rainbow wash strongest near PPDB, fading toward the logo. Supersedes the permanent underline/bold treatment: ordinary menu link, red text only, still last. White header only, inline decorative pencil sketch and paper grain, CSS mask mirrored in RTL (bottom-to-top in compact mode), opacity transition on hover/focus-visible; reduced motion is static, touch follows the existing link. No new requests, JS, dependencies or layout changes.
+
+PROOF / STATUS: source and navigation regression assertions updated; runtime/build/PHP/visual proof pending (`BLOCKED_BY_MISSING_EVIDENCE`). Owner requests merge for visual review. Rollback: revert the scoped PR.
+
+
 ## PPDB minimal menu correction — 2026-11-29
 
 OWNER DECISION: [Issue #123](https://github.com/Asyraf2003/schoolai/issues/123) supersedes the previous PPDB pill treatment. PPDB is the last menu item after language; bold yellow text, persistent black underline, transparent background, no arrow. Gold is darker on the white surface for text contrast. Existing responsive/RTL menu layout, route, localization and motion remain unchanged.
