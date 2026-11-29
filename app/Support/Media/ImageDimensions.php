@@ -21,8 +21,8 @@ final class ImageDimensions
             return null;
         }
 
-        $width = (int) ($dimensions[0] ?? 0);
-        $height = (int) ($dimensions[1] ?? 0);
+        $width = (int) $dimensions[0];
+        $height = (int) $dimensions[1];
 
         if ($width < 1 || $height < 1) {
             return null;
