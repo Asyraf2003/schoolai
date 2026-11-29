@@ -39,7 +39,7 @@ it('links the header to home like the logo plus gallery articles PPDB and login'
         $items = $navigation['menuItems'];
         expect($navigation['logoHref'])->toBe($expectedHomeHref);
 
-        foreach ($items as $item) {
+        foreach ($items as $index => $item) {
             if (($item['type'] ?? null) === 'language') {
                 continue;
             }
@@ -57,6 +57,8 @@ it('links the header to home like the logo plus gallery articles PPDB and login'
                 foreach ($item['mega']['links'] ?? [] as $link) {
                     expect($link['href'])->toBe(route('galeri'));
                 }
+            } elseif ($index === 4) {
+                expect($item['href'])->toBe($pageUrl === route('home') ? '#kontak' : route('home').'#kontak');
             } else {
                 expect($item['href'])->toBe('#');
                 foreach ($item['mega']['links'] ?? [] as $link) {
@@ -69,6 +71,20 @@ it('links the header to home like the logo plus gallery articles PPDB and login'
             ->toBe(['TK', 'SD', 'Kursus Bahasa', 'Tahfidzh']);
     }
 });
+
+it('renders the Contact anchor on the home and public subpage headers', function (string $locale): void {
+    foreach (['home', 'galeri', 'artikel', 'ppdb'] as $routeName) {
+        $response = $this->withSession(['locale' => $locale])->get(route($routeName))->assertOk();
+        $href = $routeName === 'home' ? '#kontak' : route('home').'#kontak';
+        $document = new DOMDocument;
+        @$document->loadHTML($response->getContent());
+        $dom = new DOMXPath($document);
+        expect($dom->query('//header[@data-header]//a[@href="'.$href.'"]')->length)->toBe(1);
+        if ($routeName === 'home') {
+            expect($dom->query('//footer[@id="kontak"]')->length)->toBe(1);
+        }
+    }
+})->with(['id', 'en', 'ar']);
 
 it('redirects an authenticated visitor through the login entry to their dashboard', function (AccountRole $role, string $destination): void {
     $account = portalAccount($role);
