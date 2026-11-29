@@ -35,16 +35,22 @@ for (const engine of engines) {
                     const cta = await admission.evaluate(link => ({
                         background: getComputedStyle(link).backgroundColor,
                         color: getComputedStyle(link).color,
-                        radius: parseFloat(getComputedStyle(link).borderStartStartRadius),
-                        arrow: getComputedStyle(link.querySelector('svg')).transform,
+                        weight: getComputedStyle(link).fontWeight,
+                        underline: getComputedStyle(link.querySelector('[data-menu-label]')).borderBlockEndColor,
+                        underlineWidth: getComputedStyle(link.querySelector('[data-menu-label]')).borderBlockEndWidth,
+                        surface: link.closest('[data-header]').dataset.surface,
+                        last: !link.parentElement.nextElementSibling,
+                        arrow: !!link.querySelector('svg'),
                         href: new URL(link.href).pathname,
                         fits: link.getBoundingClientRect().left >= 0 && link.getBoundingClientRect().right <= innerWidth,
                     }));
                     assert.equal(cta.href, '/ppdb');
-                    assert.equal(cta.background, 'rgb(247, 178, 75)');
-                    assert.equal(cta.color, 'rgb(33, 23, 8)');
-                    assert.ok(cta.radius >= 20 && cta.fits);
-                    assert.equal(cta.arrow, language === 'ar' ? 'matrix(-1, 0, 0, 1, 0, 0)' : 'none');
+                    assert.equal(cta.background, 'rgba(0, 0, 0, 0)');
+                    assert.equal(cta.color, cta.surface === 'light' ? 'rgb(148, 98, 0)' : 'rgb(247, 178, 75)');
+                    assert.equal(cta.weight, '700');
+                    assert.equal(cta.underline, 'rgb(17, 17, 17)');
+                    assert.equal(cta.underlineWidth, '2px');
+                    assert.ok(cta.last && cta.fits && !cta.arrow);
                     const trigger = page.locator('[data-panel] > summary').first();
                     const font = await trigger.evaluate(element => getComputedStyle(element).fontFamily);
                     assert.match(font, language === 'ar' ? /Cairo/ : /Inter/);

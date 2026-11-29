@@ -61,9 +61,6 @@
                         @else
                             <a href="{{ $item['href'] }}" @if (($item['type'] ?? null) === 'ppdb') class="site-header__admission" @endif @if ($item['is_active']) aria-current="page" @endif>
                                 <span data-menu-label>{{ $item['label'] }}</span>
-                                @if (($item['type'] ?? null) === 'ppdb')
-                                    <svg class="site-header__admission-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10m-4-4 4 4-4 4"/></svg>
-                                @endif
                             </a>
                         @endif
                     </li>

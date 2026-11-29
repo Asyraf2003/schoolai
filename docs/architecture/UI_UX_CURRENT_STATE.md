@@ -16,6 +16,13 @@ their existing ignored .env.production. Verify cPanel backup/database before upl
 
 # UI/UX Engineering — Current State and Progress Ledger
 
+## PPDB minimal menu correction — 2026-11-29
+
+OWNER DECISION: [Issue #123](https://github.com/Asyraf2003/schoolai/issues/123) supersedes the previous PPDB pill treatment. PPDB is the last menu item after language; bold yellow text, persistent black underline, transparent background, no arrow. Gold is darker on the white surface for text contrast. Existing responsive/RTL menu layout, route, localization and motion remain unchanged.
+
+PROOF / STATUS: source and focused regression assertions updated; runtime/build/PHP verification pending (`BLOCKED_BY_MISSING_EVIDENCE`). Rollback: revert correction PR.
+
+
 ## PPDB menu CTA — 2026-11-29
 
 FACT / OWNER GOAL: PPDB was a plain navigation link alongside other links. Owner requested a more prominent menu treatment.
