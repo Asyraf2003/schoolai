@@ -8,11 +8,12 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Laravel\Socialite\Facades\Socialite;
+use Symfony\Component\HttpFoundation\RedirectResponse as SymfonyRedirectResponse;
 use Throwable;
 
 trait AuthenticatesGoogleUsers
 {
-    public function redirect(Request $request): \Symfony\Component\HttpFoundation\RedirectResponse
+    public function redirect(Request $request): SymfonyRedirectResponse
     {
         $request->session()->put('google_login_role', AccountRole::Admin->value);
         $request->session()->put('google_login_popup', $request->boolean('popup'));
@@ -21,7 +22,7 @@ trait AuthenticatesGoogleUsers
         return Socialite::driver('google')->redirect();
     }
 
-    public function redirectGuru(Request $request): \Symfony\Component\HttpFoundation\RedirectResponse
+    public function redirectGuru(Request $request): SymfonyRedirectResponse
     {
         $request->session()->put('google_login_role', AccountRole::Guru->value);
         $request->session()->put('google_login_popup', $request->boolean('popup'));
