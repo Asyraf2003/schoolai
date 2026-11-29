@@ -71,7 +71,9 @@ for (const engine of engines) for (const mobile of [false, true]) test(
                 let translate;
                 if (mobile) {
                     await page.waitForFunction(() => !document.querySelector('[data-testimonial-pending]'));
-                    translate = wall.locator('[data-testimonial-card]:not([hidden]):not([inert]) [data-testimonial-translate]:visible').first();
+                    const index = await wall.locator('[data-testimonial-card]').evaluateAll(cards => cards.findIndex(card => !card.hidden && !card.inert && !!card.querySelector('[data-testimonial-translate]')?.getClientRects().length));
+                    assert.ok(index >= 0);
+                    translate = wall.locator('[data-testimonial-card]').nth(index).locator('[data-testimonial-translate]');
                 } else {
                     await row.focus();
                     const index = await row.locator('[data-testimonial-card]').evaluateAll(cards => cards.findIndex(card => {
