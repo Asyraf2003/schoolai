@@ -38,7 +38,7 @@ for (const engine of engines) test(`Testimonials translate inline until refresh 
             assert.equal(await quote.textContent(), translated);
             assert.equal(await quote.getAttribute('dir'), language === 'ar' ? 'rtl' : 'ltr');
             assert.equal(await translate.isVisible(), false);
-            assert.ok(await quote.evaluate(element => element === document.activeElement));
+            assert.equal(await quote.evaluate(element => element === document.activeElement), action === 'keyboard');
             assert.equal(await page.locator(`[data-testimonial-quote][lang="${language}"]`).count(), 1);
             assert.equal(await first.locator('[data-testimonial-link]').count(), 1);
 
@@ -49,3 +49,61 @@ for (const engine of engines) test(`Testimonials translate inline until refresh 
         assert.deepEqual(runtime.errors, []);
     } finally { await runtime.close(); }
 });
+
+for (const engine of engines) for (const mobile of [false, true]) test(
+    `Testimonials resume after pointer translation in ${engine} (${mobile ? 'rotation' : 'loop'})`,
+    { skip: !enabled }, async () => {
+        const runtime = await session(engine, mobile
+            ? { hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } }
+            : { viewport: { width: 1440, height: 900 } });
+        const { page } = runtime;
+        const wall = page.locator('[data-testimonials-wall]');
+        const row = page.locator('[data-testimonials-row]').first();
+        const track = row.locator('[data-testimonials-track]');
+        const activeCards = () => wall.evaluate(board => [...board.querySelectorAll('[data-testimonial-card]')]
+            .flatMap((card, index) => !card.hidden && !card.inert ? [index] : []));
+        try {
+            for (const language of ['en', 'ar']) {
+                await locale(page, language);
+                await wall.evaluate(board => scrollTo(0, scrollY + board.getBoundingClientRect().top - 196));
+                await page.waitForFunction(mode => document.querySelector('[data-testimonials-wall]').dataset.testimonialsMode === mode,
+                    mobile ? 'rotation' : 'loop');
+                let translate;
+                if (mobile) {
+                    await page.waitForFunction(() => !document.querySelector('[data-testimonial-pending]'));
+                    translate = wall.locator('[data-testimonial-card]:not([hidden]):not([inert]) [data-testimonial-translate]:visible').first();
+                } else {
+                    await row.focus();
+                    const index = await row.locator('[data-testimonial-card]').evaluateAll(cards => cards.findIndex(card => {
+                        const box = card.getBoundingClientRect();
+                        const rail = card.closest('[data-testimonials-row]').getBoundingClientRect();
+                        return box.left >= rail.left && box.right <= rail.right;
+                    }));
+                    assert.ok(index >= 0);
+                    translate = row.locator('[data-testimonial-card]').nth(index).locator('[data-testimonial-translate]');
+                }
+                const translated = await translate.getAttribute('data-testimonial-translate');
+                await translate.focus();
+                const quote = translate.locator('..').locator('[data-testimonial-quote]');
+                if (mobile) await translate.tap();
+                else await translate.click();
+                assert.equal(await quote.textContent(), translated);
+                assert.equal(await translate.isVisible(), false);
+                assert.equal(await wall.evaluate(board => board.matches(':focus-within')), false);
+                if (mobile) {
+                    const before = await activeCards();
+                    await page.waitForFunction(previous => {
+                        const cards = [...document.querySelectorAll('[data-testimonial-card]')];
+                        return cards.some((card, index) => !card.hidden && !card.inert && !previous.includes(index));
+                    }, before, { timeout: 12000 });
+                } else {
+                    await page.mouse.move(0, 0);
+                    const before = await track.evaluate(element => element.style.transform);
+                    await page.waitForFunction(previous => document.querySelector('[data-testimonials-track]').style.transform !== previous,
+                        before, { timeout: 5000 });
+                }
+            }
+            assert.deepEqual(runtime.errors, []);
+        } finally { await runtime.close(); }
+    },
+);

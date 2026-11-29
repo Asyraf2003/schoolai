@@ -16,6 +16,15 @@ their existing ignored .env.production. Verify cPanel backup/database before upl
 
 # UI/UX Engineering — Current State and Progress Ledger
 
+## Testimonials translation motion — 2026-11-29
+
+FACT: On EN/AR inline translation, `testimonials.js` unconditionally focused the translated quote. Desktop loop pauses on `:focus-within`; phone rotation clears its timers on focus-in and re-arms on focus-out.
+
+DECISION: [Issue #119](https://github.com/Asyraf2003/schoolai/issues/119). Pointer activation releases focus before hiding the translation button; keyboard/assistive activation keeps focus on the translated quote. Existing hover, drag, reduced-motion, source navigation and locale behavior remain owned by the existing controllers.
+
+PROOF / STATUS: regression coverage added for pointer versus keyboard and EN/AR desktop/phone motion. Full build, PHP suite and Chromium/WebKit PR checks remain `BLOCKED_BY_MISSING_EVIDENCE` until executed; do not treat source review as runtime proof.
+
+
 ## Avatar Testimoni — 2026-11-29
 
 Sembilan foto yang cocok dengan nama testimoni tersedia di R2 pada `site/testimonials/`. Tiga testimoni Wali Santri memakai avatar bawaan `cwe-v1.webp`. Kartu yang diulang memakai foto yang sama, termasuk pada ID, EN, dan AR.
