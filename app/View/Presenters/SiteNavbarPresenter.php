@@ -78,7 +78,7 @@ final class SiteNavbarPresenter
                 ? ($logo['href'] ?? '#beranda')
                 : route('home'),
             'logoLabel' => $logoLabel,
-            'showCta' => ! empty($siteNavbar['cta']),
+            'showCta' => false,
             'languageModalTitle' => $this->translator->get(
                 'shared.navbar.language_modal.title'
             ),

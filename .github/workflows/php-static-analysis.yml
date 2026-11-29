@@ -1,0 +1,29 @@
+name: PHP static analysis
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'database/**'
+      - 'phpstan.neon'
+      - 'composer.json'
+      - 'composer.lock'
+      - '.github/workflows/php-static-analysis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  larastan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: mbstring, fileinfo, pdo_sqlite, gd
+          coverage: none
+          tools: composer:v2
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: cp .env.example .env && php artisan key:generate --no-interaction
+      - run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+      - run: vendor/bin/pint --test

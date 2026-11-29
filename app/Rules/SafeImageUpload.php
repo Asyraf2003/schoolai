@@ -33,7 +33,7 @@ final class SafeImageUpload implements ValidationRule
 
         $image = @getimagesize($path);
 
-        if (! is_array($image) || ! isset($image[0], $image[1], $image[2])) {
+        if ($image === false) {
             $fail('Isi file bukan gambar raster yang valid.');
 
             return;

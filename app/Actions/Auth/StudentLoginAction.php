@@ -28,18 +28,18 @@ final class StudentLoginAction
     {
         $key = $this->limiterKey($request, $studentId);
 
-        if (RateLimiter::tooManyAttempts($key, self::MAX_ATTEMPTS)) {
+        if ($this->attemptsExhausted($key)) {
             return $this->result(false, true, RateLimiter::availableIn($key));
         }
 
         $normalized = AccountIdentity::studentId($studentId);
         $user = User::query()->where('student_id_normalized', $normalized)->first();
-        $hash = $user?->password ?? $this->dummyHash();
+        $hash = $user->password ?? $this->dummyHash();
         $validPassword = Hash::check($password, $hash);
 
         if (! $validPassword || ! $user?->isMurid() || $user->isDisabled()) {
             RateLimiter::hit($key, self::DECAY_SECONDS);
-            $locked = RateLimiter::tooManyAttempts($key, self::MAX_ATTEMPTS);
+            $locked = $this->attemptsExhausted($key);
             $this->auditLogger->record(
                 'auth.murid.login_failed',
                 metadata: ['reason' => 'credentials_unavailable'],
@@ -75,6 +75,12 @@ final class StudentLoginAction
         $source = hash_hmac('sha256', (string) $request->ip(), $key);
 
         return 'student-login:'.$identity.':'.$source;
+    }
+
+    /** @phpstan-impure */
+    private function attemptsExhausted(string $key): bool
+    {
+        return RateLimiter::tooManyAttempts($key, self::MAX_ATTEMPTS);
     }
 
     private function dummyHash(): string

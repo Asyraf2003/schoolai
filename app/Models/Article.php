@@ -12,6 +12,17 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Str;
 
+/**
+ * @property string|null $title_id
+ * @property string|null $title_en
+ * @property string|null $title_ar
+ * @property string|null $description_id
+ * @property string|null $description_en
+ * @property string|null $description_ar
+ * @property string|null $content_id
+ * @property string|null $content_en
+ * @property string|null $content_ar
+ */
 final class Article extends Model
 {
     use AuditsAdminChanges, ResolvesLocalizedContent, SoftDeletes;

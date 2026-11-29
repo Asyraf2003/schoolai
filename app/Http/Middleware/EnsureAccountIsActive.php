@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\User;
 use App\Services\ActiveSessionManager;
 use Closure;
 use Illuminate\Http\Request;
@@ -25,11 +24,11 @@ final class EnsureAccountIsActive
         }
 
         $route = match (true) {
-            $user instanceof User && $user->isGuru() => 'guru.login',
-            $user instanceof User && $user->isMurid() => 'murid.login',
+            $user->isGuru() => 'guru.login',
+            $user->isMurid() => 'murid.login',
             default => 'login',
         };
-        $errorKey = $user instanceof User && $user->isMurid()
+        $errorKey = $user->isMurid()
             ? 'credentials'
             : 'email';
 

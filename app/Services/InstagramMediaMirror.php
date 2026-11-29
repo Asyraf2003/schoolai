@@ -44,7 +44,7 @@ class InstagramMediaMirror
                 ])->get($url);
 
                 if (in_array($response->status(), [301, 302, 303, 307, 308], true)) {
-                    $url = $response->header('Location') ?? '';
+                    $url = $response->header('Location');
 
                     continue;
                 }
@@ -62,7 +62,8 @@ class InstagramMediaMirror
                     throw new RuntimeException('Instagram CDN returned an unsupported media type.');
                 }
 
-                if ((fstat($stream)['size'] ?? 0) < 1 || (fstat($stream)['size'] ?? 0) > $maxBytes) {
+                $stat = fstat($stream);
+                if ($stat === false || $stat['size'] < 1 || $stat['size'] > $maxBytes) {
                     throw new RuntimeException('Instagram CDN returned an empty or oversized media file.');
                 }
 
