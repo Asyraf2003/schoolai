@@ -143,11 +143,13 @@ final class AccountManager
 
     private function activeAdminCount(): int
     {
-        return User::query()
+        // Materialize the selected rows so the transaction retains row locks.
+        $lockedIds = User::query()
             ->where('role', AccountRole::Admin->value)
             ->whereNull('disabled_at')
             ->lockForUpdate()
-            ->get(['id'])
-            ->count();
+            ->pluck('id')->all();
+
+        return count($lockedIds);
     }
 }
