@@ -30,6 +30,21 @@ for (const engine of engines) {
                     if (width >= 768) await page.waitForFunction(() => [...document.querySelectorAll('.site-header__media')].every(frame => frame.dataset.mediaState === 'ready'));
                     if (!desktop) await page.locator('[data-menu-toggle]').click();
                     await rollSettled(page);
+                    const admission = page.locator('.site-header__admission');
+                    assert.equal(await admission.count(), 1);
+                    const cta = await admission.evaluate(link => ({
+                        background: getComputedStyle(link).backgroundColor,
+                        color: getComputedStyle(link).color,
+                        radius: parseFloat(getComputedStyle(link).borderStartStartRadius),
+                        arrow: getComputedStyle(link.querySelector('svg')).transform,
+                        href: new URL(link.href).pathname,
+                        fits: link.getBoundingClientRect().left >= 0 && link.getBoundingClientRect().right <= innerWidth,
+                    }));
+                    assert.equal(cta.href, '/ppdb');
+                    assert.equal(cta.background, 'rgb(247, 178, 75)');
+                    assert.equal(cta.color, 'rgb(33, 23, 8)');
+                    assert.ok(cta.radius >= 20 && cta.fits);
+                    assert.equal(cta.arrow, language === 'ar' ? 'matrix(-1, 0, 0, 1, 0, 0)' : 'none');
                     const trigger = page.locator('[data-panel] > summary').first();
                     const font = await trigger.evaluate(element => getComputedStyle(element).fontFamily);
                     assert.match(font, language === 'ar' ? /Cairo/ : /Inter/);
