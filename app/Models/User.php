@@ -14,7 +14,10 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Auth;
 
-/** @property AccountRole|null $role */
+/**
+ * @property AccountRole|null $role
+ * @property \Illuminate\Support\Carbon|null $last_login_at
+ */
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden([
     'password',
