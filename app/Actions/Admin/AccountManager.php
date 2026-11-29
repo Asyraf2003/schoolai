@@ -73,7 +73,7 @@ final class AccountManager
             }
 
             $this->auditLogger->record(
-                'account.'.($account->role?->value ?? 'inert').'.updated',
+                'account.'.($account->role->value ?? 'inert').'.updated',
                 actor: $actor,
                 subject: $account,
             );
