@@ -127,6 +127,7 @@
 .site-footer-v2__copyright {
     grid-column: 1 / -1;
     align-self: end;
+    text-align: center;
     padding-block-start: .5rem;
     font-size: .8rem;
 }
