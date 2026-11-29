@@ -37,7 +37,8 @@ trait AuditsAdminChanges
                 true
             )
         ) {
-            static::registerModelEvent('restored',
+            static::registerModelEvent(
+                'restored',
                 fn (self $model) => $model->recordAdminChange(
                     'restored'
                 )
