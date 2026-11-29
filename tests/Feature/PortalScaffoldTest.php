@@ -1,7 +1,6 @@
 <?php
 
 use App\Enums\AccountRole;
-use App\Models\PpdbSetting;
 use App\Models\User;
 use App\Services\ActiveSessionManager;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -46,7 +45,7 @@ it('links the header to home like the logo plus gallery articles PPDB and login'
             }
 
             if (($item['type'] ?? null) === 'ppdb') {
-                expect($item['href'])->toBe(PpdbSetting::sole()->registration_url);
+                expect($item['href'])->toBe(route('ppdb'));
             } elseif (($item['type'] ?? null) === 'login') {
                 expect($item['href'])->toBe(route('portal.login'));
             } elseif (in_array('home', $item['route_patterns'] ?? [], true)) {

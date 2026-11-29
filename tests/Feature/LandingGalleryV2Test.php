@@ -9,7 +9,7 @@ uses(RefreshDatabase::class);
 it('retains testimonial quotes when optional avatars are unavailable', function (): void {
     config(['media.static.testimonials' => []]);
     $response = $this->get(route('home'));
-    $response->assertOk()->assertSee(__('testimonials.rows.0.cards.0.quote'));
+    $response->assertOk()->assertSee(trans('testimonials.rows.0.cards.0.quote', [], 'id'));
     expect($response->viewData('testimonials')['rows'][0][0]['avatar_url'])->toBeNull();
 });
 

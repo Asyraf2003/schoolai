@@ -5,6 +5,10 @@ export function mountTestimonials(root) {
 
     const lifecycle = new AbortController();
     const { signal } = lifecycle;
+    for (const button of root.querySelectorAll('[data-testimonial-translate]')) {
+        button.parentElement.setAttribute('data-testimonial-translate-ready', '');
+        button.hidden = false;
+    }
     const wall = mountTestimonialsWall(root, signal);
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let touchCard;
@@ -24,6 +28,21 @@ export function mountTestimonials(root) {
     root.addEventListener('pointercancel', () => { touchCard = null; }, { signal });
 
     root.addEventListener('click', event => {
+        const translate = event.target.closest('[data-testimonial-translate]');
+        if (translate && !translate.hidden) {
+            clear();
+            const excerpt = translate.parentElement;
+            const quote = excerpt.querySelector('[data-testimonial-quote]');
+            quote.lang = document.documentElement.lang;
+            quote.dir = document.documentElement.dir;
+            quote.firstElementChild.textContent = translate.dataset.testimonialTranslate;
+            quote.tabIndex = -1;
+            excerpt.removeAttribute('data-testimonial-translate-ready');
+            translate.hidden = true;
+            quote.focus({ preventScroll: true });
+            return;
+        }
+
         const card = event.target.closest('[data-testimonial-card]');
         const link = event.target.closest('[data-testimonial-link]');
         // WebKit can label the click following a touch pointer as mouse.
@@ -51,8 +70,16 @@ export function mountTestimonials(root) {
     motion.addEventListener('change', clear, { signal });
 
     return {
-        suspend() { clear(); wall.suspend(); },
-        resume: wall.resume,
+        suspend() {
+            clear();
+            const active = document.activeElement;
+            if (active?.blur && root.contains?.(active)) active.blur();
+            wall.suspend();
+        },
+        resume() {
+            clear();
+            wall.resume();
+        },
         dispose() { clear(); lifecycle.abort(); },
     };
 }

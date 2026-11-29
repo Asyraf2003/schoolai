@@ -39,7 +39,13 @@
                                         </span>
                                     @endif
                                 </header>
-                                <blockquote><p>{{ $card['quote'] }}</p></blockquote>
+                                <div class="testimonials__excerpt">
+                                    <blockquote lang="id" dir="ltr" data-testimonial-quote><p>{{ $card['quote'] }}</p></blockquote>
+                                    @if ($card['translation'] !== null)
+                                        <button type="button" class="testimonials__translate" dir="auto" hidden
+                                                data-testimonial-translate="{{ $card['translation'] }}">{{ __('testimonials.translate') }}</button>
+                                    @endif
+                                </div>
                             </article>
                         @endforeach
                     </div>

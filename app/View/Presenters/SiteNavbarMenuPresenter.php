@@ -2,7 +2,6 @@
 
 namespace App\View\Presenters;
 
-use App\Services\PpdbAccess;
 use App\View\Presenters\Concerns\PreparesNavbarMediaMenus;
 use Illuminate\Contracts\Translation\Translator;
 
@@ -10,7 +9,7 @@ final class SiteNavbarMenuPresenter
 {
     use PreparesNavbarMediaMenus;
 
-    public function __construct(private Translator $translator, private PpdbAccess $ppdb) {}
+    public function __construct(private Translator $translator) {}
 
     /**
      * @param  array<string, mixed>  $siteNavbar
@@ -95,7 +94,7 @@ final class SiteNavbarMenuPresenter
         $ppdbItem = [
             'label' => $this->translator->get('pages.common.nav.ppdb'),
             'type' => 'ppdb',
-            'href' => $this->ppdb->current()->publicRegistrationUrl(),
+            'href' => route('ppdb'),
             'route_patterns' => ['ppdb'],
         ];
         $loginItem = [
@@ -116,7 +115,7 @@ final class SiteNavbarMenuPresenter
             $menuItems,
             $languageIndex === false ? count($menuItems) : $languageIndex,
             0,
-            array_values(array_filter([$ppdbItem, $loginItem], fn (array $item): bool => ! empty($item['href']))),
+            [$ppdbItem, $loginItem],
         );
 
         return $menuItems;

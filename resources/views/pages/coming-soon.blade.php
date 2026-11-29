@@ -4,14 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @php
+        $seoIndexable = $seoIndexable ?? true;
         $seoPage = max(1, request()->integer('page', 1));
-        $seoCanonical = route($pageKey).($seoPage > 1 ? '?page='.$seoPage : '');
+        $seoCanonical = $seoIndexable ? route($pageKey).($seoPage > 1 ? '?page='.$seoPage : '') : null;
     @endphp
     @include('partials.seo-head', [
         'seoTitle' => $pageTitle.' · Al Mustaqbal School',
         'seoDescription' => __('home.meta.description'),
         'seoCanonical' => $seoCanonical,
-        'seoIndexable' => true,
+        'seoIndexable' => $seoIndexable,
         'seoType' => 'website',
         'seoImage' => config('media.static.seo.home_og'),
     ])

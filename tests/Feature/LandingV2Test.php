@@ -26,10 +26,11 @@ it('preserves one opening video and the V2 sections while articles remain separa
     expect($response->viewData('hero')['slides'][0]['is_opening'])->toBeTrue();
 });
 
-it('preserves the admissions campaign for a configured Google Form', function (): void {
+it('opens Admissions Coming Soon from the hero campaign when a Google Form is configured', function (): void {
     PpdbSetting::query()->firstOrFail()->update(['registration_url' => 'https://forms.gle/V2Form']);
     $this->get(route('home'))->assertSee('Begin a Meaningful Learning Journey')
-        ->assertSee('href="https://forms.gle/V2Form"', false)
+        ->assertSee('class="hero__copy-action" href="'.route('ppdb').'"', false)
+        ->assertDontSee('https://forms.gle/V2Form', false)
         ->assertViewHas('hero', fn (array $hero): bool => $hero['slides'][0]['is_ppdb_campaign'] === true);
 });
 

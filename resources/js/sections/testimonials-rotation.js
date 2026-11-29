@@ -129,8 +129,10 @@ export function mountTestimonialsRotation(board, rows, direction, signal) {
         if (!entered) {
             entered = true;
             slots.forEach((slot, index) => queue(() => enter(slot), index * 130));
+            arm();
+            return;
         }
-        arm();
+        arm(600);
     }
 
     function stop() {

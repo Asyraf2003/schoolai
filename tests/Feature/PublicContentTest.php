@@ -38,6 +38,7 @@ it('publishes four original Stories with their own video posters and archives ea
             $this->withSession(['locale' => $locale])->get($article->linkForLocale($locale))->assertOk()
                 ->assertSee(trans('stories.features.'.$index.'.title', [], $locale))
                 ->assertSee($article->contentForLocale($locale), false)
+                ->assertSee('href="'.route('ppdb').'"', false)
                 ->assertSee('poster="'.$article->cover_thumbnail_url.'"', false);
         }
     }

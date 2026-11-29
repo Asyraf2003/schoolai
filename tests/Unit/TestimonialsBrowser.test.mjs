@@ -31,11 +31,11 @@ function inspect() {
             return quote.scrollWidth <= quote.clientWidth + 1 && quote.getBoundingClientRect().bottom <= card.getBoundingClientRect().bottom;
         }),
         overflow: root.scrollWidth > root.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth,
-        links: wall.querySelectorAll('a, button').length,
+        links: wall.querySelectorAll('[data-testimonial-link]').length,
+        translations: wall.querySelectorAll('[data-testimonial-translate]').length,
         tabStops: wall.tabIndex === 0 ? 1 : wall.querySelectorAll('[tabindex="0"]').length,
     };
 }
-const firstCard = page => page.locator(testimonial).first();
 const lighting = card => card.evaluate(e => {
     const light = e.querySelector('.testimonials__lighting');
     const style = getComputedStyle(e);
@@ -58,20 +58,11 @@ async function openSection(page) {
             return box.top < innerHeight && box.bottom > 0 && box.left < rail.right && box.right > rail.left;
         }).every(img => img.complete && img.naturalWidth > 0));
 }
-async function linkFixture(page) {
-    const card = firstCard(page);
-    await card.evaluate((e, href) => {
-        const icon = e.querySelector('.testimonials__source-icon');
-        const link = document.createElement('a');
-        link.className = 'testimonials__link';
-        link.dataset.testimonialLink = '';
-        link.href = href;
-        link.setAttribute('aria-label', 'Open Instagram source for test fixture');
-        link.append(...icon.childNodes);
-        icon.replaceWith(link);
-    }, fixtureURL);
+async function linkFixture(page, card = page.locator(testimonial).first()) {
+    const link = card.locator('[data-testimonial-link]');
+    await link.evaluate((element, href) => { element.href = href; }, fixtureURL);
     await page.route(fixtureURL, route => route.fulfill({ body: '<title>Instagram fixture</title>' }));
-    return card.getByRole('link', { name: 'Open Instagram source for test fixture' });
+    return link;
 }
 for (const engine of engines) {
     test(`Testimonials layout, locale switches, zoom and hover in ${engine}`, { skip: !enabled }, async () => {
@@ -89,7 +80,8 @@ for (const engine of engines) {
                     assert.equal(state.direction, rtl ? 'rtl' : 'ltr');
                     assert.deepEqual(state.counts, state.mode === 'rotation' ? [11, 10] : [7, 7, 7]);
                     assert.ok(state.fits && state.titleFits && state.quotesFit && !state.overflow, JSON.stringify({ language, width, state }));
-                    assert.equal(state.links, 0);
+                    assert.equal(state.links, 21);
+                    assert.equal(state.translations, language === 'id' ? 0 : 21);
                     assert.equal(state.tabStops, width >= 768 ? 3 : 1);
                     if (state.mode === 'loop') {
                         assert.ok(state.cardRatio > 2.4 && state.cardRatio < 2.6);
@@ -140,8 +132,6 @@ for (const engine of engines) {
             assert.notEqual(hover.left, hover.right);
             await shot(page, `${engine}-hover`);
             assert.notEqual((await lighting(card)).left, hover.left);
-            await card.click();
-            assert.equal(new URL(page.url()).pathname, '/');
             await page.emulateMedia({ reducedMotion: 'reduce' });
             await openSection(page);
             await card.hover({ position: { x: idle.width / 2, y: 9 } });
@@ -178,19 +168,15 @@ for (const engine of engines) {
         try {
             await locale(page, 'id');
             await openSection(page);
-            const card = page.locator(`${testimonial}:not([hidden]):not([inert])`).first();
+            const card = page.locator(testimonial).first();
             const startURL = page.url();
-            await card.tap();
-            assert.equal(await card.getAttribute('data-testimonial-lit'), '');
-            await shot(page, `${engine}-touch`);
-            await page.waitForFunction(() => !document.querySelector('[data-testimonial-lit]'));
-            assert.equal(page.url(), startURL);
-            const link = await linkFixture(page);
+            const link = await linkFixture(page, card);
             await link.tap();
             assert.equal(await card.getAttribute('data-testimonial-lit'), '');
             await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
             assert.equal(await card.getAttribute('data-testimonial-lit'), null);
             await page.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+            await shot(page, `${engine}-touch`);
             await page.setViewportSize({ width: 844, height: 390 });
             assert.equal((await page.evaluate(inspect)).mode, 'rotation');
             const before = performance.now();
@@ -207,9 +193,9 @@ for (const engine of engines) {
         const runtime = await session(engine, { javaScriptEnabled: false, viewport: { width: 390, height: 500 } });
         try {
             assert.equal(await runtime.page.locator(`${testimonial} blockquote`).count(), 21);
+            assert.equal(await runtime.page.locator('[data-testimonial-translate]:visible').count(), 0);
             assert.ok((await runtime.page.evaluate(inspect)).quotesFit);
-            await runtime.page.mouse.move(0, 0);
-            await runtime.page.waitForFunction(() => getComputedStyle(document.querySelector('.testimonials__lighting')).opacity === '0');
+            assert.equal(await runtime.page.locator('.testimonials__lighting').first().evaluate(el => getComputedStyle(el).opacity), '0');
         } finally { await runtime.close(); }
     });
 }

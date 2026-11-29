@@ -16,12 +16,13 @@ it('renders localized Login and PPDB links while other navigation links remain p
         ->toContain('dir="'.($locale === 'ar' ? 'rtl' : 'ltr').'"')
         ->toContain($login)
         ->toContain('href="'.route('portal.login').'"')
-        ->toContain('href="'.'https://forms.gle/PublicForm'.'"')
+        ->toContain('href="'.route('ppdb').'"')
+        ->not->toContain('https://forms.gle/PublicForm')
         ->not->toContain('href="'.route('guru.login').'"')
         ->not->toContain('href="'.route('murid.login').'"');
 
     expect(collect($items)->firstWhere('type', 'login')['href'])->toBe(route('portal.login'))
-        ->and(collect($items)->firstWhere('type', 'ppdb')['href'])->toBe('https://forms.gle/PublicForm');
+        ->and(collect($items)->firstWhere('type', 'ppdb')['href'])->toBe(route('ppdb'));
 })->with([
     'Indonesia' => ['id', 'Login'],
     'English' => ['en', 'Login'],
@@ -46,14 +47,17 @@ it('renders localized role choices before the teacher and student forms', functi
     ['ar', 'rtl', 'اختر نوع الحساب', 'المعلم', 'الطالب'],
 ]);
 
-it('redirects the old PPDB route only when a Form is configured', function (): void {
-    $setting = PpdbSetting::query()->firstOrFail();
-    $setting->update(['registration_url' => 'https://forms.gle/PublicForm']);
-    $this->get(route('ppdb'))->assertRedirect('https://forms.gle/PublicForm');
-    $setting->update(['registration_url' => null]);
-    $this->get(route('ppdb'))->assertNotFound();
-    $this->get(route('home'))->assertViewHas('hero', fn ($hero) => $hero['slides'][0]['is_ppdb_campaign'] === false);
-});
+it('renders the localized Admissions Coming Soon page', function (string $locale, string $direction): void {
+    $this->withSession(['locale' => $locale])
+        ->get(route('ppdb'))
+        ->assertOk()
+        ->assertSee('<html lang="'.$locale.'" dir="'.$direction.'">', false)
+        ->assertSee(trans('pages.common.nav.ppdb', [], $locale))
+        ->assertSee('data-coming-soon="ppdb"', false)
+        ->assertSee('data-header', false)
+        ->assertSee('coming-soon-v1.webp', false)
+        ->assertSee('<meta name="robots" content="noindex, nofollow">', false);
+})->with([['id', 'ltr'], ['en', 'ltr'], ['ar', 'rtl']]);
 
 it('renders localized admin, teacher, and student login pages in the correct direction', function (string $locale, string $direction, string $teacher, string $student): void {
     $adminPage = $this->withSession(['locale' => $locale])->get(route('login'));

@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mountTestimonials } from '../../resources/js/sections/testimonials.js';
 
-function fixture(t) {
+function fixture(t, translate) {
     const root = new EventTarget();
     root.querySelector = () => null;
+    root.querySelectorAll = () => translate ? [translate] : [];
     const motion = new EventTarget();
     const document = new EventTarget();
+    document.documentElement = { lang: 'ar', dir: 'rtl' };
     const navigations = [];
     t.mock.timers.enable({ apis: ['setTimeout'] });
     globalThis.document = document;
@@ -20,12 +22,16 @@ function fixture(t) {
         delete globalThis.window;
     });
 
-    function card(link) {
+    function card(link, button) {
         const attributes = new Set();
         const target = {
             setAttribute: name => attributes.add(name),
             removeAttribute: name => attributes.delete(name),
-            closest: selector => selector === '[data-testimonial-card]' ? target : link,
+            closest: selector => ({
+                '[data-testimonial-card]': target,
+                '[data-testimonial-link]': link,
+                '[data-testimonial-translate]': button,
+            })[selector],
         };
         const dispatch = (type, fields) => {
             const event = new Event(type, { cancelable: true });
@@ -44,6 +50,37 @@ function fixture(t) {
 }
 
 const href = 'https://www.instagram.com/p/TEST_FIXTURE/';
+
+test('a translation tap replaces that quote once and focuses it without opening Instagram', t => {
+    let focused = false;
+    const quote = { firstElementChild: { textContent: 'Kutipan asli' }, focus: () => { focused = true; } };
+    const attributes = new Set();
+    const translate = {
+        hidden: true,
+        dataset: { testimonialTranslate: 'النص المترجم' },
+        parentElement: {
+            setAttribute: name => attributes.add(name),
+            removeAttribute: name => attributes.delete(name),
+            querySelector: () => quote,
+        },
+    };
+    const { card, navigations } = fixture(t, translate);
+    assert.equal(translate.hidden, false);
+    assert.equal(attributes.has('data-testimonial-translate-ready'), true);
+
+    const linked = card({ href, isConnected: true }, translate);
+    linked.pointerdown('touch');
+    linked.click();
+    t.mock.timers.tick(700);
+
+    assert.equal(quote.firstElementChild.textContent, 'النص المترجم');
+    assert.equal(quote.lang, 'ar');
+    assert.equal(quote.dir, 'rtl');
+    assert.equal(focused, true);
+    assert.equal(translate.hidden, true);
+    assert.equal(attributes.has('data-testimonial-translate-ready'), false);
+    assert.deepEqual(navigations, []);
+});
 
 test('touch keeps the effect for 700 ms and follows a linked testimonial once', t => {
     const { card, navigations } = fixture(t);
@@ -115,4 +152,21 @@ test('hidden pages, pagehide, preference changes and disposal cancel pending nav
     }
     assert.equal(linked.click({ pointerType: 'touch' }).defaultPrevented, false);
     assert.deepEqual(navigations, []);
+});
+
+test('suspend blurs focused testimonial link before BFCache pagehide and resume restarts cleanly', t => {
+    let blurred = false;
+    const focused = { blur: () => { blurred = true; } };
+    const { document, controller } = fixture(t);
+    const root = new EventTarget();
+    root.querySelector = () => null;
+    root.querySelectorAll = () => [];
+    root.contains = node => node === focused;
+    document.activeElement = focused;
+    const localController = mountTestimonials(root);
+    localController.suspend();
+    assert.equal(blurred, true);
+    localController.resume();
+    controller.dispose();
+    localController.dispose();
 });

@@ -14,11 +14,10 @@
 [data-testimonials-mode="loop"] .testimonials__row:focus-visible { outline-offset: -.1875rem; }
 [data-testimonials-mode="loop"] .testimonials__card {
     flex: 0 0 calc((100% - 2 * var(--testimonials-gap)) / 2.5);
-    min-inline-size: 0;
     min-block-size: 9.5rem;
     padding: clamp(1.5rem, 2.5vw, 2.125rem);
 }
-[data-testimonials-mode="loop"] blockquote { font-size: 1.125rem; }
+[data-testimonials-mode="loop"] .testimonials__excerpt { font-size: 1.125rem; }
 [data-testimonials-mode="loop"] .testimonials__link:focus-visible::after { outline-offset: -.25rem; }
 
 [data-testimonials-mode="rotation"] {
@@ -35,7 +34,6 @@
 [data-testimonials-mode="rotation"] .testimonials__card {
     grid-column: 1;
     grid-row: var(--testimonials-slot);
-    min-inline-size: 0;
 }
 [data-testimonials-mode="rotation"] .testimonials__card:not([inert]) { z-index: 1; }
 [data-testimonial-pending] { visibility: hidden; }
@@ -52,7 +50,7 @@
     .testimonials__name { font-size: .875rem; }
     .testimonials__source { font-size: .75rem; }
     .testimonials__person svg { inline-size: .875rem; block-size: .875rem; }
-    .testimonials__card blockquote { margin-block-start: .625rem; font-size: .875rem; }
+    .testimonials__excerpt { margin-block-start: .625rem; font-size: .875rem; }
 
     @media (forced-colors: none) and (prefers-contrast: no-preference) {
         .testimonials__wall::before, .testimonials__wall::after {

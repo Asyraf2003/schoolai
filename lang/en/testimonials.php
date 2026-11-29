@@ -3,131 +3,28 @@
 return [
     'eyebrow' => 'Testimonials',
     'title' => 'Testimonials',
-    'description' => 'Temporary sample content for layout validation. It will be replaced with verified testimonials.',
+    'description' => 'Parent and family testimonials from official Al Mustaqbal School Instagram sources.',
     'source_types' => [
-        'sample' => 'Sample testimonial',
+        'sample' => 'Testimonial',
         'story' => 'Instagram Story',
         'comment' => 'Instagram Comment',
+        'reel' => 'Instagram Reel',
     ],
     'row_label' => 'Testimonial row :number',
     'open_source' => 'Open Instagram source for :name',
-    'rows' => [
-        [
-            'cards' => [
-                [
-                    'quote' => 'Our child is more confident asking questions and acting independently.',
-                    'name' => 'Parent A',
-                    'role' => 'Sample testimonial',
-                ],
-                [
-                    'quote' => 'Good habits from school are starting to carry into home life.',
-                    'name' => 'Mrs. Rina (sample)',
-                    'role' => 'Student Parent',
-                ],
-                [
-                    'quote' => 'Teachers notice the child\'s growth, not only classroom scores.',
-                    'name' => 'Student Parent',
-                    'role' => 'Sample testimonial',
-                ],
-                [
-                    'quote' => 'Learning feels guided without taking away the child\'s curiosity.',
-                    'name' => 'Mr. Heri (sample)',
-                    'role' => 'Student Parent',
-                ],
-                [
-                    'quote' => 'We see small, consistent changes from week to week.',
-                    'name' => 'Parent B',
-                    'role' => 'Sample testimonial',
-                ],
-                [
-                    'quote' => 'Our child is more confident speaking and trying new things.',
-                    'name' => 'Class A Parent',
-                    'role' => 'Sample testimonial',
-                ],
-                [
-                    'quote' => 'School and family feel like they are moving in the same direction.',
-                    'name' => 'Parent C',
-                    'role' => 'Sample testimonial',
-                ],
-            ],
-        ],
-        [
-            'cards' => [
-                [
-                    'quote' => 'Communication with teachers helps us understand our child\'s needs.',
-                    'name' => 'Mrs. Dita (sample)',
-                    'role' => 'Student Parent',
-                ],
-                [
-                    'quote' => 'Our child comes home with stories, questions, and energy to learn.',
-                    'name' => 'Student Parent',
-                    'role' => 'Sample testimonial',
-                ],
-                [
-                    'quote' => 'We value the balance between learning, manners, and independence.',
-                    'name' => 'Parent D',
-                    'role' => 'Sample testimonial',
-                ],
-                [
-                    'quote' => 'The school environment makes our child comfortable growing.',
-                    'name' => 'Student Father (sample)',
-                    'role' => 'Student Parent',
-                ],
-                [
-                    'quote' => 'Our child\'s development feels considered as a whole.',
-                    'name' => 'Parent E',
-                    'role' => 'Sample testimonial',
-                ],
-                [
-                    'quote' => 'School routines help strengthen good habits at home.',
-                    'name' => 'Mrs. Sari (sample)',
-                    'role' => 'Student Parent',
-                ],
-                [
-                    'quote' => 'We feel involved instead of only receiving a final report.',
-                    'name' => 'Class B Parent',
-                    'role' => 'Sample testimonial',
-                ],
-            ],
-        ],
-        [
-            'cards' => [
-                [
-                    'quote' => 'Our child is learning to express opinions in a thoughtful way.',
-                    'name' => 'Parent F',
-                    'role' => 'Sample testimonial',
-                ],
-                [
-                    'quote' => 'Learning is serious, while the atmosphere still feels warm.',
-                    'name' => 'Mr. Andi (sample)',
-                    'role' => 'Student Parent',
-                ],
-                [
-                    'quote' => 'The clearest change is independence growing little by little.',
-                    'name' => 'Student Parent',
-                    'role' => 'Sample testimonial',
-                ],
-                [
-                    'quote' => 'Teachers make room for questions while teaching responsibility.',
-                    'name' => 'Parent G',
-                    'role' => 'Sample testimonial',
-                ],
-                [
-                    'quote' => 'Our child is increasingly happy to come and learn at school.',
-                    'name' => 'Mrs. Nisa (sample)',
-                    'role' => 'Student Parent',
-                ],
-                [
-                    'quote' => 'Results matter, but the child\'s character is also genuinely noticed.',
-                    'name' => 'Parent H',
-                    'role' => 'Sample testimonial',
-                ],
-                [
-                    'quote' => 'School gives experiences we can keep discussing again at home.',
-                    'name' => 'Class C Parent',
-                    'role' => 'Sample testimonial',
-                ],
-            ],
-        ],
+    'translate' => 'Translate',
+    'translations' => [
+        1 => 'Al Mustaqbal Kindergarten builds a culture of reading among its students',
+        2 => 'One year with @almustaqbal_school. Last month there was a graduation party for the older Class B kids at Qianna’s school. In the middle of all the excitement and ...',
+        3 => 'I didn’t expect El to be brave enough to sleep over at school 🥹 The activities were so much fun that El told us about them over and over at home. It became a moment ...',
+        4 => 'One of the best schools in Malang @almustaqbal_school',
+        5 => 'So deep. Thank you, Ustadzah Nabila (principal of @almustaqbal_school). While everyone celebrates the milestone, teachers ...',
+        6 => 'Thank you, Ustadzah, for everything you taught us and for your guidance. May it be a source of lasting reward for you. Alhamdulillah, we found ...',
+        7 => 'Thank you to the teachers who have always guided and taught Elramdan so patiently. Elramdan has grown so much at this school 🥹🫶',
+        8 => 'Remembering when Una was three and had a speech delay. She couldn’t talk yet and would just cry and have tantrums. Alhamdulillah, she graduated ...',
+        9 => 'That’s right, Ustadzah. Alhamdulillah, I made the right choice with Al-Mustaqbal for my children’s early education, because education ...',
+        10 => 'The teacher sent this 🥺 If you knew what it took to settle into school, and how slowly my child became comfortable and brave. I’m so moved 🥺 Masha’Allah, tabarakallah ...',
+        11 => 'Masha’Allah, thank you, sweetheart 🥹 Thank you to the teachers at @almustaqbal_school. I don’t know what words of encouragement they used, but my child finally wanted to learn ...',
+        12 => 'I miss our dear teachers so much 🥰 The first school that helped Java sit calmly, recite the Qur’an, memorize ten surahs, and practice speaking ...',
     ],
 ];

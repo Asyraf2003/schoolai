@@ -1,133 +1,121 @@
 <?php
 
+$highlight = 'https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTE4MTQ0NDgzNjc0NTAx?story_media_id=';
+
+$items = [
+    1 => [
+        'code' => '1',
+        'name' => 'Rahadian Bagaskoro Bramasakti',
+        'role' => 'Story Instagram',
+        'source_type' => 'story',
+        'source_url' => $highlight.'2923425447761219628_4478400237&lqvp=emszbnpqNTFmNG54',
+        'quote' => 'tk almustaqbal bentuk budaya baca di kalangan siswa',
+    ],
+    2 => [
+        'code' => '2',
+        'name' => 'AL-Qarana Britania',
+        'role' => 'Reels Instagram',
+        'source_type' => 'reel',
+        'source_url' => 'https://www.instagram.com/reel/CuWOXRBpX5U/?lqvp=cTJmYjR6cWdvNjE5',
+        'quote' => '1 tahun bersama @almustaqbal_school, Bulan lalu ada Graduation Party untuk kakak² kelas B di sekolah Qianna. Di tengah ramai dan ...',
+    ],
+    3 => [
+        'code' => '3',
+        'name' => 'Wuland Handayani',
+        'role' => 'Story Instagram',
+        'source_type' => 'story',
+        'source_url' => $highlight.'3877290032252549702_4478400237&hvrq=emszbnpqNTFmNG54',
+        'quote' => 'ngga nyangka sih el berani nginep di sekolah 🥹 Seseru itu kegiatan sekolahnya, diceritain berulang" dirumah. Jadi moment ...',
+    ],
+    4 => [
+        'code' => '4',
+        'name' => 'Heydar Singo Umar',
+        'role' => 'Story Instagram',
+        'source_type' => 'story',
+        'source_url' => $highlight.'3917550328007083265_4478400237&jplx=emszbnpqNTFmNG54',
+        'quote' => 'Diantara Sekolah Yg Terbaik Di Kota Malang @almustaqbal_school',
+    ],
+    5 => [
+        'code' => '5',
+        'name' => 'Firdausia Zetira',
+        'role' => 'Story Instagram',
+        'source_type' => 'story',
+        'source_url' => $highlight.'3920875101625769441_4478400237&fqnt=emszbnpqNTFmNG54',
+        'quote' => 'So deep Terimakasih Ustadzah Nabila(Kepala Sekolah @almustaqbal_school) while everyone celebrates the milestone, teachers ...',
+    ],
+    6 => [
+        'code' => '6',
+        'name' => 'Wali Santri',
+        'role' => 'Story Instagram',
+        'source_type' => 'story',
+        'source_url' => $highlight.'3922090568419769071_4478400237&knvt=emszbnpqNTFmNG54',
+        'quote' => 'terima kasih ustadzah atas segala ilmu dan bimbingannya. Semoga jadi amal jariah buat ustadzah. Alhamdulillah bisa menemukan ...',
+    ],
+    7 => [
+        'code' => '7',
+        'name' => 'devirasafitriana',
+        'role' => 'Story Instagram',
+        'source_type' => 'story',
+        'source_url' => $highlight.'3922092978793957191_4478400237&jplx=emszbnpqNTFmNG54',
+        'quote' => 'Terimakasih ustazah2 yang selalu sabar membimbing & mengajari Elramdan. Elramdan tumbuh sangat baik di sekolah ini🥹🫶',
+    ],
+    8 => [
+        'code' => '8',
+        'name' => 'Wali Santri',
+        'role' => 'Story Instagram',
+        'source_type' => 'story',
+        'source_url' => $highlight.'3141415615020212951_4478400237&bqrl=emszbnpqNTFmNG54',
+        'quote' => 'Kenangan mbak unaa yg speech delay di usianya yang sudah 3 tahun belum bisa ngomong hanya bisa nangis dan tantrum Alhamdulillah lulus ...',
+    ],
+    9 => [
+        'code' => '9',
+        'name' => 'Dewi Kartika',
+        'role' => 'Story Instagram',
+        'source_type' => 'story',
+        'source_url' => $highlight.'3230486531297033183_4478400237&evlk=emszbnpqNTFmNG54',
+        'quote' => 'Benar ustadzah, Alhamdulillah saya tidak salah memilih Al-Mustaqbal sebagai sekolah untuk pendidikan anak2 diusia dini, karena pendidikan ...',
+    ],
+    10 => [
+        'code' => '10',
+        'name' => 'Ghea Safferina Adany',
+        'role' => 'Story Instagram',
+        'source_type' => 'story',
+        'source_url' => $highlight.'3289139732776072762_4478400237&avpt=emszbnpqNTFmNG54',
+        'quote' => 'DIKIRIM USTADZAH 🥺 KALO TAU DULU ADAPTASI SEKOLAH PROSESNYA SAMPE PERLAHAN NYAMAN DAN BERANI. TERHARU 🥺 MASYAALLAH TABARAKALLAH ...',
+    ],
+    11 => [
+        'code' => '11',
+        'name' => 'Wali Santri',
+        'role' => 'Story Instagram',
+        'source_type' => 'story',
+        'source_url' => $highlight.'3564859917159346715_4478400237&knvt=emszbnpqNTFmNG54',
+        'quote' => 'Masyaallah nak terimakasih🥹 Terimakasih para ustadzah di @almustaqbal_school Ndak tau apa afirmasinya sampai anaknya akhirnya mau belajar ...',
+    ],
+    12 => [
+        'code' => '12',
+        'name' => 'Rizky Maylina',
+        'role' => 'Story Instagram',
+        'source_type' => 'story',
+        'source_url' => $highlight.'3714174618417871758_4478400237&lqvp=emszbnpqNTFmNG54',
+        'quote' => 'Rinduuu 🥰 bersama Ustadzah tersayang, first school yang bisa membuat Java anteng, bisa ngaji hafiz 10 surat dan speaking ...',
+    ],
+];
+
 return [
     'eyebrow' => 'Testimoni',
     'title' => 'Testimoni',
-    'description' => 'Konten contoh sementara untuk menguji komposisi. Akan diganti dengan testimoni terverifikasi.',
+    'description' => 'Testimoni wali santri dan keluarga Al Mustaqbal School dari sumber Instagram resmi.',
     'source_types' => [
-        'sample' => 'Contoh testimoni',
+        'sample' => 'Testimoni',
         'story' => 'Story Instagram',
         'comment' => 'Komentar Instagram',
+        'reel' => 'Reels Instagram',
     ],
     'row_label' => 'Deret testimoni :number',
     'open_source' => 'Buka sumber Instagram untuk :name',
     'rows' => [
-        [
-            'cards' => [
-                [
-                    'quote' => 'Anak kami lebih berani bertanya dan lebih mandiri setiap hari.',
-                    'name' => 'Wali Santri A',
-                    'role' => 'Contoh testimoni',
-                ],
-                [
-                    'quote' => 'Kebiasaan baik dari sekolah mulai terbawa sampai ke rumah.',
-                    'name' => 'Ibu Rina (contoh)',
-                    'role' => 'Wali Santri',
-                ],
-                [
-                    'quote' => 'Guru mengenal perkembangan anak, bukan sekadar nilai di kelas.',
-                    'name' => 'Orang Tua Siswa',
-                    'role' => 'Contoh testimoni',
-                ],
-                [
-                    'quote' => 'Belajar terasa terarah tanpa membuat anak kehilangan rasa ingin tahu.',
-                    'name' => 'Pak Heri (contoh)',
-                    'role' => 'Wali Santri',
-                ],
-                [
-                    'quote' => 'Kami melihat perubahan kecil yang konsisten dari minggu ke minggu.',
-                    'name' => 'Wali Santri B',
-                    'role' => 'Contoh testimoni',
-                ],
-                [
-                    'quote' => 'Anak lebih percaya diri berbicara dan mencoba hal baru.',
-                    'name' => 'Orang Tua Kelas A',
-                    'role' => 'Contoh testimoni',
-                ],
-                [
-                    'quote' => 'Sekolah dan keluarga terasa berjalan dalam arah yang sama.',
-                    'name' => 'Wali Santri C',
-                    'role' => 'Contoh testimoni',
-                ],
-            ],
-        ],
-        [
-            'cards' => [
-                [
-                    'quote' => 'Komunikasi dengan guru membuat kami lebih paham kebutuhan anak.',
-                    'name' => 'Ibu Dita (contoh)',
-                    'role' => 'Wali Santri',
-                ],
-                [
-                    'quote' => 'Anak pulang membawa cerita, pertanyaan, dan semangat belajar.',
-                    'name' => 'Orang Tua Siswa',
-                    'role' => 'Contoh testimoni',
-                ],
-                [
-                    'quote' => 'Kami menyukai keseimbangan antara belajar, adab, dan kemandirian.',
-                    'name' => 'Wali Santri D',
-                    'role' => 'Contoh testimoni',
-                ],
-                [
-                    'quote' => 'Lingkungan sekolah membuat anak nyaman untuk bertumbuh.',
-                    'name' => 'Ayah Siswa (contoh)',
-                    'role' => 'Wali Santri',
-                ],
-                [
-                    'quote' => 'Perkembangan anak terasa diperhatikan secara menyeluruh.',
-                    'name' => 'Wali Santri E',
-                    'role' => 'Contoh testimoni',
-                ],
-                [
-                    'quote' => 'Rutinitas baik di sekolah membantu kebiasaan di rumah.',
-                    'name' => 'Ibu Sari (contoh)',
-                    'role' => 'Wali Santri',
-                ],
-                [
-                    'quote' => 'Kami merasa dilibatkan, bukan hanya menerima laporan akhir.',
-                    'name' => 'Orang Tua Kelas B',
-                    'role' => 'Contoh testimoni',
-                ],
-            ],
-        ],
-        [
-            'cards' => [
-                [
-                    'quote' => 'Anak mulai berani menyampaikan pendapat dengan cara yang baik.',
-                    'name' => 'Wali Santri F',
-                    'role' => 'Contoh testimoni',
-                ],
-                [
-                    'quote' => 'Proses belajarnya serius, tetapi suasananya tetap hangat.',
-                    'name' => 'Pak Andi (contoh)',
-                    'role' => 'Wali Santri',
-                ],
-                [
-                    'quote' => 'Hal yang paling terasa adalah kemandirian yang tumbuh perlahan.',
-                    'name' => 'Orang Tua Siswa',
-                    'role' => 'Contoh testimoni',
-                ],
-                [
-                    'quote' => 'Guru memberi ruang untuk bertanya sekaligus belajar bertanggung jawab.',
-                    'name' => 'Wali Santri G',
-                    'role' => 'Contoh testimoni',
-                ],
-                [
-                    'quote' => 'Kami melihat anak semakin senang datang dan belajar di sekolah.',
-                    'name' => 'Ibu Nisa (contoh)',
-                    'role' => 'Wali Santri',
-                ],
-                [
-                    'quote' => 'Nilai penting, tetapi karakter anak juga benar-benar diperhatikan.',
-                    'name' => 'Wali Santri H',
-                    'role' => 'Contoh testimoni',
-                ],
-                [
-                    'quote' => 'Sekolah memberi pengalaman yang bisa dibicarakan kembali di rumah.',
-                    'name' => 'Orang Tua Kelas C',
-                    'role' => 'Contoh testimoni',
-                ],
-            ],
-        ],
+        ['cards' => [$items[1], $items[2], $items[3], $items[4], $items[5], $items[6], $items[7]]],
+        ['cards' => [$items[8], $items[9], $items[10], $items[11], $items[12], $items[1], $items[2]]],
+        ['cards' => [$items[3], $items[4], $items[5], $items[6], $items[7], $items[8], $items[9]]],
     ],
 ];

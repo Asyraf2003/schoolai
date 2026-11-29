@@ -16,6 +16,14 @@ their existing ignored .env.production. Verify cPanel backup/database before upl
 
 # UI/UX Engineering — Current State and Progress Ledger
 
+## Terjemahan inline Testimoni dan Admission sementara — 2026-11-29
+
+FACT: Testimoni memakai 12 sumber Instagram. Sebelum perubahan, sumber kutipan berbeda menurut locale dan Admission dapat langsung membuka Google Form.
+DECISION / EXECUTION: semua locale memakai kutipan ID asli. EN dan AR memakai satu baris cuplikan dengan aksi terjemahan inline. Aktivasi mengganti isi kartu itu dan memperbarui bahasa, arah teks, serta fokus. Refresh kembali ke kutipan asli. ID dan mode tanpa JS memakai kutipan asli. Enam tier memakai Blade, CSS, dan controller yang sama. Menu, tautan Admission dalam artikel, dan hero mengarah ke Coming Soon di `/ppdb`. Setelan Google Form tetap tersedia di admin.
+PROOF: Pint, diff, struktur, build, 275 tes PHP, dan tujuh tes JS Testimoni lulus pada checkout rilis. Satu tes tulis R2 opsional dilewati. Chromium 158 lokal memverifikasi matriks 14 lebar per locale dan perpindahan locale, tap AR, keyboard EN, fokus, reset setelah refresh, no-JS, serta rute Admission dari ponsel, desktop, dan hero.
+STATUS: `PASS` untuk perilaku yang diuji secara lokal. Safari pada perangkat Apple dan performa produksi masih `BLOCKED_BY_MISSING_EVIDENCE`.
+NEXT VALID STEP: tinjau hasil pemeriksaan browser CI dan tampilannya pada perangkat pemilik.
+
 ## Testimonials inward rainbow glow — 2026-11-28
 
 FACT: main `b54da2c5` used narrow side gradients. The local working copy used a masked rainbow outline.

@@ -13,19 +13,22 @@ final class LandingHeroPresenter
     {
         $hero = array_replace_recursive(__('home.hero'), __('home_parity.hero'));
         $fallback = $hero['slides'][0] ?? [];
-        $url = $this->ppdb->current()->publicRegistrationUrl();
+        $isCampaign = $this->ppdb->current()->publicRegistrationUrl() !== null;
+        $admissionsUrl = route('ppdb');
+        $campaignLinkLabel = $isCampaign ? __('runtime.home.ppdb_campaign_link_label') : null;
+        $campaignUrl = $isCampaign ? $admissionsUrl : null;
         $hero['slides'] = [[
             'type' => 'video', 'render_type' => 'video',
             'media_url' => config('media.homepage_hero_video_url'),
             'poster_url' => config('media.static.hero_school'),
             'media_alt' => $fallback['media_alt'] ?? 'Al Mustaqbal School',
-            'eyebrow' => $url ? __('runtime.home.ppdb_campaign_eyebrow') : ($fallback['eyebrow'] ?? ''),
-            'title' => $url ? __('runtime.home.ppdb_campaign_title') : ($fallback['title'] ?? 'Al Mustaqbal School'),
-            'description' => $url ? __('runtime.home.ppdb_campaign_description') : ($fallback['description'] ?? ''),
-            'eyebrow_href' => $url, 'title_href' => $url, 'description_href' => $url,
-            'campaign_link_label' => $url ? __('runtime.home.ppdb_campaign_link_label') : null,
-            'is_ppdb_campaign' => $url !== null, 'is_primary_slide' => true,
-            'cta' => ['label' => $url ? __('runtime.home.ppdb_campaign_link_label') : null, 'href' => $url, 'action' => $url ? 'link' : null],
+            'eyebrow' => $isCampaign ? __('runtime.home.ppdb_campaign_eyebrow') : ($fallback['eyebrow'] ?? ''),
+            'title' => $isCampaign ? __('runtime.home.ppdb_campaign_title') : ($fallback['title'] ?? 'Al Mustaqbal School'),
+            'description' => $isCampaign ? __('runtime.home.ppdb_campaign_description') : ($fallback['description'] ?? ''),
+            'eyebrow_href' => $campaignUrl, 'title_href' => $campaignUrl, 'description_href' => $campaignUrl,
+            'campaign_link_label' => $campaignLinkLabel,
+            'is_ppdb_campaign' => $isCampaign, 'is_primary_slide' => true,
+            'cta' => ['label' => $campaignLinkLabel ?? __('runtime.home.admission_info'), 'href' => $admissionsUrl, 'action' => 'link'],
             'focal_position' => 'center center', 'overlay_strength' => 0.34,
             'video_mime_type' => 'video/mp4', 'is_media_fallback' => false, 'is_opening' => true,
         ]];

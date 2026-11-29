@@ -41,7 +41,9 @@ export function mountTestimonialsWall(root, signal) {
         if (visible && !suspended) controller.start();
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver(entries => {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
         visible = entry.isIntersecting;
         if (visible && !suspended) controller?.start();
         else controller?.stop();
@@ -49,7 +51,16 @@ export function mountTestimonialsWall(root, signal) {
     observer.observe(board);
 
     function suspend() { suspended = true; controller?.stop(); }
-    function resume() { suspended = document.hidden; if (!suspended && visible) controller?.start(); }
+    function resume() {
+        suspended = document.hidden;
+        const rect = board.getBoundingClientRect?.();
+        if (rect && rect.bottom > 0 && rect.top < window.innerHeight) visible = true;
+        configure();
+        if (!suspended && visible) {
+            controller?.resize();
+            controller?.start();
+        }
+    }
 
     signal.addEventListener('abort', () => { observer.disconnect(); destroy(); }, { once: true });
     window.addEventListener('resize', configure, { signal });

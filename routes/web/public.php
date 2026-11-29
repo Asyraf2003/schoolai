@@ -3,9 +3,10 @@
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PublicArticleController;
 use App\Http\Controllers\PublicGalleryController;
-use App\Services\PpdbAccess;
+use App\View\Presenters\SiteNavbarPresenter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\View;
 
 Route::get('/', HomeController::class)->name('home');
 Route::post('/bahasa/{locale}', function (string $locale, Request $request) {
@@ -34,11 +35,13 @@ Route::post('/bahasa/{locale}', function (string $locale, Request $request) {
     return redirect($previous)->withCookie(cookie('site_locale', $locale, 60 * 24 * 365));
 })->whereIn('locale', ['id', 'en', 'ar'])->name('language.switch');
 
-Route::get('/ppdb', function (PpdbAccess $access) {
-    $url = $access->current()->publicRegistrationUrl();
-    abort_if($url === null, 404);
-
-    return redirect()->away($url);
+Route::get('/ppdb', function (SiteNavbarPresenter $navbar): View {
+    return view('pages.coming-soon', [
+        'pageKey' => 'ppdb',
+        'pageTitle' => __('pages.common.nav.ppdb'),
+        'seoIndexable' => false,
+        'navigation' => $navbar->present(['siteNavMode' => 'public']),
+    ]);
 })->name('ppdb');
 Route::get('/artikel', [PublicArticleController::class, 'index'])->name('artikel');
 Route::get('/artikel/{article:slug}', [PublicArticleController::class, 'show'])

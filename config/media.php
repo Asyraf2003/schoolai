@@ -28,10 +28,10 @@ foreach ([
     $schoolLife[$name] = $publicUrl.'/site/school-life/'.$name.'-v1.webp';
 }
 
-$testimonials = [];
-for ($index = 1; $index <= 22; $index++) {
-    $testimonials[] = $publicUrl.sprintf('/site/testimonials/testi-%02d-v1.webp', $index);
-}
+$testimonials = [
+    $publicUrl.'/site/testimonials/cwe-v1.webp',
+    $publicUrl.'/site/testimonials/cwo-v1.webp',
+];
 
 return [
     'disk' => env('MEDIA_DISK', 's3'),

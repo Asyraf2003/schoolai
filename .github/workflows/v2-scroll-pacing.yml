@@ -56,9 +56,8 @@ jobs:
           for name in labit mushalla aula renang taekwondo perpustakaan psikolog parenting gigianak fullday; do
             curl -fL --retry 2 "https://media.almustaqbal.sch.id/site/school-life/$name-v1.webp" -o "/tmp/scroll-posters/$name-v1.webp"
           done
-          for n in $(seq 1 21); do
-            name=$(printf 'testi-%02d-v1.webp' "$n")
-            curl -fL --retry 2 "https://media.almustaqbal.sch.id/site/testimonials/$name" -o "/tmp/testimonial-photos/$name"
+          for name in cwe cwo; do
+            curl -fL --retry 2 "https://media.almustaqbal.sch.id/site/testimonials/$name-v1.webp" -o "/tmp/testimonial-photos/$name-v1.webp"
           done
           curl -fL --retry 2 https://cdn.jsdelivr.net/npm/gsap@3.7.1/dist/gsap.min.js -o /tmp/scroll-gsap.min.js
           curl -fL --retry 2 https://cdn.jsdelivr.net/npm/gsap@3.7.1/dist/ScrollTrigger.min.js -o /tmp/scroll-ScrollTrigger.min.js
@@ -89,7 +88,8 @@ jobs:
             tests/Unit/ScrollPacingChoreographyBrowser.test.mjs \
             tests/Unit/ScrollPacingCompactBrowser.test.mjs \
             tests/Unit/TestimonialsBrowser.test.mjs \
-            tests/Unit/TestimonialsScrollBrowser.test.mjs
+            tests/Unit/TestimonialsScrollBrowser.test.mjs \
+            tests/Unit/TestimonialsTranslationBrowser.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

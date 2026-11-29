@@ -11,12 +11,14 @@ final class LandingTestimonialsPresenter
         $photos = config('media.static.testimonials', []);
         $cards = [];
 
-        foreach ($section['rows'] as $row) {
+        foreach (trans('testimonials.rows', [], 'id') as $row) {
             foreach ($row['cards'] as $card) {
-                $card['avatar_url'] = $photos ? $photos[count($cards) % count($photos)] : null;
+                $avatarMap = ['cwe' => $photos[0] ?? null, 'cwo' => $photos[1] ?? null];
+                $card['avatar_url'] = $avatarMap[$card['avatar'] ?? ''] ?? ($photos ? $photos[count($cards) % count($photos)] : null);
                 $card['source_url'] = $this->instagramUrl($card['source_url'] ?? null);
                 $card['source_type'] = $card['source_type'] ?? null;
                 $card['source_label'] = $section['source_types'][$card['source_type']] ?? $section['source_types']['sample'];
+                $card['translation'] = $section['translations'][$card['code'] ?? ''] ?? null;
                 $cards[] = $card;
             }
         }
@@ -43,7 +45,7 @@ final class LandingTestimonialsPresenter
             ($parts['port'] ?? 443) !== 443 ||
             isset($parts['user']) ||
             isset($parts['pass']) ||
-            ! preg_match('~^/(?:(?:p|reel|tv|share)/[\w-]+|stories/[\w.-]+/[\w-]+)/?$~D', $parts['path'] ?? '')
+            ! preg_match('~^/(?:(?:p|reel|tv|share|s)/[\w-]+|stories/[\w.-]+/[\w-]+)/?$~D', $parts['path'] ?? '')
         ) {
             return null;
         }
