@@ -16,6 +16,10 @@ it('keeps localized navigation and one reusable media node per submenu', functio
     $expected = array_values(array_filter($items, fn (array $item): bool => $item['has_mega_menu']));
 
     expect($headers->length)->toBe(1);
+    $admission = $dom->query('//header[@data-header]//a[@class="site-header__admission"]');
+    expect($admission->length)->toBe(1);
+    expect($admission->item(0)->getAttribute('href'))->toBe(route('ppdb'));
+    expect($dom->query('.//*[@aria-hidden="true"]', $admission->item(0))->length)->toBe(1);
     expect($items[2]['label'])->toBe($galleryLabel);
     expect($media->length)->toBe(count($expected));
     foreach ($expected as $index => $item) {

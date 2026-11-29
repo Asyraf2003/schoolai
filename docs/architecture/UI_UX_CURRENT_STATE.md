@@ -16,13 +16,23 @@ their existing ignored .env.production. Verify cPanel backup/database before upl
 
 # UI/UX Engineering — Current State and Progress Ledger
 
+## PPDB menu CTA — 2026-11-29
+
+FACT / OWNER GOAL: PPDB was a plain navigation link alongside other links. Owner requested a more prominent menu treatment.
+
+DECISION: [Issue #121](https://github.com/Asyraf2003/schoolai/issues/121). The existing semantic PPDB item receives a rounded gold fill with dark text, clear hover/focus styling and an aria-hidden forward arrow mirrored for RTL. Keep arrow hidden in tighter desktop widths (1024–1279 landscape or 1181–1279 portrait); keep the same CTA in all six tiers, ID/EN/AR, light/hero, no-JS and reduced-motion. Do not change registration availability, destination, label, menu order, motion owners or dependencies.
+
+PROOF / STATUS: source and regression assertions committed. Full browser/visual, structure/build and PHP suite proof pending; `BLOCKED_BY_MISSING_EVIDENCE` until measured. Rollback: revert the CTA patch.
+
+
+
 ## Testimonials translation motion — 2026-11-29
 
 FACT: On EN/AR inline translation, `testimonials.js` unconditionally focused the translated quote. Desktop loop pauses on `:focus-within`; phone rotation clears its timers on focus-in and re-arms on focus-out.
 
 DECISION: [Issue #119](https://github.com/Asyraf2003/schoolai/issues/119). Pointer activation releases focus before hiding the translation button; keyboard/assistive activation keeps focus on the translated quote. Existing hover, drag, reduced-motion, source navigation and locale behavior remain owned by the existing controllers.
 
-PROOF / STATUS: regression coverage added for pointer versus keyboard and EN/AR desktop/phone motion. Full build, PHP suite and Chromium/WebKit PR checks remain `BLOCKED_BY_MISSING_EVIDENCE` until executed; do not treat source review as runtime proof.
+PROOF / STATUS: regression coverage added for pointer versus keyboard and EN/AR desktop/phone motion. Pointer/keyboard unit assertions passed in both PR jobs. Browser checks failed with missing avatar fixtures (ENOENT); other Gallery and Simple Admin jobs also failed. Merged PR #120 at owner direction, with runtime proof still `BLOCKED_BY_MISSING_EVIDENCE`. Do not treat merge as verification.
 
 
 ## Avatar Testimoni — 2026-11-29
