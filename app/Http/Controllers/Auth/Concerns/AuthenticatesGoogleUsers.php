@@ -12,7 +12,7 @@ use Throwable;
 
 trait AuthenticatesGoogleUsers
 {
-    public function redirect(Request $request): RedirectResponse
+    public function redirect(Request $request): \Symfony\Component\HttpFoundation\RedirectResponse
     {
         $request->session()->put('google_login_role', AccountRole::Admin->value);
         $request->session()->put('google_login_popup', $request->boolean('popup'));
@@ -21,7 +21,7 @@ trait AuthenticatesGoogleUsers
         return Socialite::driver('google')->redirect();
     }
 
-    public function redirectGuru(Request $request): RedirectResponse
+    public function redirectGuru(Request $request): \Symfony\Component\HttpFoundation\RedirectResponse
     {
         $request->session()->put('google_login_role', AccountRole::Guru->value);
         $request->session()->put('google_login_popup', $request->boolean('popup'));
