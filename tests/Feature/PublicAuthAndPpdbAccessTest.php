@@ -29,22 +29,20 @@ it('renders localized Login and PPDB links while other navigation links remain p
     'Arabic' => ['ar', 'تسجيل الدخول'],
 ]);
 
-it('renders localized role choices before the teacher and student forms', function (string $locale, string $direction, string $heading, string $teacher, string $student): void {
+it('renders Coming Soon with the landing header on the public login page', function (string $locale, string $direction): void {
     $this->withSession(['locale' => $locale])
         ->get(route('portal.login'))
         ->assertOk()
         ->assertSee('dir="'.$direction.'"', escape: false)
-        ->assertSee($heading)
-        ->assertSee($teacher)
-        ->assertSee($student)
-        ->assertSee('href="'.route('guru.login').'"', escape: false)
-        ->assertSee('href="'.route('murid.login').'"', escape: false)
+        ->assertSee('data-coming-soon="login"', escape: false)
+        ->assertSee('data-header', escape: false)
+        ->assertSee('coming-soon-v1.webp', escape: false)
         ->assertDontSee(route('google.redirect'), escape: false)
         ->assertDontSee(route('google.guru.redirect'), escape: false);
 })->with([
-    ['id', 'ltr', 'Pilih jenis akun', 'Guru', 'Murid'],
-    ['en', 'ltr', 'Choose your account type', 'Teacher', 'Student'],
-    ['ar', 'rtl', 'اختر نوع الحساب', 'المعلم', 'الطالب'],
+    ['id', 'ltr'],
+    ['en', 'ltr'],
+    ['ar', 'rtl'],
 ]);
 
 it('renders the localized Admissions Coming Soon page', function (string $locale, string $direction): void {

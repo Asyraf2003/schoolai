@@ -13,8 +13,7 @@ final class LandingTestimonialsPresenter
 
         foreach (trans('testimonials.rows', [], 'id') as $row) {
             foreach ($row['cards'] as $card) {
-                $avatarMap = ['cwe' => $photos[0] ?? null, 'cwo' => $photos[1] ?? null];
-                $card['avatar_url'] = $avatarMap[$card['avatar'] ?? ''] ?? ($photos ? $photos[count($cards) % count($photos)] : null);
+                $card['avatar_url'] = $photos[$card['avatar'] ?? ''] ?? $photos['default'] ?? null;
                 $card['source_url'] = $this->instagramUrl($card['source_url'] ?? null);
                 $card['source_type'] = $card['source_type'] ?? null;
                 $card['source_label'] = $section['source_types'][$card['source_type']] ?? $section['source_types']['sample'];

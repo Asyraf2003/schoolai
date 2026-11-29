@@ -6,7 +6,8 @@
     @php
         $seoIndexable = $seoIndexable ?? true;
         $seoPage = max(1, request()->integer('page', 1));
-        $seoCanonical = $seoIndexable ? route($pageKey).($seoPage > 1 ? '?page='.$seoPage : '') : null;
+        $pageRoute = $pageKey === 'login' ? 'portal.login' : $pageKey;
+        $seoCanonical = $seoIndexable ? route($pageRoute).($seoPage > 1 ? '?page='.$seoPage : '') : null;
     @endphp
     @include('partials.seo-head', [
         'seoTitle' => $pageTitle.' · Al Mustaqbal School',

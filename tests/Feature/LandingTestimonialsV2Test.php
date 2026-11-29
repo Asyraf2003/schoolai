@@ -28,11 +28,18 @@ it('renders one localized testimonial wall after Gallery and before Stories', fu
         expect($link->getAttribute('href'))->toStartWith('https://www.instagram.com/');
     }
 
+    $avatarFiles = [
+        1 => 'rahardian', 2 => 'alqarana', 3 => 'wulan', 4 => 'heydar', 5 => 'zetira',
+        7 => 'devira', 9 => 'dewikartika', 10 => 'ghea', 12 => 'maylina',
+    ];
     foreach (trans('testimonials.rows', [], 'id') as $index => $row) {
         $cards = $dom->query('(//*[@data-testimonials-row])['.($index + 1).']//*[@data-testimonial-card]');
         foreach ($row['cards'] as $position => $card) {
             $rendered = $cards->item($position);
 
+            $avatarFile = $avatarFiles[$card['code']] ?? 'cwe';
+            expect($dom->evaluate('string(.//img/@src)', $rendered))
+                ->toBe(config('media.public_url').'/site/testimonials/'.$avatarFile.'-v1.webp');
             expect($dom->evaluate('string(.//bdi)', $rendered))->toBe($card['name']);
             expect($dom->evaluate('string(.//blockquote[@lang="id"][@dir="ltr"]/p)', $rendered))->toBe($card['quote']);
             expect($dom->evaluate('string(.//*[@data-testimonial-link]/@href)', $rendered))->toBe($card['source_url']);
@@ -49,9 +56,7 @@ it('renders one localized testimonial wall after Gallery and before Stories', fu
         }
     }
     $response->assertSee(__('testimonials.source_types.story'))
-        ->assertSee(__('testimonials.source_types.reel'))
-        ->assertSee(config('media.static.testimonials.0'), false)
-        ->assertSee(config('media.static.testimonials.1'), false);
+        ->assertSee(__('testimonials.source_types.reel'));
 })->with(['id', 'en', 'ar']);
 
 it('renders native links and source labels only for supported Instagram URLs', function (): void {

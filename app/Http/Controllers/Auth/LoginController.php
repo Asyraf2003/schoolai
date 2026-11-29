@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Services\ActiveSessionManager;
 use App\Services\AuditLogger;
+use App\View\Presenters\SiteNavbarPresenter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -17,13 +18,18 @@ class LoginController extends Controller
         private readonly ActiveSessionManager $sessionManager,
     ) {}
 
-    public function choose(Request $request): View|RedirectResponse
+    public function choose(Request $request, SiteNavbarPresenter $navbar): View|RedirectResponse
     {
         if ($request->user() !== null) {
             return redirect()->route('dashboard');
         }
 
-        return view('auth.login-perspective', ['activeRole' => null]);
+        return view('pages.coming-soon', [
+            'pageKey' => 'login',
+            'pageTitle' => __('app.auth.navigation.login'),
+            'seoIndexable' => false,
+            'navigation' => $navbar->present(['siteNavMode' => 'public']),
+        ]);
     }
 
     public function show(): View

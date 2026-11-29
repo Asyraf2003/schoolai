@@ -16,6 +16,12 @@ their existing ignored .env.production. Verify cPanel backup/database before upl
 
 # UI/UX Engineering — Current State and Progress Ledger
 
+## Avatar Testimoni — 2026-11-29
+
+Sembilan foto yang cocok dengan nama testimoni tersedia di R2 pada `site/testimonials/`. Tiga testimoni Wali Santri memakai avatar bawaan `cwe-v1.webp`. Kartu yang diulang memakai foto yang sama, termasuk pada ID, EN, dan AR.
+
+`PASS` untuk verifikasi CDN dan HTML lokal. Kesembilan respons CDN identik dengan file WebP yang diunggah. Build dan pemeriksaan struktur lulus. Suite PHP mencatat 278 lulus dan satu dilewati. Verifikasi visual dan penerapan perubahan aplikasi di produksi masih `BLOCKED_BY_MISSING_EVIDENCE`.
+
 ## Terjemahan inline Testimoni dan Admission sementara — 2026-11-29
 
 FACT: Testimoni memakai 12 sumber Instagram. Sebelum perubahan, sumber kutipan berbeda menurut locale dan Admission dapat langsung membuka Google Form.

@@ -5,14 +5,16 @@ $highlight = 'https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTE4MTQ0NDgzNjc0NTAx?s
 $items = [
     1 => [
         'code' => '1',
+        'avatar' => 'rahardian',
         'name' => 'Rahadian Bagaskoro Bramasakti',
         'role' => 'Story Instagram',
         'source_type' => 'story',
         'source_url' => $highlight.'2923425447761219628_4478400237&lqvp=emszbnpqNTFmNG54',
-        'quote' => 'tk almustaqbal bentuk budaya baca di kalangan siswa',
+        'quote' => 'TK AL-Mustaqbal bentuk budaya baca di kalangan siswa',
     ],
     2 => [
         'code' => '2',
+        'avatar' => 'alqarana',
         'name' => 'AL-Qarana Britania',
         'role' => 'Reels Instagram',
         'source_type' => 'reel',
@@ -21,6 +23,7 @@ $items = [
     ],
     3 => [
         'code' => '3',
+        'avatar' => 'wulan',
         'name' => 'Wuland Handayani',
         'role' => 'Story Instagram',
         'source_type' => 'story',
@@ -29,6 +32,7 @@ $items = [
     ],
     4 => [
         'code' => '4',
+        'avatar' => 'heydar',
         'name' => 'Heydar Singo Umar',
         'role' => 'Story Instagram',
         'source_type' => 'story',
@@ -37,6 +41,7 @@ $items = [
     ],
     5 => [
         'code' => '5',
+        'avatar' => 'zetira',
         'name' => 'Firdausia Zetira',
         'role' => 'Story Instagram',
         'source_type' => 'story',
@@ -53,6 +58,7 @@ $items = [
     ],
     7 => [
         'code' => '7',
+        'avatar' => 'devira',
         'name' => 'devirasafitriana',
         'role' => 'Story Instagram',
         'source_type' => 'story',
@@ -69,6 +75,7 @@ $items = [
     ],
     9 => [
         'code' => '9',
+        'avatar' => 'dewikartika',
         'name' => 'Dewi Kartika',
         'role' => 'Story Instagram',
         'source_type' => 'story',
@@ -77,6 +84,7 @@ $items = [
     ],
     10 => [
         'code' => '10',
+        'avatar' => 'ghea',
         'name' => 'Ghea Safferina Adany',
         'role' => 'Story Instagram',
         'source_type' => 'story',
@@ -93,6 +101,7 @@ $items = [
     ],
     12 => [
         'code' => '12',
+        'avatar' => 'maylina',
         'name' => 'Rizky Maylina',
         'role' => 'Story Instagram',
         'source_type' => 'story',

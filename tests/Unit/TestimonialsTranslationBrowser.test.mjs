@@ -14,7 +14,7 @@ for (const engine of engines) test(`Testimonials translate inline until refresh 
             await locale(page, language);
             const original = await quote.textContent();
             const translated = await translate.getAttribute('data-testimonial-translate');
-            assert.equal(original, 'tk almustaqbal bentuk budaya baca di kalangan siswa');
+            assert.equal(original, 'TK AL-Mustaqbal bentuk budaya baca di kalangan siswa');
             assert.notEqual(translated, original);
             assert.equal(await quote.getAttribute('dir'), 'ltr');
             assert.equal(await translate.textContent(), label);

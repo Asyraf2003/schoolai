@@ -29,8 +29,16 @@ foreach ([
 }
 
 $testimonials = [
-    $publicUrl.'/site/testimonials/cwe-v1.webp',
-    $publicUrl.'/site/testimonials/cwo-v1.webp',
+    'default' => $publicUrl.'/site/testimonials/cwe-v1.webp',
+    'rahardian' => $publicUrl.'/site/testimonials/rahardian-v1.webp',
+    'alqarana' => $publicUrl.'/site/testimonials/alqarana-v1.webp',
+    'wulan' => $publicUrl.'/site/testimonials/wulan-v1.webp',
+    'heydar' => $publicUrl.'/site/testimonials/heydar-v1.webp',
+    'zetira' => $publicUrl.'/site/testimonials/zetira-v1.webp',
+    'devira' => $publicUrl.'/site/testimonials/devira-v1.webp',
+    'dewikartika' => $publicUrl.'/site/testimonials/dewikartika-v1.webp',
+    'ghea' => $publicUrl.'/site/testimonials/ghea-v1.webp',
+    'maylina' => $publicUrl.'/site/testimonials/maylina-v1.webp',
 ];
 
 return [

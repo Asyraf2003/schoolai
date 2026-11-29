@@ -117,11 +117,10 @@ it('enforces role isolation on placeholder dashboards', function (AccountRole $r
     [AccountRole::Murid, 'murid.dashboard', 'guru.dashboard'],
 ]);
 
-it('preserves the three existing login methods', function (): void {
+it('renders Coming Soon on public login while preserving direct role login routes', function (): void {
     $this->get(route('portal.login'))->assertOk()
-        ->assertSee(route('login'), false)
-        ->assertSee(route('guru.login'), false)
-        ->assertSee(route('murid.login'), false);
+        ->assertSee('data-coming-soon="login"', false)
+        ->assertSee('coming-soon-v1.webp', false);
     $this->get(route('login'))->assertOk()->assertSee(route('google.redirect'), false);
     $this->get(route('guru.login'))->assertOk()->assertSee(route('google.guru.redirect'), false);
     $this->get(route('murid.login'))->assertOk()->assertSee(route('murid.login.store'), false);
