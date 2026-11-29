@@ -36,10 +36,15 @@ export function mountTestimonials(root) {
             quote.lang = document.documentElement.lang;
             quote.dir = document.documentElement.dir;
             quote.firstElementChild.textContent = translate.dataset.testimonialTranslate;
-            quote.tabIndex = -1;
+            // Pointer activation must not leave the motion controller focus-paused.
+            // Keyboard and assistive activation retain a readable focus target.
+            if (event.detail && document.activeElement === translate) translate.blur();
             excerpt.removeAttribute('data-testimonial-translate-ready');
             translate.hidden = true;
-            quote.focus({ preventScroll: true });
+            if (!event.detail) {
+                quote.tabIndex = -1;
+                quote.focus({ preventScroll: true });
+            }
             return;
         }
 

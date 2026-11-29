@@ -51,8 +51,9 @@ function fixture(t, translate) {
 
 const href = 'https://www.instagram.com/p/TEST_FIXTURE/';
 
-test('a translation tap replaces that quote once and focuses it without opening Instagram', t => {
+for (const detail of [0, 1]) test(`translation ${detail ? 'tap releases focus' : 'keyboard retains focus'} without opening Instagram`, t => {
     let focused = false;
+    let blurred = false;
     const quote = { firstElementChild: { textContent: 'Kutipan asli' }, focus: () => { focused = true; } };
     const attributes = new Set();
     const translate = {
@@ -64,19 +65,27 @@ test('a translation tap replaces that quote once and focuses it without opening 
             querySelector: () => quote,
         },
     };
-    const { card, navigations } = fixture(t, translate);
+    const { card, navigations, document } = fixture(t, translate);
+    document.activeElement = translate;
+    translate.blur = () => {
+        assert.equal(translate.hidden, false, 'release focus before hiding the button');
+        blurred = true;
+        document.activeElement = null;
+    };
     assert.equal(translate.hidden, false);
     assert.equal(attributes.has('data-testimonial-translate-ready'), true);
 
     const linked = card({ href, isConnected: true }, translate);
-    linked.pointerdown('touch');
-    linked.click();
+    if (detail) linked.pointerdown('touch');
+    linked.click({ detail });
     t.mock.timers.tick(700);
 
     assert.equal(quote.firstElementChild.textContent, 'النص المترجم');
     assert.equal(quote.lang, 'ar');
     assert.equal(quote.dir, 'rtl');
-    assert.equal(focused, true);
+    assert.equal(focused, !detail);
+    assert.equal(blurred, !!detail);
+    if (detail) assert.equal(document.activeElement, null);
     assert.equal(translate.hidden, true);
     assert.equal(attributes.has('data-testimonial-translate-ready'), false);
     assert.deepEqual(navigations, []);
