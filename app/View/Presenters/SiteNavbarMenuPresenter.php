@@ -115,8 +115,12 @@ final class SiteNavbarMenuPresenter
             $menuItems,
             $languageIndex === false ? count($menuItems) : $languageIndex,
             0,
-            [$ppdbItem, $loginItem],
+            [$loginItem],
         );
+        if ($languageIndex === false) {
+            $menuItems[] = $languageItem;
+        }
+        $menuItems[] = $ppdbItem;
 
         return $menuItems;
     }
