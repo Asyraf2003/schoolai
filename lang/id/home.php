@@ -13,7 +13,7 @@ return [
     'hero' => [
         'section_label' => 'Sorotan Al Mustaqbal School',
         'carousel_roledescription' => 'karusel',
-        'slide_roledescription' => 'slide',
+        'slide_roledescription' => 'salindia',
         'slide_label' => 'Slide :current dari :total',
         'dots_label' => 'Pilih sorotan',
         'previous_label' => 'Tampilkan slide sebelumnya',
@@ -586,7 +586,7 @@ return [
                 'emoji' => '🎨✨',
             ],
             [
-                'title' => 'English Fun Club',
+                'title' => 'Klub Bahasa Inggris',
                 'type' => 'reel',
                 'instagram_url' => '',
                 'thumbnail' => '',
@@ -610,7 +610,7 @@ return [
                 'published_at' => '2026-06-05',
                 'date' => '5 Juni 2026',
                 'caption' => 'Kegiatan luar kelas untuk melatih keberanian, kemandirian, dan kerja sama siswa.',
-                'category' => 'Outdoor',
+                'category' => 'Kegiatan Luar Ruangan',
                 'variant' => 'tall',
                 'accent' => '#eab308',
                 'fallback_icon' => '🏕️',

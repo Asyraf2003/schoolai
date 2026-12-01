@@ -114,7 +114,7 @@ return [
                 ],
             ],
             [
-                'title' => 'Academic Excellence & IT Literate',
+                'title' => 'Keunggulan Akademik & Literasi Teknologi',
                 'accent' => '#0ea5e9',
                 'text_parts' => [
                     ['text' => 'Membangun '],
@@ -216,12 +216,12 @@ return [
         ],
         'items' => [
             [
-                'title' => 'Fasilitas Multimedia & Lab IT',
+                'title' => 'Fasilitas Multimedia & Lab Komputer',
                 'caption' => 'Perangkat multimedia dan ruang teknologi untuk mendukung literasi digital serta pembelajaran berbasis IT.',
                 'thumbnail_url' => 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1800&q=82',
             ],
             [
-                'title' => 'Mushallah',
+                'title' => 'Musala',
                 'caption' => 'Ruang ibadah yang mendukung pembiasaan sholat berjamaah dan kegiatan keislaman siswa.',
                 'thumbnail_url' => 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=82',
             ],
@@ -246,17 +246,17 @@ return [
                 'thumbnail_url' => 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1800&q=82',
             ],
             [
-                'title' => 'Parents Class',
+                'title' => 'Kelas Orang Tua',
                 'caption' => 'Ruang belajar bersama orang tua untuk menyelaraskan pendampingan anak di sekolah dan di rumah.',
                 'thumbnail_url' => 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1800&q=82',
             ],
             [
-                'title' => 'Dental Health Care',
+                'title' => 'Perawatan Kesehatan Gigi',
                 'caption' => 'Dukungan edukasi dan perhatian terhadap kesehatan gigi sebagai bagian dari kebiasaan hidup sehat.',
                 'thumbnail_url' => 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1800&q=82',
             ],
             [
-                'title' => 'Layanan Full Day School',
+                'title' => 'Layanan Sekolah Sehari Penuh',
                 'caption' => 'Pendampingan kegiatan anak dalam jadwal sekolah yang lebih panjang, terstruktur, aman, dan terarah.',
                 'thumbnail_url' => 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1800&q=82',
             ],

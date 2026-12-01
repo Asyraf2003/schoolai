@@ -58,3 +58,11 @@ it('retains the built in catalog when database media is deleted or unsafe', func
     expect(app(LandingGalleryPresenter::class)->present()['items'])->toHaveCount(10);
     $this->get(route('home'))->assertOk()->assertSee('id="galeri"', false);
 });
+
+it('uses Indonesian titles for the active facility catalog', function (): void {
+    app()->setLocale('id');
+    $titles = array_column(app(LandingGalleryPresenter::class)->present()['items'], 'title');
+
+    expect($titles)->toContain('Musala', 'Kelas Orang Tua', 'Perawatan Kesehatan Gigi', 'Layanan Sekolah Sehari Penuh')
+        ->not->toContain('Mushallah', 'Parents Class', 'Dental Health Care', 'Layanan Full Day School');
+});

@@ -7,7 +7,7 @@ return [
 
     'attributes' => [
         'email' => 'Email',
-        'password' => 'Password',
+        'password' => 'Kata sandi',
         'remember' => 'Ingat saya',
     ],
 ];
