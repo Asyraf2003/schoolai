@@ -40,6 +40,14 @@ PROOF / STATUS: source and regression assertions committed. Full browser/visual,
 
 
 
+## Testimonials touch translation and quote layout — 2026-12-01
+
+FACT: Chromium 158 at 1024 px kept the touched rail hovered for 6.2 seconds after EN/AR translation released focus. EN text clipped at 390 px and 1024 px.
+
+DECISION / EXECUTION: Actual mouse pointer events own the loop hover pause. Focus and drag retain their own pause conditions. The translated quote bypasses the preview clamp and rotation measures its slots again. One DOM and the existing mode and direction rules serve all six tiers. See [WebKit touch hover behavior](https://bugs.webkit.org/show_bug.cgi?id=245571#c1) and [W3C Pointer Events](https://www.w3.org/TR/pointerevents3/#dom-pointerevent-pointertype).
+
+PROOF / STATUS: Chromium 158 touch at 390 px and 1024 px showed EN/AR translation after a single tap, full sampled text, correct direction, and continued motion without another touch. The PHP suite passed 278 tests with one opt-in skip. Native Safari remains `BLOCKED_BY_MISSING_EVIDENCE`.
+
 ## Testimonials translation motion — 2026-11-29
 
 FACT: On EN/AR inline translation, `testimonials.js` unconditionally focused the translated quote. Desktop loop pauses on `:focus-within`; phone rotation clears its timers on focus-in and re-arms on focus-out.

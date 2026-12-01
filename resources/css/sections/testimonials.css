@@ -104,8 +104,8 @@
 }
 .testimonials__excerpt blockquote { margin: 0; min-inline-size: 0; }
 .testimonials__excerpt blockquote[lang="id"] { font-family: var(--v2-font); }
-.testimonials__excerpt blockquote p {
-    margin: 0;
+.testimonials__excerpt blockquote p { margin: 0; }
+.testimonials__excerpt:not([data-testimonial-translated]) blockquote p {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;

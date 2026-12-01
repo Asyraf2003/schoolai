@@ -161,7 +161,9 @@ export function mountTestimonialsRotation(board, rows, direction, signal) {
     board.tabIndex = 0;
     board.addEventListener('focusin', clear, { signal });
     board.addEventListener('focusout', event => {
-        if (!board.contains(event.relatedTarget)) arm(5000);
+        if (board.contains(event.relatedTarget)) return;
+        // Read :focus-within after the focus transition has settled.
+        queueMicrotask(() => { if (!signal.aborted) arm(5000); });
     }, { signal });
     board.addEventListener('keydown', event => {
         if (event.key === 'Escape') { userPaused = true; clear(); }

@@ -3,7 +3,7 @@ import { mountTestimonialsRotation } from './testimonials-rotation.js';
 
 export function mountTestimonialsWall(root, signal) {
     const board = root.querySelector('[data-testimonials-wall]');
-    if (!board || !window.IntersectionObserver) return { suspend() {}, resume() {} };
+    if (!board || !window.IntersectionObserver) return { suspend() {}, resume() {}, resize() {} };
 
     const rows = [...board.querySelectorAll('[data-testimonials-row]')];
     const phone = matchMedia('(max-width: 767px), (max-width: 1023px) and (pointer: coarse)');
@@ -70,5 +70,8 @@ export function mountTestimonialsWall(root, signal) {
     document.fonts?.ready.then(configure);
     configure();
 
-    return { suspend, resume };
+    return {
+        suspend, resume,
+        resize() { if (mode === 'rotation') controller?.resize(); },
+    };
 }

@@ -7,7 +7,17 @@ export function mountTestimonialsLoop(rows, direction, signal) {
     const rails = rows.map((row, index) => {
         const track = row.firstElementChild;
         const cards = [...track.children];
-        const state = { row, track, cards, phase: index / 2, step: 1, leading: -1, drift: index % 2 === 0 ? -1 : 1 };
+        const state = { row, track, cards, phase: index / 2, step: 1, leading: -1, drift: index % 2 === 0 ? -1 : 1, mouseOver: false };
+
+        function updateMouseHover(event) {
+            state.mouseOver = event.pointerType === 'mouse';
+        }
+
+        // Touch can leave CSS :hover set after the pointer has gone.
+        row.addEventListener('pointerenter', updateMouseHover, { signal });
+        row.addEventListener('pointermove', updateMouseHover, { signal });
+        row.addEventListener('pointerdown', updateMouseHover, { signal });
+        row.addEventListener('pointerleave', () => { state.mouseOver = false; }, { signal });
 
         function shift(amount) {
             state.phase += amount;
@@ -62,7 +72,7 @@ export function mountTestimonialsLoop(rows, direction, signal) {
         const seconds = time === undefined ? 0 : Math.min((now - time) / 1000, .05);
         time = now;
         rails.forEach(rail => {
-            if (rail.row.matches(':hover, :focus-within, [data-testimonial-dragging]')) return;
+            if (rail.mouseOver || rail.row.matches(':focus-within, [data-testimonial-dragging]')) return;
             rail.phase += rail.drift * 23 * seconds / rail.step;
             paintRail(rail);
         });
