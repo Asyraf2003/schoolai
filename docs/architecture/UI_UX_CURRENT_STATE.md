@@ -49,8 +49,14 @@ ukuran file, dan trade-off tersedia di [catatan uji PageSpeed](UI_UX_PAGESPEED_T
 Varian About, Program, dan Gallery tersedia di R2. Chromium lokal
 memilih poster responsif di profil yang didokumentasikan. Kandidat logo
 belum memenuhi ketajaman visual, sehingga batch ini mempertahankan logo
-produksi. Berikutnya pemilik menerapkan batch poster dan mengukur ulang
-dengan profil PageSpeed yang sama.
+produksi. Verifikasi pascadeploy `PASS` untuk batch poster. Laporan mobile
+menunjukkan peluang penghematan gambar turun dari 958 ke 72 KiB dan LCP
+tetap 3,8 detik. Data laporan mengonfirmasi paragraf Hero sebagai elemen LCP
+dan jeda render 1.143 ms di trace asli. Uji HTTP terkontrol mendukung
+pengiriman inline untuk bundle CSS homepage. Median LCP kunjungan pertama
+turun 232 ms. CSS memakai nonce CSP, dan mode HMR tetap memakai tag Vite.
+Build, tes PHP, Chromium, dan WebKitGTK lulus untuk cakupan CSS. Hasil LCP
+produksi `BLOCKED_BY_MISSING_EVIDENCE` hingga PageSpeed Mobile pascadeploy.
 
 ## Testimonials touch translation and quote layout — 2026-12-01
 
