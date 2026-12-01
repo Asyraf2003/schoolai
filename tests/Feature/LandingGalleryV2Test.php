@@ -37,7 +37,7 @@ it('renders thirty-four media with four random bottom side picks in order before
         ->and(min($counts))->toBeGreaterThanOrEqual(3)
         ->and(array_sum($counts))->toBe(34)
         ->and($dom->query('//*[@data-gallery-item][@aria-hidden="true"]')->length)->toBe(24)
-        ->and($dom->query('//img[@data-gallery-poster][@loading="lazy"]')->length)->toBe(34)
+        ->and($dom->query('//img[@data-gallery-poster][@loading="lazy"][contains(@srcset, " 480w")][contains(@srcset, " 800w")][@sizes]')->length)->toBe(34)
         ->and($dom->query('//video[@data-gallery-video][@src or @poster]')->length)->toBe(0)
         ->and($dom->query('//video[@data-gallery-video][@preload="none"]')->length)->toBeGreaterThanOrEqual(15);
 })->with(['id', 'en', 'ar']);

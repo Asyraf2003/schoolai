@@ -20,7 +20,9 @@
                 <summary class="program__trigger" data-program-open aria-controls="{{ $item['id'] }}-detail" aria-label="{{ __('home_program.open_item', ['program' => $item['title']]) }}">
                     <span class="program__card-reveal">
                         <span class="program__image-wrap">
-                            <img src="{{ $item['media']['url'] }}" alt="" width="1800" height="1200" loading="lazy" decoding="async" style="object-position: {{ $item['media']['position'] }}">
+                            <img src="{{ $item['media']['url'] }}" srcset="{{ $item['media']['srcset'] }}"
+                                sizes="(min-width: 768px) min(424px, 22vw), 45vw"
+                                alt="" width="1800" height="1200" loading="lazy" decoding="async" style="object-position: {{ $item['media']['position'] }}">
                         </span>
                         <span class="program__caption">
                             <span class="program__eyebrow">{{ $item['eyebrow'] }}</span>
