@@ -33,7 +33,9 @@
                     @php($item = $gallery['items'][$index])
                     <figure class="gallery__item" data-gallery-item data-media-type="{{ $item['type'] }}"
                             @unless ($loop->parent->first) aria-hidden="true" @endunless>
-                        <img src="{{ $item['poster'] }}" alt="{{ $loop->parent->first ? $item['title'] : '' }}" width="1600" height="900" loading="lazy" decoding="async" data-gallery-poster>
+                        <img src="{{ $item['poster'] }}" srcset="{{ $item['srcset'] }}"
+                            sizes="{{ $loop->parent->first && $loop->first ? '88vw' : '40vw' }}"
+                            alt="{{ $loop->parent->first ? $item['title'] : '' }}" width="1600" height="900" loading="lazy" decoding="async" data-gallery-poster>
                         @if ($item['type'] === 'video')
                             <video data-gallery-video data-src="{{ $item['url'] }}" preload="none" muted loop playsinline aria-hidden="true"></video>
                         @endif

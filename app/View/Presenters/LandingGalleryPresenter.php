@@ -20,6 +20,7 @@ final class LandingGalleryPresenter
 
             return ['url' => $video ? rtrim(config('media.public_url'), '/').'/gallery/media/'.$video.'-v1.mp4' : $poster,
                 'type' => $video ? 'video' : 'photo', 'poster' => $poster,
+                'srcset' => config('media.static.school_life_sources.'.$photo),
                 'title' => $index === null ? __('gallery_v2.taekwondo') : $facilities[$index]['title']];
         }, $sources);
 

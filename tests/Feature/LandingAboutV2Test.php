@@ -51,6 +51,9 @@ it('uses configured derivatives and geometry33 without legacy Vision or About pr
         ->not->toContain(__('home.about_stats_story.media_label'));
     foreach (['about', 'vision', 'mission'] as $key) {
         expect($about['stories'][$key]['media']['poster'])->toEndWith('/site/about-v2/'.$key.'-poster-v1.webp');
+        expect($html)->toContain('/site/about-v2/'.$key.'-poster-672-v1.webp 672w')
+            ->toContain('/site/about-v2/'.$key.'-poster-960-v1.webp 960w')
+            ->toContain('/site/about-v2/'.$key.'-poster-v1.webp 1280w');
         expect($about['stories'][$key]['media']['preview'])->toEndWith('/site/about-v2/'.$key.'-preview-v1.mp4');
         expect($about['stories'][$key])->not->toHaveKey('cta')->not->toHaveKey('media_label');
     }

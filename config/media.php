@@ -28,6 +28,26 @@ foreach ([
     $schoolLife[$name] = $publicUrl.'/site/school-life/'.$name.'-v1.webp';
 }
 
+$schoolLifeSources = [];
+foreach ([
+    'aula' => 1920,
+    'fullday' => 1920,
+    'gigianak' => 1920,
+    'labit' => 1920,
+    'mushalla' => 1920,
+    'parenting' => 1920,
+    'perpustakaan' => 1920,
+    'pidato' => 1067,
+    'psikolog' => 1920,
+    'renang' => 1920,
+    'solatjamaah' => 1100,
+    'taekwondo' => 1920,
+    'tahfiz' => 1462,
+] as $name => $originalWidth) {
+    $prefix = $publicUrl.'/site/school-life/'.$name;
+    $schoolLifeSources[$name] = "$prefix-480-v1.webp 480w, $prefix-800-v1.webp 800w, {$schoolLife[$name]} {$originalWidth}w";
+}
+
 $testimonials = [
     'default' => $publicUrl.'/site/testimonials/cwe-v1.webp',
     'rahardian' => $publicUrl.'/site/testimonials/rahardian-v1.webp',
@@ -54,15 +74,21 @@ return [
     'about_v2' => [
         'about' => [
             'poster' => $publicUrl.'/site/about-v2/about-poster-v1.webp',
+            'poster_672' => $publicUrl.'/site/about-v2/about-poster-672-v1.webp',
+            'poster_960' => $publicUrl.'/site/about-v2/about-poster-960-v1.webp',
             'preview' => $publicUrl.'/site/about-v2/about-preview-v1.mp4',
             'full' => $publicUrl.'/about/media/main/ad3344ec-86c3-42d6-98d0-4e35b3863888.mp4',
         ],
         'vision' => [
             'poster' => $publicUrl.'/site/about-v2/vision-poster-v1.webp',
+            'poster_672' => $publicUrl.'/site/about-v2/vision-poster-672-v1.webp',
+            'poster_960' => $publicUrl.'/site/about-v2/vision-poster-960-v1.webp',
             'preview' => $publicUrl.'/site/about-v2/vision-preview-v1.mp4',
         ],
         'mission' => [
             'poster' => $publicUrl.'/site/about-v2/mission-poster-v1.webp',
+            'poster_672' => $publicUrl.'/site/about-v2/mission-poster-672-v1.webp',
+            'poster_960' => $publicUrl.'/site/about-v2/mission-poster-960-v1.webp',
             'preview' => $publicUrl.'/site/about-v2/mission-preview-v1.mp4',
             'full' => $publicUrl.'/site/vision/mission-video-v1.mp4',
         ],
@@ -71,6 +97,7 @@ return [
     'static' => [
         'hero_school' => $publicUrl.'/site/hero/hero-school.webp',
         'school_life' => $schoolLife,
+        'school_life_sources' => $schoolLifeSources,
         'testimonials' => $testimonials,
 
         'language_flags' => [

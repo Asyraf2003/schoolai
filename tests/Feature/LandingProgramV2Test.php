@@ -40,7 +40,7 @@ it('keeps copy and media localized with accessible disclosures and intent-only d
 
     expect($dom->query('//details[@data-program-card]/summary[@data-program-open]')->length)->toBe(8);
     expect($dom->query('//details/article[@data-program-detail]')->length)->toBe(8);
-    expect($dom->query('//summary//img[@loading="lazy"][@width][@height]')->length)->toBe(8);
+    expect($dom->query('//summary//img[@loading="lazy"][@width][@height][contains(@srcset, " 480w")][contains(@srcset, " 800w")][@sizes]')->length)->toBe(8);
     expect($dom->query('//*[@data-program-image][@src]')->length)->toBe(0);
     expect($dom->query('//dialog[@data-program-dialog]')->length)->toBe(1);
     expect($dom->query('//*[@data-program-type-line]')->length)->toBe(20);

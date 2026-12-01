@@ -34,6 +34,7 @@ final class LandingProgramPresenter
                     'id' => 'program-'.Str::lower($item['code']),
                     'media' => [
                         'url' => config('media.static.school_life.'.$media['key']),
+                        'srcset' => config('media.static.school_life_sources.'.$media['key']),
                         'position' => $media['position'],
                     ],
                     'title_scale' => $length <= 12 ? 'short' : ($length <= 20 ? 'medium' : 'long'),

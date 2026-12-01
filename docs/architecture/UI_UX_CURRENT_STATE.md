@@ -40,6 +40,18 @@ PROOF / STATUS: source and regression assertions committed. Full browser/visual,
 
 
 
+## PageSpeed homepage dan media responsif — 2026-12-01
+
+Pemilik memprioritaskan logo header dan varian kecil poster About. Cloudflare
+Web Analytics tetap aktif. Investigasi LCP ditunda sampai pembahasan data
+mentah PageSpeed. Baseline, percobaan yang tidak menunjukkan perbaikan LCP,
+ukuran file, dan trade-off tersedia di [catatan uji PageSpeed](UI_UX_PAGESPEED_TRIALS_2026-12-01.md).
+Varian About, Program, dan Gallery tersedia di R2. Chromium lokal
+memilih poster responsif di profil yang didokumentasikan. Kandidat logo
+belum memenuhi ketajaman visual, sehingga batch ini mempertahankan logo
+produksi. Berikutnya pemilik menerapkan batch poster dan mengukur ulang
+dengan profil PageSpeed yang sama.
+
 ## Testimonials touch translation and quote layout — 2026-12-01
 
 FACT: Chromium 158 at 1024 px kept the touched rail hovered for 6.2 seconds after EN/AR translation released focus. EN text clipped at 390 px and 1024 px.
