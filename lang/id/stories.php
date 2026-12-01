@@ -1,8 +1,8 @@
 <?php
 
 return [
-    'title' => 'Stories & Insights',
-    'lines' => ['Stories &', 'Insights'],
+    'title' => 'Cerita & Wawasan',
+    'lines' => ['Cerita &', 'Wawasan'],
     'features' => [
         ['title' => 'Menjelajah Dunia Digital', 'description' => 'Cerita singkat tentang rasa ingin tahu anak saat mengeksplorasi teknologi dan menemukan hal baru bersama.'],
         ['title' => 'Belajar Nilai dalam Keseharian', 'description' => 'Kebiasaan baik dibangun melalui pengalaman beribadah dan belajar bersama di lingkungan sekolah.'],
