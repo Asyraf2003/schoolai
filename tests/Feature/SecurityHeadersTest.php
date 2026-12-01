@@ -3,6 +3,7 @@
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Vite;
 
 uses(RefreshDatabase::class);
 
@@ -98,6 +99,32 @@ it('allows Cloudflare Web Analytics only on production public pages', function (
         ->not->toContain('google-analytics.com')
         ->not->toContain('fonts.googleapis.com')
         ->not->toContain('fonts.gstatic.com');
+});
+
+it('delivers the built homepage stylesheet once with the response style nonce', function (): void {
+    $response = $this->get(route('home'))->assertOk();
+    $content = $response->getContent();
+    $policy = (string) $response->headers->get('Content-Security-Policy');
+
+    expect(preg_match("/style-src 'self' 'nonce-([^']+)'/", $policy, $matches))->toBe(1);
+    expect($content)
+        ->toContain('<style nonce="'.$matches[1].'">'.Vite::content('resources/css/index.css').'</style>')
+        ->not->toContain(Vite::asset('resources/css/index.css'));
+});
+
+it('keeps the homepage stylesheet on the Vite dev server in hot mode', function (): void {
+    $hotFile = tempnam(sys_get_temp_dir(), 'schoolai-vite-') ?: throw new RuntimeException('Unable to create a Vite hot file for this test.');
+
+    try {
+        file_put_contents($hotFile, 'http://localhost:5173');
+        Vite::useHotFile($hotFile);
+
+        $this->get(route('home'))->assertOk()
+            ->assertSee('http://localhost:5173/@vite/client')
+            ->assertSee('http://localhost:5173/resources/css/index.css');
+    } finally {
+        unlink($hotFile);
+    }
 });
 
 it('adds the same security policy to authenticated admin pages', function (): void {

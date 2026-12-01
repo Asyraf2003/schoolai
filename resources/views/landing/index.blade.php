@@ -21,7 +21,12 @@
     @else
         <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ Vite::asset('resources/fonts/inter/inter-latin-variable.woff2') }}">
     @endif
-    @vite(['resources/css/index.css', 'resources/js/index.js'])
+    @if (Vite::isRunningHot())
+        @vite(['resources/css/index.css', 'resources/js/index.js'])
+    @else
+        <style nonce="{{ Vite::cspNonce() }}">{!! Vite::content('resources/css/index.css') !!}</style>
+        @vite('resources/js/index.js')
+    @endif
 </head>
 <body class="landing">
     <a class="skip-link" href="#main-content">{{ __('home.accessibility.skip_to_content') }}</a>
