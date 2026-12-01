@@ -90,3 +90,19 @@ it('does not query a Program or Values database domain', function (): void {
 
     expect(implode(' ', $queries))->not->toContain('programs')->not->toContain('values');
 });
+
+it('uses Indonesian titles for all featured program cards', function (): void {
+    app()->setLocale('id');
+    $program = app(LandingProgramPresenter::class)->present();
+
+    expect(array_column($program['items'], 'title', 'code'))->toBe([
+        'TQ' => 'Tahfidz Al-Qur’an',
+        'KH' => 'Khitobah (Pidato)',
+        'LC' => 'Klub Bahasa Arab & Inggris',
+        'SJ' => 'Pembiasaan Sholat Berjamaah',
+        'TS' => 'Taekwondo & Renang',
+        'IT' => 'Kelas Teknologi Informasi',
+        'FD' => 'Sekolah Sehari Penuh',
+        'SC' => 'Konsep Kelas Kecil',
+    ]);
+});

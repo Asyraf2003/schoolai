@@ -12,42 +12,42 @@ return [
 
     'auth' => [
         'navigation' => [
-            'login' => 'Login',
-            'toggle' => 'Buka pilihan login',
+            'login' => 'Masuk',
+            'toggle' => 'Buka pilihan masuk',
             'guru' => 'Guru',
             'guru_description' => 'Masuk dengan akun Google yang terdaftar.',
             'murid' => 'Murid',
-            'murid_description' => 'Masuk dengan ID siswa dan password.',
+            'murid_description' => 'Masuk dengan ID siswa dan kata sandi.',
         ],
         'portal' => [
-            'title' => 'Login',
+            'title' => 'Masuk',
             'heading' => 'Pilih jenis akun',
-            'description' => 'Pilih akses Guru atau Murid untuk melanjutkan ke halaman login.',
+            'description' => 'Pilih akses Guru atau Murid untuk melanjutkan ke halaman masuk.',
             'choices_label' => 'Pilihan jenis akun',
-            'back_choices' => 'Kembali ke pilihan login',
+            'back_choices' => 'Kembali ke pilihan masuk',
         ],
         'login' => [
-            'title' => 'Login',
-            'heading' => 'Login',
+            'title' => 'Masuk',
+            'heading' => 'Masuk',
             'description' => 'Masuk menggunakan akun Google untuk melanjutkan.',
             'google_button' => 'Masuk dengan Google',
             'back_home' => 'Kembali ke beranda',
         ],
 
         'guru_login' => [
-            'title' => 'Login Guru',
-            'heading' => 'Login Guru',
+            'title' => 'Masuk Guru',
+            'heading' => 'Masuk Guru',
             'description' => 'Gunakan akun Google yang telah didaftarkan oleh sekolah.',
             'google_button' => 'Masuk dengan Google',
             'loading' => 'Menghubungkan…',
         ],
 
         'student_login' => [
-            'title' => 'Login Murid',
-            'heading' => 'Login Murid',
-            'description' => 'Gunakan ID siswa dan password yang diberikan sekolah.',
+            'title' => 'Masuk Murid',
+            'heading' => 'Masuk Murid',
+            'description' => 'Gunakan ID siswa dan kata sandi yang diberikan sekolah.',
             'student_id' => 'ID siswa',
-            'password' => 'Password',
+            'password' => 'Kata sandi',
             'submit' => 'Masuk',
             'loading' => 'Memeriksa…',
             'locked_countdown' => 'Coba lagi dalam :seconds detik',
@@ -62,15 +62,15 @@ return [
         ],
 
         'errors' => [
-            'google_failed' => 'Login Google gagal. Coba lagi.',
+            'google_failed' => 'Gagal masuk dengan Google. Coba lagi.',
             'google_missing_email' => 'Akun Google tidak memiliki email yang bisa digunakan.',
             'google_unverified_email' => 'Email Google belum terverifikasi.',
             'google_identity_conflict' => 'Identitas Google tidak cocok dengan akun yang tersimpan. Hubungi administrator.',
             'account_disabled' => 'Akun ini telah dinonaktifkan. Hubungi administrator.',
             'access_unavailable' => 'Akun belum terdaftar atau belum memiliki akses.',
-            'student_credentials' => 'ID siswa atau password tidak sesuai.',
+            'student_credentials' => 'ID siswa atau kata sandi tidak sesuai.',
             'student_locked' => 'Terlalu banyak percobaan. Coba lagi setelah satu menit.',
-            'login_failed' => 'Login gagal. Silakan coba lagi.',
+            'login_failed' => 'Gagal masuk. Silakan coba lagi.',
             'network' => 'Layanan tidak dapat dihubungi. Coba lagi.',
         ],
 
@@ -81,8 +81,8 @@ return [
     ],
 
     'dashboard' => [
-        'title' => 'Dashboard',
+        'title' => 'Dasbor',
         'heading' => 'Selamat datang',
-        'logout' => 'Logout',
+        'logout' => 'Keluar',
     ],
 ];
