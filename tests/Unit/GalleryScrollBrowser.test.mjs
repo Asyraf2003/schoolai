@@ -8,8 +8,9 @@ for (const engine of engines) {
         const runtime = await session(engine);
         const { page } = runtime;
         const cases = [];
+        const locales = (process.env.PROGRAM_GALLERY_LOCALES ?? 'en,id,ar').split(',');
         try {
-            for (const lang of (process.env.PROGRAM_GALLERY_LOCALES ?? 'en,id,ar').split(',')) {
+            for (const lang of locales) {
                 await locale(page, lang);
                 assert.equal(await page.locator('[data-gallery-video][src]').count(), 0, 'no video transfer before gallery proximity');
                 await galleryReady(page);
