@@ -56,7 +56,7 @@ jobs:
           for name in labit mushalla aula renang taekwondo perpustakaan psikolog parenting gigianak fullday; do
             curl -fL --retry 2 "https://media.almustaqbal.sch.id/site/school-life/$name-v1.webp" -o "/tmp/scroll-posters/$name-v1.webp"
           done
-          for name in cwe cwo; do
+          for name in cwe rahardian alqarana wulan heydar zetira devira dewikartika ghea maylina; do
             curl -fL --retry 2 "https://media.almustaqbal.sch.id/site/testimonials/$name-v1.webp" -o "/tmp/testimonial-photos/$name-v1.webp"
           done
           curl -fL --retry 2 https://cdn.jsdelivr.net/npm/gsap@3.7.1/dist/gsap.min.js -o /tmp/scroll-gsap.min.js

@@ -26,10 +26,13 @@ export function mountTestimonials(root) {
         touchCard = event.pointerType === 'touch' ? event.target.closest('[data-testimonial-card]') : null;
     }, { signal });
     root.addEventListener('pointercancel', () => { touchCard = null; }, { signal });
+    root.addEventListener('keydown', () => { touchCard = null; }, { signal });
 
     root.addEventListener('click', event => {
         const translate = event.target.closest('[data-testimonial-translate]');
         if (translate && !translate.hidden) {
+            const pointerActivation = event.detail > 0 || event.pointerType === 'touch'
+                || (touchCard && touchCard === translate.closest('[data-testimonial-card]'));
             clear();
             const excerpt = translate.parentElement;
             const quote = excerpt.querySelector('[data-testimonial-quote]');
@@ -38,10 +41,12 @@ export function mountTestimonials(root) {
             quote.firstElementChild.textContent = translate.dataset.testimonialTranslate;
             // Pointer activation must not leave the motion controller focus-paused.
             // Keyboard and assistive activation retain a readable focus target.
-            if (event.detail && document.activeElement === translate) translate.blur();
+            if (pointerActivation && document.activeElement === translate) translate.blur();
+            excerpt.setAttribute('data-testimonial-translated', '');
             excerpt.removeAttribute('data-testimonial-translate-ready');
             translate.hidden = true;
-            if (!event.detail) {
+            wall.resize();
+            if (!pointerActivation) {
                 quote.tabIndex = -1;
                 quote.focus({ preventScroll: true });
             }
