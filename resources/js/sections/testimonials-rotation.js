@@ -24,9 +24,7 @@ export function mountTestimonialsRotation(board, rows, direction, signal) {
     const cursors = [2, 2];
     const animations = new Map();
     const timers = new Set();
-    let running = false;
-    let entered = false;
-    let userPaused = false;
+    let running = false, entered = false, userPaused = false, measureFrame = 0;
 
     function place(slot, card) {
         card.hidden = false;
@@ -173,15 +171,13 @@ export function mountTestimonialsRotation(board, rows, direction, signal) {
     }, { signal });
 
     cards.forEach(card => { card.hidden = true; });
-    slots.forEach(slot => {
-        place(slot, slot.card);
-        slot.card.setAttribute('data-testimonial-pending', '');
-    });
-    resize();
+    slots.forEach(slot => { place(slot, slot.card); slot.card.setAttribute('data-testimonial-pending', ''); });
+    measureFrame = requestAnimationFrame(() => { measureFrame = 0; resize(); });
 
     return {
         start, stop, resize,
         destroy() {
+            cancelAnimationFrame(measureFrame);
             stop();
             board.removeAttribute('tabindex');
             board.removeAttribute('data-testimonial-dragging');

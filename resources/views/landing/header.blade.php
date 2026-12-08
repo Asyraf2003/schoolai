@@ -31,7 +31,7 @@
                                         <form method="POST" action="{{ route('language.switch', $option['locale']) }}">
                                             @csrf
                                             <button type="submit" data-locale="{{ $option['locale'] }}" @if (app()->getLocale() === $option['locale']) aria-current="true" @endif>
-                                                <img class="site-header__flag" src="{{ config('media.static.language_flags.'.$option['locale']) }}" width="28" height="28" alt="">
+                                                <img class="site-header__flag" src="{{ config('media.static.language_flags.'.$option['locale']) }}" width="28" height="28" alt="" loading="lazy" decoding="async">
                                                 <span class="sr-only">{{ $option['label'] }}</span>
                                             </button>
                                         </form>

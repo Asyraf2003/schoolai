@@ -11,6 +11,7 @@ export function mountSectionHeading(root, name, duration, travel) {
     let animations = [];
     let suspended = false;
     let disposed = false;
+    let frame = 0;
     const setState = value => { state = value; heading.dataset.headingState = value; };
     const release = () => { animations.forEach(animation => animation.cancel()); animations = []; };
     const synchronize = () => animations.forEach(animation => {
@@ -53,16 +54,18 @@ export function mountSectionHeading(root, name, duration, travel) {
         }
     };
     const trigger = () => {
+        frame = 0;
         if (state !== 'idle' || suspended || document.hidden) return;
         const box = heading.getBoundingClientRect();
         if (box.top < document.documentElement.clientHeight * .88 && box.bottom > 0) start();
     };
+    const schedule = () => { if (!frame && state === 'idle' && !suspended && !disposed) frame = requestAnimationFrame(trigger); };
     const configure = () => {
         if (motion.matches || !('IntersectionObserver' in window) || !heading.animate) fallback();
         else if (state === 'idle') {
             heading.dataset.revealed = 'false';
             setState('idle');
-            trigger();
+            schedule();
         }
     };
     window.addEventListener('scroll', trigger, { passive: true, signal });
@@ -74,7 +77,7 @@ export function mountSectionHeading(root, name, duration, travel) {
         suspend() { suspended = true; synchronize(); },
         resume() { suspended = false; synchronize(); trigger(); },
         dispose() {
-            disposed = true; version++; release(); lifecycle.abort();
+            disposed = true; version++; cancelAnimationFrame(frame); release(); lifecycle.abort();
             delete heading.dataset.headingState; delete heading.dataset.revealed;
         },
     };

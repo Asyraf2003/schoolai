@@ -26,7 +26,7 @@
                                  alt="" loading="lazy" decoding="async" width="1600" height="900">
                             @if($isVideo)
                                 <video class="stories__feature-video" data-stories-video data-src="{{ $cover }}"
-                                       poster="{{ $poster }}"
+                                       data-poster="{{ $poster }}"
                                        preload="none" muted loop playsinline aria-hidden="true"></video>
                             @endif
                         @endif

@@ -23,7 +23,7 @@ export async function session(engine, options = {}) {
     const requests = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('request', request => requests.push(request.url()));
-    if (process.env.PROGRAM_LOGO_FIXTURE) await page.route('**/site/brand/logo-nav-v1.webp', route => route.fulfill({
+    if (process.env.PROGRAM_LOGO_FIXTURE) await page.route('**/site/brand/logo-nav-v3.webp', route => route.fulfill({
         path: process.env.PROGRAM_LOGO_FIXTURE, contentType: 'image/webp',
     }));
     if (process.env.PROGRAM_SCHOOL_LIFE_FIXTURES) await page.route('**/site/school-life/*-v1.webp', async route => {

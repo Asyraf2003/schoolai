@@ -3,6 +3,7 @@ import { bindTestimonialsDrag } from './testimonials-drag.js';
 export function mountTestimonialsLoop(rows, direction, signal) {
     let running = false;
     let frame = 0;
+    let measureFrame = 0;
     let time;
     const rails = rows.map((row, index) => {
         const track = row.firstElementChild;
@@ -59,9 +60,12 @@ export function mountTestimonialsLoop(rows, direction, signal) {
     }
 
     function resize() {
-        rails.forEach(rail => {
+        const steps = rails.map(rail => {
             const gap = parseFloat(getComputedStyle(rail.track).columnGap) || 0;
-            rail.step = rail.cards[0].getBoundingClientRect().width + gap;
+            return rail.cards[0].getBoundingClientRect().width + gap;
+        });
+        rails.forEach((rail, index) => {
+            rail.step = steps[index];
             paintRail(rail);
         });
     }
@@ -86,12 +90,13 @@ export function mountTestimonialsLoop(rows, direction, signal) {
         time = undefined;
     }
 
-    resize();
+    measureFrame = requestAnimationFrame(() => { measureFrame = 0; resize(); });
     return {
         resize,
         start() { if (!running) { running = true; frame = requestAnimationFrame(tick); } },
         stop,
         destroy() {
+            cancelAnimationFrame(measureFrame);
             stop();
             rails.forEach(({ row, track, cards }) => {
                 row.removeAttribute('tabindex');

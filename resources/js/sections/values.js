@@ -36,7 +36,7 @@ export function mountValues(world) {
         clear();
         if (motion.matches || !('IntersectionObserver' in window)) return;
         world.setAttribute('data-values-enhanced', '');
-        paint();
+        if (!frame) frame = requestAnimationFrame(paint);
         observer = new IntersectionObserver(entries => {
             active = entries.some(entry => entry.isIntersecting);
             if (active) schedule(); else cancel();

@@ -21,6 +21,7 @@ final class LandingHeroPresenter
             'type' => 'video', 'render_type' => 'video',
             'media_url' => config('media.homepage_hero_video_url'),
             'poster_url' => config('media.static.hero_school'),
+            'poster_srcset' => config('media.static.hero_school_sources'),
             'media_alt' => $fallback['media_alt'] ?? 'Al Mustaqbal School',
             'eyebrow' => $isCampaign ? __('runtime.home.ppdb_campaign_eyebrow') : ($fallback['eyebrow'] ?? ''),
             'title' => $isCampaign ? __('runtime.home.ppdb_campaign_title') : ($fallback['title'] ?? 'Al Mustaqbal School'),

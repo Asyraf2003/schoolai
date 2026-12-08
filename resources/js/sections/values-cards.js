@@ -39,27 +39,32 @@ export function mountValuesCards(root) {
         const desktop = innerWidth >= 1280;
         const headline = root.querySelector('.values__header');
         const overlap = Math.min(160, Math.max(112, innerHeight * .15));
-        track.style.setProperty('--values-cards-start', `${headline.offsetTop + headline.offsetHeight - overlap}px`);
+        const startOffset = headline.offsetTop + headline.offsetHeight - overlap;
         const heights = cards.map(card => card.offsetHeight);
         // Read the resolved length: the shared token itself contains min/clamp.
         const header = parseFloat(getComputedStyle(root).scrollMarginBlockStart) || 0;
+        const rowGap = parseFloat(getComputedStyle(stage).rowGap) || 0;
         const tooTall = Math.max(...heights) + 48 > innerHeight - header;
         const flow = !capable || motion.matches || tooTall;
-        root.toggleAttribute('data-cards-flow', flow);
-        if (desktop && !flow) {
-            const span = Math.max(0, track.offsetHeight - viewport.offsetHeight);
-            release.style.setProperty('--values-cards-release-height',
-                `${(track.offsetHeight - valuesExitScrollOffset(1, span)).toFixed(2)}px`);
-        } else release.style.removeProperty('--values-cards-release-height');
+        const wasFlow = root.hasAttribute('data-cards-flow');
+        track.style.setProperty('--values-cards-start', `${startOffset}px`);
+        if (wasFlow !== flow) root.toggleAttribute('data-cards-flow', flow);
+        const trackHeight = track.offsetHeight;
+        const viewportHeight = viewport.offsetHeight;
         const stageBox = viewport.getBoundingClientRect();
         const rects = cards.map(card => card.getBoundingClientRect());
+        if (desktop && !flow) {
+            const span = Math.max(0, trackHeight - viewportHeight);
+            release.style.setProperty('--values-cards-release-height',
+                `${(trackHeight - valuesExitScrollOffset(1, span)).toFixed(2)}px`);
+        } else release.style.removeProperty('--values-cards-release-height');
         const mode = desktop ? 4 : innerWidth >= 768 ? 3 : 1;
         geometry = {
             mode, flow, stageHeight: stageBox.height,
             stageCenterX: stageBox.left + stageBox.width / 2,
             stageCenterY: stageBox.top + stageBox.height / 2,
             cardWidth: rects[0].width, cardHeight: Math.max(...heights),
-            rowGap: parseFloat(getComputedStyle(stage).rowGap) || 0,
+            rowGap,
             stickyTop: header,
             slots: rects.map(rect => ({ centerX: rect.left + rect.width / 2, centerY: rect.top + rect.height / 2 })),
         };
@@ -124,7 +129,7 @@ export function mountValuesCards(root) {
     window.addEventListener('resize', invalidate, { signal });
     motion.addEventListener('change', () => { measure(); if (motion.matches) reset(); schedule(); }, { signal });
     document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); else schedule(); running(); }, { signal });
-    measure();
+    schedule();
     return {
         suspend() { suspended = true; cancel(); },
         resume() { suspended = false; invalidate(); running(); },

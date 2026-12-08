@@ -96,8 +96,7 @@
     .stories__sequence[data-stories-sequence-enabled] .stories__feature-media,
     .stories__sequence[data-stories-sequence-enabled] .stories__feature::after {
         opacity: var(--stories-media-opacity, 0);
-        filter: blur(calc((1 - var(--stories-media-opacity, 0)) * 8px));
-        transition: opacity 280ms ease, filter 280ms ease;
+        transition: opacity 280ms ease;
     }
 }
 @media (prefers-reduced-motion: reduce) {

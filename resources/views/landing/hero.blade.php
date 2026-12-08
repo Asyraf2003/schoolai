@@ -7,11 +7,11 @@
                 data-title="{{ $slide['title'] }}">
                 <div class="hero__media" data-media-fallback>
                     <img src="{{ $slide['render_type'] === 'video' ? $slide['poster_url'] : $slide['media_url'] }}"
+                        @if ($slide['render_type'] === 'video' && ! empty($slide['poster_srcset'])) srcset="{{ $slide['poster_srcset'] }}" sizes="100vw" @endif
                         alt="{{ $slide['media_alt'] }}" width="1920" height="1080" decoding="async"
                         @if ($loop->first) fetchpriority="high" loading="eager" @else loading="lazy" @endif>
                     @if ($slide['render_type'] === 'video')
-                        <video data-video muted playsinline preload="none" aria-hidden="true" tabindex="-1"
-                            poster="{{ $slide['poster_url'] }}">
+                        <video data-video muted playsinline preload="none" aria-hidden="true" tabindex="-1">
                             <source data-src="{{ $slide['media_url'] }}" type="{{ $slide['video_mime_type'] }}">
                         </video>
                     @endif

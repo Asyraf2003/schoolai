@@ -61,7 +61,7 @@ export function mountStoriesEdgeHeading(root) {
         const on = desktop.matches && !reduced.matches;
         enabled = on;
         edge.hidden = !on;
-        if (on) render();
+        if (on) schedule();
         else { edge.style.opacity = '0'; edge.style.filter = ''; }
     };
 

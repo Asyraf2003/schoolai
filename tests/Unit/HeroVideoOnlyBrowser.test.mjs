@@ -18,7 +18,7 @@ for (const engine of engines) {
                             videos: hero.querySelectorAll('video[data-video]').length,
                             kind: hero.querySelector('[data-slide]')?.dataset.kind,
                             videoSource: video?.querySelector('source')?.dataset.src,
-                            poster: video?.getAttribute('poster'),
+                            poster: hero.querySelector('.hero__media img')?.getAttribute('src'),
                             title: hero.querySelectorAll('h1.hero__title').length,
                             previous: hero.querySelectorAll('[data-previous]').length,
                             next: hero.querySelectorAll('[data-next]').length,
@@ -30,7 +30,7 @@ for (const engine of engines) {
                     assert.equal(state.slides, 1, lang + '/' + width + ' slides');
                     assert.equal(state.videos, 1, lang + '/' + width + ' videos');
                     assert.equal(state.kind, 'video');
-                    assert.ok(state.videoSource?.endsWith('/site/hero/homepage-opening-v2.mp4'));
+                    assert.ok(state.videoSource?.endsWith('/site/hero/homepage-opening-v3.mp4'));
                     assert.ok(state.poster?.endsWith('/site/hero/hero-school.webp'));
                     assert.equal(state.title, 1);
                     assert.equal(state.previous, 0);

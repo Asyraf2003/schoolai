@@ -81,7 +81,7 @@ for (const engine of engines) {
                     CSS.supports = (...args) => args[0] === 'transform-style' ? false : supports(...args);
                 });
                 if (failure === 'GSAP') await page.route('**/gsap@*/**', route => route.abort());
-                if (failure === 'media') await page.route('**/gallery-ornament-32-v3.webp', route => route.abort());
+                if (failure === 'media') await page.route('**/gallery-ornament-32-v4.webp', route => route.abort());
                 for (const lang of ['id', 'en', 'ar']) {
                     await locale(page, lang);
                     await page.evaluate(() => scrollTo(0, document.querySelector('[data-values]').getBoundingClientRect().top + scrollY + 1500));

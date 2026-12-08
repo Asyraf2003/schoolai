@@ -6,7 +6,7 @@ export function mountHeroTitles(root) {
     function fit() {
         if (disposed) return;
         titles.forEach(title => {
-            title.style.removeProperty('font-size');
+            if (title.style.fontSize) title.style.removeProperty('font-size');
             const normal = parseFloat(getComputedStyle(title).fontSize);
             const minimum = Math.min(normal, parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.5);
             let low = minimum;

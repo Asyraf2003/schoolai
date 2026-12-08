@@ -40,6 +40,16 @@ PROOF / STATUS: source and regression assertions committed. Full browser/visual,
 
 
 
+## PageSpeed homepage — R2 media, Best Practices 100, forced reflow, dan animasi — 2026-12-08
+
+FACT: Laporan PageSpeed produksi 2026-12-08 (`vpiov279qd832gz8f2dz24`) mencatat Mobile Performance 89 (LCP 3,8 dtk, SI 2,6 dtk, TBT 0 ms, CLS 0), Accessibility 100, Best Practices 92, SEO 100, Agentic Browsing 2/2, serta Desktop Best Practices 96. Audit langsung terhadap produksi dan R2 menemukan: `homepage-opening-v2.mp4` berukuran 94,9 MB (memicu unduhan awal ~8 MB dan `net::ERR_CONNECTION_FAILED`), `logo-nav-v1.webp` 64×64 di bawah kebutuhan 72×72, `gallery-ornament-32-v3.webp` 65,9 KB dan `mission-poster-672-v1.webp` 69,2 KB (total peluang gambar 73 KB), 4 poster `<video poster="...">` Stories mengunduh ~430 KB secara eager, 3 bendera bahasa header tanpa `loading="lazy"`, 10 forced reflow lintas `header-sound.js` (61 ms) dan `index.js`, serta 3 animasi non-composited `filter: blur()` di `stories-sequence.css` mobile.
+
+DECISION / EXECUTION: Publikasi enam kunci R2 immutable baru ke bucket `almustaqbal` (`logo-nav-v3.webp` 144×144 5,6 KB dari master 1920×1080 pemilik; `gallery-ornament-32-v4.webp` 192×192 5,8 KB untuk blend `multiply`; `mission-poster-672-v2.webp` 39,5 KB; `hero-school-640-v1.webp` 19,0 KB & `hero-school-1080-v1.webp` 34,1 KB; `homepage-opening-v3.mp4` 1280×720 H.264 `+faststart` 27,8 MB). Pembaruan `config/media.php`, `LandingHeroPresenter`, `hero.blade.php` (`srcset` poster + hapus `poster` ganda pada `<video>`), `index.blade.php` (`preconnect`/`dns-prefetch` ke `media.almustaqbal.sch.id`), `stories.blade.php` (`data-poster` lazy), `header.blade.php` (`loading="lazy"` bendera bahasa), `stories-sequence.css` (hapus transisi `filter` mobile), dan penjadwalan rAF/batching baca-tulis di `header-sound.js`, `hero-media.js`, `hero-title.js`, `scroll-indicator.js`, `section-heading.js`, `values.js`, `values-cards.js`, `gallery.js`, `testimonials-wall.js`, `testimonials-loop.js`, `testimonials-rotation.js`, `stories-media.js`, `stories-edge-heading.js`.
+
+PROOF: Seluruh 6 objek R2 terverifikasi `HTTP/2 200` `immutable` byte-exact di `media.almustaqbal.sch.id`. Pint, `git diff --check`, `npm run check:structure` (281 file, ≤ 200 baris), `npm run build`, dan 51 tes unit JS lulus (0 gagal). Suite PHP mencatat 280 lulus, 1 dilewati (`r2-write`), dan 2 gagal pre-existing di `PublicAuthAndPpdbAccessTest` akibat perubahan label `Login` → `Masuk` dari commit `91ff8fe1`. Lighthouse 13.7.0 Mobile lokal (Brotli + R2 produksi langsung) mencatat Accessibility 100, Best Practices 100 (0 console error, 0 low-res image), SEO 100, LCP 1,1 dtk (skor 1,00), FCP 1,1 dtk, CLS 0, 0 image delivery savings (`wastedBytes: 0`), dan 0 non-composited animations.
+
+STATUS: `PASS` untuk aset R2 dan pembuktian lokal; sertifikasi skor PageSpeed produksi `100/100/100/100` tetap `BLOCKED_BY_MISSING_EVIDENCE` sampai paket cPanel (`make deploy`) diunggah ke produksi, toggle Cloudflare (Email Address Obfuscation / Web Analytics sesuai keputusan pemilik) diterapkan, dan PageSpeed Mobile produksi dijalankan ulang.
+
 ## PageSpeed homepage dan media responsif — 2026-12-01
 
 Pemilik memprioritaskan logo header dan varian kecil poster About. Cloudflare
