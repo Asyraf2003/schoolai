@@ -39,7 +39,7 @@
         <h1 class="sr-only">{{ $pageTitle }}</h1>
         <figure class="coming-soon__media">
             <img src="{{ config('media.static.status.coming_soon') }}"
-                 alt="{{ $pageTitle }} — Segera Hadir / Coming Soon"
+                 alt="{{ $pageTitle }} (Segera Hadir / Coming Soon)"
                  width="1448" height="1086" decoding="async" fetchpriority="high">
         </figure>
     </main>

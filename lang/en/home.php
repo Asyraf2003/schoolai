@@ -178,7 +178,7 @@ return [
         'board_title' => 'Al Mustaqbal School',
         'headline_line_one' => 'Bold Ideas,',
         'headline_line_two' => 'Brought to Life',
-        'description' => 'Al Mustaqbal supports every child through a holistic education that unites the Qur’an, character, knowledge, languages, creativity, and courage—nurturing a Muslim generation that inspires, innovates, acts with integrity, and is ready to fulfil its role as Khalifatullah.',
+        'description' => 'Al Mustaqbal supports every child through a holistic education that unites the Qur’an, character, knowledge, languages, creativity, and courage. This education nurtures a Muslim generation that inspires, innovates, acts with integrity, and is ready to fulfil its role as Khalifatullah.',
         'cta' => 'Our Approach',
         'media_label' => 'Explore Our Journey',
         'media_alt' => 'The learning journey at Al Mustaqbal School',
