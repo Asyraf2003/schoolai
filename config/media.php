@@ -66,7 +66,7 @@ return [
     'public_url' => $publicUrl,
     'cache_control' => env('MEDIA_CACHE_CONTROL', 'public, max-age=31536000, immutable'),
 
-    'homepage_hero_video_url' => $publicUrl.'/site/hero/homepage-opening-v2.mp4',
+    'homepage_hero_video_url' => $publicUrl.'/site/hero/homepage-opening-v3.mp4',
     'homepage_about_video_url' => $publicUrl.'/about/media/main/ad3344ec-86c3-42d6-98d0-4e35b3863888.mp4',
     'homepage_vision_video_url' => $publicUrl.'/site/vision/vision-video-v1.mp4',
     'homepage_mission_video_url' => $publicUrl.'/site/vision/mission-video-v1.mp4',
@@ -87,7 +87,7 @@ return [
         ],
         'mission' => [
             'poster' => $publicUrl.'/site/about-v2/mission-poster-v1.webp',
-            'poster_672' => $publicUrl.'/site/about-v2/mission-poster-672-v1.webp',
+            'poster_672' => $publicUrl.'/site/about-v2/mission-poster-672-v2.webp',
             'poster_960' => $publicUrl.'/site/about-v2/mission-poster-960-v1.webp',
             'preview' => $publicUrl.'/site/about-v2/mission-preview-v1.mp4',
             'full' => $publicUrl.'/site/vision/mission-video-v1.mp4',
@@ -96,6 +96,9 @@ return [
 
     'static' => [
         'hero_school' => $publicUrl.'/site/hero/hero-school.webp',
+        'hero_school_sources' => $publicUrl.'/site/hero/hero-school-640-v1.webp 640w, '
+            .$publicUrl.'/site/hero/hero-school-1080-v1.webp 1080w, '
+            .$publicUrl.'/site/hero/hero-school.webp 1920w',
         'school_life' => $schoolLife,
         'school_life_sources' => $schoolLifeSources,
         'testimonials' => $testimonials,
@@ -107,7 +110,7 @@ return [
         ],
 
         'brand' => [
-            'logo_nav' => $publicUrl.'/site/brand/logo-nav-v1.webp',
+            'logo_nav' => $publicUrl.'/site/brand/logo-nav-v3.webp',
             'logo_footer' => $publicUrl.'/site/brand/logo-footer-v1.webp',
             'logo_square' => $publicUrl.'/site/brand/logo-square-v1.png',
             'favicon' => $publicUrl.'/site/brand/favicon-v1.ico',
@@ -125,7 +128,7 @@ return [
         ],
 
         'ornaments' => [
-            'geometry_32' => $publicUrl.'/site/ornaments/gallery-ornament-32-v3.webp',
+            'geometry_32' => $publicUrl.'/site/ornaments/gallery-ornament-32-v4.webp',
             'geometry_33' => $publicUrl.'/site/ornaments/gallery-ornament-33-v1.webp',
         ],
 

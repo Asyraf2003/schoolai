@@ -18,7 +18,7 @@ export function mountGallery(root) {
     let version = 0;
     let width = innerWidth, height = innerHeight;
     const preceding = root.previousElementSibling;
-    let precedingHeight = preceding?.offsetHeight;
+    let precedingHeight;
     let lastProgress = 0;
     let resizeIntent;
     let resizeState;
@@ -100,9 +100,10 @@ export function mountGallery(root) {
         reflowFrame = 0;
         root.removeAttribute('data-gallery-reflow-pending');
         if (suspended || disposed) return;
+        const nextPrecedingHeight = preceding?.offsetHeight;
+        const precedingChanged = precedingHeight !== nextPrecedingHeight;
+        precedingHeight = nextPrecedingHeight;
         const entryChanged = entry?.measure();
-        const precedingChanged = precedingHeight !== preceding?.offsetHeight;
-        precedingHeight = preceding?.offsetHeight;
         if (!timeline) { resizeState = null; return; }
         const signature = `${width}:${height}:${precedingHeight}:${root.offsetTop}:${root.offsetHeight}`;
         const state = resizeState;
@@ -133,7 +134,7 @@ export function mountGallery(root) {
     }) : null;
     if (preceding) reflow?.observe(preceding);
     entry = mountGalleryEntry(root, scheduleReflow);
-    entry.measure();
+    scheduleReflow();
     return {
         suspend() { suspended = true; cancelAnimationFrame(reflowFrame); reflowFrame = 0; timeline?.scrollTrigger.disable(false); media.suspend(); entry.suspend(); },
         resume() { suspended = false; timeline?.scrollTrigger.enable(false, false); reconcile(); prepare(); media.resume(); entry.resume(); },

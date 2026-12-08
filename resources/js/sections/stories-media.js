@@ -28,6 +28,7 @@ export function mountStoriesMedia(root) {
     const load = video => {
         if (!video) return;
         if (video.dataset.failed || video.hasAttribute('src')) return;
+        if (video.dataset.poster && !video.poster) video.poster = video.dataset.poster;
         video.src = video.dataset.src;
         video.preload = 'metadata';
         video.load();
@@ -62,11 +63,9 @@ export function mountStoriesMedia(root) {
             }
         });
     };
-    const render = () => {
-        frame = 0;
+    const paint = top => {
         if (!enabled || !layout || disposed) return;
-        const position = Math.max(0, Math.min(layout.travel,
-            -sequence.getBoundingClientRect().top));
+        const position = Math.max(0, Math.min(layout.travel, -top));
         const stageHeight = layout.stageHeight;
         const state = storiesMediaPose(position, layout.centers, stageHeight, mobile.matches);
         sequence.dataset.storiesProgress = (position / Math.max(1, layout.travel)).toFixed(5);
@@ -87,12 +86,18 @@ export function mountStoriesMedia(root) {
         });
         syncMedia(position, state);
     };
+    const render = () => {
+        frame = 0;
+        if (!enabled || !layout || disposed) return;
+        paint(sequence.getBoundingClientRect().top);
+    };
     const schedule = () => {
         if (enabled && !disposed && !suspended && near && !frame) frame = requestAnimationFrame(render);
     };
     const measure = () => {
         if (!enabled || disposed) return;
         const stageHeight = viewport.clientHeight;
+        const sequenceTop = sequence.getBoundingClientRect().top;
         const heights = copies.map(copy => copy.offsetHeight);
         const titleOffsets = copies.map(copy => {
             const title = copy.querySelector('h3').getBoundingClientRect();
@@ -102,7 +107,7 @@ export function mountStoriesMedia(root) {
         layout = { ...storiesCheckpoints(heights, stageHeight, mobile.matches, titleOffsets),
             heights, titleOffsets, stageHeight };
         sequence.style.setProperty('--stories-travel', Math.ceil(layout.travel) + 'px');
-        render();
+        paint(sequenceTop);
     };
     const scheduleMeasure = () => {
         if (!enabled || disposed || suspended || measureFrame) return;
@@ -111,7 +116,7 @@ export function mountStoriesMedia(root) {
     const configure = () => {
         enabled = capable && !reduced.matches;
         sequence.toggleAttribute('data-stories-sequence-enabled', enabled);
-        if (enabled) measure();
+        if (enabled) scheduleMeasure();
         else {
             cancelAnimationFrame(frame); frame = 0; layout = null;
             videos.forEach(release);

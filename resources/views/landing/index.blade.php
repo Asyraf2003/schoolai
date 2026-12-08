@@ -15,6 +15,8 @@
             document.documentElement.removeAttribute('data-landing-pending');
         }, { once: true });
     </script>
+    <link rel="preconnect" href="{{ config('media.public_url') }}">
+    <link rel="dns-prefetch" href="{{ config('media.public_url') }}">
     @if (app()->getLocale() === 'ar')
         <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ Vite::asset('node_modules/@fontsource/cairo/files/cairo-arabic-400-normal.woff2') }}">
         <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ Vite::asset('node_modules/@fontsource/cairo/files/cairo-arabic-700-normal.woff2') }}">

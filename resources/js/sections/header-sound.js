@@ -30,6 +30,7 @@ export function mountHeaderSound(button) {
     let scale = 1;
     let color = '#fff';
     let frame = 0;
+    let refreshFrame = 0;
     let previous = 0;
     let treatment = '';
     function draw() {
@@ -56,6 +57,7 @@ export function mountHeaderSound(button) {
         else previous = 0;
     }
     function refresh() {
+        refreshFrame = 0;
         cancelAnimationFrame(frame);
         frame = 0;
         previous = 0;
@@ -69,15 +71,20 @@ export function mountHeaderSound(button) {
         draw();
         if (!preference.matches && (enabled || amplitude > 0)) frame = requestAnimationFrame(tick);
     }
-    const observer = new ResizeObserver(refresh);
+    function scheduleRefresh() {
+        if (disposed || refreshFrame) return;
+        if (!active || suspended || document.hidden) { cancelAnimationFrame(frame); frame = 0; previous = 0; return; }
+        refreshFrame = requestAnimationFrame(refresh);
+    }
+    const observer = new ResizeObserver(scheduleRefresh);
     observer.observe(button);
-    const hide = () => { suspended = true; refresh(); };
-    const show = () => { suspended = false; refresh(); };
-    document.addEventListener('visibilitychange', refresh);
+    const hide = () => { suspended = true; cancelAnimationFrame(refreshFrame); refreshFrame = 0; refresh(); };
+    const show = () => { suspended = false; scheduleRefresh(); };
+    document.addEventListener('visibilitychange', scheduleRefresh);
     window.addEventListener('pagehide', hide);
     window.addEventListener('pageshow', show);
-    window.addEventListener('resize', refresh, { passive: true });
-    preference.addEventListener('change', refresh);
+    window.addEventListener('resize', scheduleRefresh, { passive: true });
+    preference.addEventListener('change', scheduleRefresh);
     return {
         update(status, header) {
             ripple.update(status, header);
@@ -87,18 +94,19 @@ export function mountHeaderSound(button) {
             enabled = status.enabled;
             active = nextActive;
             treatment = nextTreatment;
-            refresh();
+            scheduleRefresh();
         },
         dispose() {
             ripple.dispose();
             disposed = true;
             cancelAnimationFrame(frame);
+            cancelAnimationFrame(refreshFrame);
             observer.disconnect();
-            document.removeEventListener('visibilitychange', refresh);
+            document.removeEventListener('visibilitychange', scheduleRefresh);
             window.removeEventListener('pagehide', hide);
             window.removeEventListener('pageshow', show);
-            window.removeEventListener('resize', refresh);
-            preference.removeEventListener('change', refresh);
+            window.removeEventListener('resize', scheduleRefresh);
+            preference.removeEventListener('change', scheduleRefresh);
             delete button.dataset.waveReady;
         },
     };

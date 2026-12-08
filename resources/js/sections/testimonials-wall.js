@@ -8,7 +8,7 @@ export function mountTestimonialsWall(root, signal) {
     const rows = [...board.querySelectorAll('[data-testimonials-row]')];
     const phone = matchMedia('(max-width: 767px), (max-width: 1023px) and (pointer: coarse)');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const direction = getComputedStyle(board).direction === 'rtl' ? -1 : 1;
+    const direction = (board.closest('[dir]')?.getAttribute('dir') ?? document.documentElement.dir) === 'rtl' ? -1 : 1;
     let visible = false;
     let suspended = document.hidden;
     let mode, controller, events;

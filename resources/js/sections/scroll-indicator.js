@@ -15,6 +15,7 @@ export function mountScrollIndicator(root) {
     let disposed = false;
     let frame = 0;
     let idleTimer = 0;
+    let readyState = null;
     let observer;
 
     function hide() {
@@ -27,12 +28,17 @@ export function mountScrollIndicator(root) {
         if (suspended || disposed) return;
         const scrollHeight = (document.scrollingElement ?? html).scrollHeight;
         const scrollable = scrollHeight - window.innerHeight > 1;
-        root.hidden = !scrollable;
-        html.toggleAttribute('data-scroll-indicator-ready', scrollable);
+        const railHeight = root.clientHeight;
+        const thumbHeight = thumb.clientHeight;
+        if (root.hidden !== !scrollable) root.hidden = !scrollable;
+        if (readyState !== scrollable) {
+            readyState = scrollable;
+            html.toggleAttribute('data-scroll-indicator-ready', scrollable);
+        }
         if (!scrollable) { hide(); return; }
         const offset = scrollIndicatorOffset(
             window.scrollY, scrollHeight, window.innerHeight,
-            root.clientHeight, thumb.clientHeight,
+            railHeight, thumbHeight,
         );
         thumb.style.transform = `translate3d(0, ${offset}px, 0)`;
     }

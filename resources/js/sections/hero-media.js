@@ -6,11 +6,37 @@ export function createHeroMedia(slides, { onEnded, onAudioBlocked, onFailure }) 
     let version = 0;
     let disposed = false;
     let appliedPolicy = null;
+    const hasBrowser = typeof document !== 'undefined' && typeof window !== 'undefined';
+    let pageReady = !hasBrowser;
+    let pendingState = null;
+    let hydrateTimer = 0;
     const videos = slides.map(slide => slide.querySelector('video'));
-    const listen = (target, event, callback) => {
-        target.addEventListener(event, callback);
-        removers.push(() => target.removeEventListener(event, callback));
+    const listen = (target, event, callback, options) => {
+        target.addEventListener(event, callback, options);
+        removers.push(() => target.removeEventListener(event, callback, options));
     };
+    const armHydration = () => {
+        if (disposed || pageReady) return;
+        const finish = () => {
+            hydrateTimer = 0;
+            if (disposed) return;
+            pageReady = true;
+            if (pendingState) {
+                const next = pendingState;
+                pendingState = null;
+                sync(next);
+            }
+        };
+        if (typeof window.requestIdleCallback === 'function') {
+            hydrateTimer = window.setTimeout(() => window.requestIdleCallback(finish, { timeout: 1000 }), 400);
+        } else {
+            hydrateTimer = window.setTimeout(finish, 400);
+        }
+    };
+    if (hasBrowser) {
+        if (document.readyState === 'complete') armHydration();
+        else listen(window, 'load', armHydration, { once: true });
+    }
     videos.forEach((video, index) => {
         if (!video) return;
         const fail = () => {
@@ -63,6 +89,11 @@ export function createHeroMedia(slides, { onEnded, onAudioBlocked, onFailure }) 
                 return;
             }
             if (!video.dataset.hydrated) {
+                if (!pageReady) {
+                    pendingState = state;
+                    appliedPolicy = null;
+                    return;
+                }
                 video.querySelectorAll('source[data-src]').forEach(source => { source.src = source.dataset.src; });
                 video.dataset.hydrated = 'true';
                 video.preload = 'metadata';
@@ -90,6 +121,6 @@ export function createHeroMedia(slides, { onEnded, onAudioBlocked, onFailure }) 
         isVideo: index => Boolean(videos[index]),
         failed: index => failed.has(index),
         retry(index) { failed.delete(index); appliedPolicy = null; },
-        dispose() { disposed = true; version++; deadlines.forEach(clearTimeout); deadlines.clear(); videos.forEach(video => video?.pause()); removers.forEach(remove => remove()); },
+        dispose() { disposed = true; version++; clearTimeout(hydrateTimer); deadlines.forEach(clearTimeout); deadlines.clear(); videos.forEach(video => video?.pause()); removers.forEach(remove => remove()); },
     };
 }
