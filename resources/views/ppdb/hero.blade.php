@@ -2,10 +2,9 @@
     <div class="ppdb-hero__grid">
         <div class="ppdb-hero__viewport" data-ppdb-stage-hit aria-hidden="true"></div>
         <div class="ppdb-hero__copy">
-            <p class="ppdb-hero__eyebrow">{{ $copy['hero']['foundation'] }}</p>
             <h1 class="ppdb-hero__title" id="ppdb-hero-title">
                 @foreach ($copy['hero']['title_lines'] as $line)
-                    <span class="ppdb-hero__title-line">{{ $line }}</span>
+                    <span class="ppdb-hero__title-line">{{ $line }}</span>{{ $loop->last ? '' : ' ' }}
                 @endforeach
             </h1>
             <p class="ppdb-hero__lead">{{ $copy['hero']['lead'] }}</p>
@@ -27,7 +26,7 @@
                 </span>
                 <small class="ppdb-cta__sub">{{ $copy['hero']['cta_sd']['sub'] }}</small>
             </a>
-            <a class="ppdb-cta ppdb-cta--brochure" href="{{ config('media.public_url') }}/site/ppdb/flyer-sd-v1.webp?v=1">
+            <a class="ppdb-cta ppdb-cta--brochure" href="{{ $brochureUrl }}" data-ppdb-brochure-trigger>
                 <span class="ppdb-cta__meta">{{ $copy['hero']['cta_brochure']['badge'] }}</span>
                 <strong class="ppdb-cta__main">{{ $copy['hero']['cta_brochure']['label'] }}</strong>
                 <small class="ppdb-cta__sub">{{ $copy['hero']['cta_brochure']['sub'] }}</small>

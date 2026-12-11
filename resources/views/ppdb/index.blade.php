@@ -32,6 +32,7 @@
     @endif
 </head>
 <body class="ppdb-body">
+    @php($brochureUrl = rtrim(config('media.public_url'), '/').'/site/ppdb/flyer-sd-v1.webp?v=1')
     <a class="skip-link" href="#main-content">{{ __('home.accessibility.skip_to_content') }}</a>
     @include('landing.header', $navigation)
     <main id="main-content" class="ppdb" data-ppdb-page data-scene-mode="overview" data-scene-dimension="spiritual"
@@ -54,6 +55,7 @@
         <div class="ppdb__flow">
             @include('ppdb.hero')
         </div>
+        @include('ppdb.brochure')
     </main>
 
     @include('landing.footer')

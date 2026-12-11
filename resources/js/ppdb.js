@@ -2,24 +2,41 @@ import { mountCursor } from './sections/cursor.js';
 import { mountHeader } from './sections/header.js';
 import { mountFooterHover } from './sections/footer-hover.js';
 import { mountPpdbUi } from './ppdb/ui-controller.js';
+import { mountPpdbBrochure } from './ppdb/brochure.js';
 
 const main = document.querySelector('[data-ppdb-page]');
 const hero = document.querySelector('[data-ppdb-hero]');
+const footer = document.querySelector('[data-footer-v2]');
 const cursor = mountCursor();
-const footerHover = mountFooterHover(document.querySelector('[data-footer-v2]'));
+const footerHover = mountFooterHover(footer);
 
 let scene = null;
 let aborted = false;
+let menuOpen = false;
+let brochureOpen = false;
+
+function syncSceneSuspension() {
+    scene?.setModalSuspended(menuOpen || brochureOpen);
+}
 
 const header = mountHeader(document.querySelector('[data-header]'), {
     requestAudio: () => {},
     heroBoundary: () => hero?.getBoundingClientRect().bottom ?? -1,
     modalChanged(open) {
         if (!main) return;
+        menuOpen = open;
         main.inert = open;
         if (open) main.setAttribute('aria-hidden', 'true');
         else main.removeAttribute('aria-hidden');
-        scene?.setModalSuspended(open);
+        syncSceneSuspension();
+    },
+});
+
+const brochure = mountPpdbBrochure(main, {
+    footer,
+    onOpenChange(open) {
+        brochureOpen = open;
+        syncSceneSuspension();
     },
 });
 
@@ -49,6 +66,7 @@ function bootDeferredScene() {
                 onSelectMode: mode => ui.selectMode(mode, true),
                 onSelectDimension: key => ui.selectDimension(key, true),
             });
+            syncSceneSuspension();
         })
         .catch(() => {
             if (main) main.dataset.sceneState = 'fallback';
@@ -77,6 +95,7 @@ window.addEventListener('pagehide', event => {
     scene?.suspend();
     if (!event.persisted) {
         aborted = true;
+        brochure.dispose();
         scene?.dispose();
         ui.dispose();
         footerHover.dispose();
