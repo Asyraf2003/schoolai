@@ -105,21 +105,21 @@ it('makes every open PPDB campaign copy affordance lead to localized PPDB inform
         'Penerimaan Peserta Didik Baru',
         'Langkah Awal Menuju Pendidikan yang Bermakna',
         'Bergabunglah bersama Al-Mustaqbal dan tumbuhkan potensi anak melalui pendidikan yang berakar pada nilai Islam.',
-        'Buka informasi pendaftaran PPDB',
+        'Klik disini untuk pendaftaran',
     ],
     'English' => [
         'en',
         'New Student Admissions',
         'Begin a Meaningful Learning Journey',
         'Join Al-Mustaqbal and nurture every child’s potential through education rooted in Islamic values.',
-        'Open admission information',
+        'Click here to register',
     ],
     'Arabic' => [
         'ar',
         'التسجيل للطلاب الجدد',
         'بداية رحلة تعليمية هادفة',
         'انضموا إلى المستقبل، ولننمِّ قدرات أبنائنا من خلال تعليم راسخ في القيم الإسلامية.',
-        'فتح معلومات التسجيل والقبول',
+        'اضغط هنا للتسجيل',
     ],
 ]);
 
