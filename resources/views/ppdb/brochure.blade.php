@@ -7,5 +7,5 @@
                  alt="{{ $copy['brochure']['alt'] }}" width="1600" height="2513">
         </template>
     </div>
-    <div class="ppdb-brochure__sweep" data-ppdb-brochure-sweep aria-hidden="true"></div>
 </section>
+<div class="ppdb-black-hole" data-ppdb-black-hole aria-hidden="true"></div>
