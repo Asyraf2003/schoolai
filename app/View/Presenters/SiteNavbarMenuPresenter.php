@@ -2,6 +2,7 @@
 
 namespace App\View\Presenters;
 
+use App\Services\PpdbAccess;
 use App\View\Presenters\Concerns\PreparesNavbarMediaMenus;
 use Illuminate\Contracts\Translation\Translator;
 
@@ -9,7 +10,10 @@ final class SiteNavbarMenuPresenter
 {
     use PreparesNavbarMediaMenus;
 
-    public function __construct(private Translator $translator) {}
+    public function __construct(
+        private Translator $translator,
+        private PpdbAccess $ppdb,
+    ) {}
 
     /**
      * @param  array<string, mixed>  $siteNavbar
@@ -48,7 +52,7 @@ final class SiteNavbarMenuPresenter
                 $item['href'] = $logoHref;
                 $item['route_patterns'] = ['home'];
             } elseif ($index === 1) {
-                $this->prepareEducationItem($item, $homeAnchor);
+                $this->prepareEducationItem($item);
             } elseif ($index === 2) {
                 $item = $this->prepareGalleryItem(
                     $item,
@@ -70,7 +74,11 @@ final class SiteNavbarMenuPresenter
         unset($item);
 
         foreach ($menuItems as &$item) {
-            if (($item['type'] ?? null) === 'language' || $item['href'] === $homeAnchor('#kontak')) {
+            if (
+                ($item['type'] ?? null) === 'language'
+                || ($item['type'] ?? null) === 'education'
+                || $item['href'] === $homeAnchor('#kontak')
+            ) {
                 continue;
             }
 
@@ -80,7 +88,9 @@ final class SiteNavbarMenuPresenter
                 continue;
             }
 
-            $publicRoute = collect(['artikel', 'galeri'])->first(fn (string $route): bool => in_array($route, $item['route_patterns'] ?? [], true));
+            $publicRoute = collect(['artikel', 'galeri'])->first(
+                fn (string $route): bool => in_array($route, $item['route_patterns'] ?? [], true)
+            );
             $item['href'] = $publicRoute ? route($publicRoute) : '#';
             if (is_array($item['mega']['links'] ?? null)) {
                 foreach ($item['mega']['links'] as &$link) {
@@ -127,31 +137,38 @@ final class SiteNavbarMenuPresenter
 
     /**
      * @param  array<string, mixed>  $item
-     * @param  callable(string): string  $homeAnchor
      */
-    private function prepareEducationItem(array &$item, callable $homeAnchor): void
+    private function prepareEducationItem(array &$item): void
     {
-        $item['href'] = $homeAnchor('#program');
+        $item['type'] = 'education';
+        $item['href'] = '#';
         $item['route_patterns'] = [];
-        $item['mega']['media_url'] = config(
-            'media.static.navigation.education'
-        );
+        $item['mega']['media_url'] = config('media.static.navigation.education');
 
         if (! isset($item['mega']['links']) || ! is_array($item['mega']['links'])) {
             return;
         }
 
-        $item['mega']['links'] = array_values(array_filter(
+        $links = array_values(array_filter(
             $item['mega']['links'],
             fn (array $link): bool => ($link['href'] ?? null) !== '/ppdb',
         ));
+        $formUrls = [
+            0 => $this->ppdb->tkRegistrationUrl(),
+            1 => $this->ppdb->sdRegistrationUrl(),
+        ];
 
-        foreach ($item['mega']['links'] as &$link) {
-            $href = (string) ($link['href'] ?? '');
-            $link['href'] = str_starts_with($href, '#')
-                ? $homeAnchor($href)
-                : $href;
+        foreach ($links as $index => &$link) {
+            if (isset($formUrls[$index])) {
+                $link['href'] = $formUrls[$index];
+                $link['is_external'] = true;
+            } else {
+                $link['href'] = '#';
+                $link['is_external'] = false;
+            }
         }
         unset($link);
+
+        $item['mega']['links'] = $links;
     }
 }
