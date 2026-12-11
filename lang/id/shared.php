@@ -45,5 +45,16 @@ return [
                 ],
             ],
         ],
+        'social' => [
+            'title' => 'Ikuti & Hubungi Kami',
+            'aria_label' => 'Media sosial dan kontak resmi Al Mustaqbal School',
+            'channels' => [
+                'facebook' => 'Facebook Al Mustaqbal School',
+                'instagram' => 'Instagram Al Mustaqbal School',
+                'youtube' => 'YouTube Al Mustaqbal School Malang',
+                'whatsapp' => 'WhatsApp Admin Al Mustaqbal School',
+                'gmail' => 'Email Gmail Al Mustaqbal School',
+            ],
+        ],
     ],
 ];
