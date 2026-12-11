@@ -45,5 +45,16 @@ return [
                 ],
             ],
         ],
+        'social' => [
+            'title' => 'Follow & Connect',
+            'aria_label' => 'Al Mustaqbal School official social media and contact',
+            'channels' => [
+                'facebook' => 'Al Mustaqbal School on Facebook',
+                'instagram' => 'Al Mustaqbal School on Instagram',
+                'youtube' => 'Al Mustaqbal School Malang on YouTube',
+                'whatsapp' => 'Chat with Al Mustaqbal School on WhatsApp',
+                'gmail' => 'Email Al Mustaqbal School via Gmail',
+            ],
+        ],
     ],
 ];
