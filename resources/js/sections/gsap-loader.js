@@ -8,6 +8,7 @@ function request(name) {
     const promise = new Promise((resolve, reject) => {
         const script = document.createElement('script');
         script.src = `${base}${name === 'gsap' ? 'gsap' : 'ScrollTrigger'}.min.js`;
+        script.nonce = document.querySelector('script[nonce]')?.nonce || '';
         script.async = true;
         if (name === 'gsap') script.dataset.programGsap = 'true';
         else script.dataset.valuesScrollTrigger = 'true';

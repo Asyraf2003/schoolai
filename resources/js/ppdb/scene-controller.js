@@ -109,7 +109,8 @@ export function mountPpdbScene({ root, stage, canvas, hitZone, initialState, onS
         sculpture.root.position.y = THREE.MathUtils.lerp(sculpture.root.position.y, targetY, damp);
         camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, damp);
 
-        const targetRotY = input.drag.angleY + input.pointer.x * 0.28 + state.scrollProgress * 1.15;
+        const targetRotY = input.drag.angleY + input.pointer.x * 0.28 + state.scrollProgress * 1.15
+            + (state.mode === 'brochure' ? sign * .38 : 0);
         const targetRotX = input.drag.angleX + input.pointer.y * 0.18;
         sculpture.root.rotation.y = THREE.MathUtils.lerp(sculpture.root.rotation.y, targetRotY, damp);
         sculpture.root.rotation.x = THREE.MathUtils.lerp(sculpture.root.rotation.x, targetRotX, damp);

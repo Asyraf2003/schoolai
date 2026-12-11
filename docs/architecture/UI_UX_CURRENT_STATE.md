@@ -16,6 +16,12 @@ their existing ignored .env.production. Verify cPanel backup/database before upl
 
 # UI/UX Engineering — Current State and Progress Ledger
 
+## PPDB brochure and CTA hover — 2026-12-11
+
+The owner selected a white sweep and a short GSAP perspective entrance for the brochure in [issue #147](https://github.com/Asyraf2003/schoolai/issues/147). The three actions use the homepage hero's dark green, light type, eyebrow and directional arrow. TK, SD and Brochure preview distinct poses of the existing astrolabe. The compact header owns the back arrow. Registration links and translated labels remain semantic across all six tiers. Reduced motion opens the reader immediately.
+
+Local proof on the change based on `5a1feab3`: structure, build, Pint and diff checks passed. PHP reported 282 passed and one skipped. Chromium exercised reader open/close and focus at 11 widths from 360 to 1920px, GSAP at 390 and 1280px, reduced motion, and CTA color, direction and horizontal overflow across six tiers in ID, EN and AR. WebKitGTK exercised the three preview modes, GSAP entrance and close/focus at 390px in ID. Physical Safari and production performance evidence remain outstanding (`BLOCKED_BY_MISSING_EVIDENCE`). Next visual review is on the published revision.
+
 ## PPDB paper and rainbow hover — 2026-11-29
 
 OWNER DECISION: [Issue #125](https://github.com/Asyraf2003/schoolai/issues/125) selects Paper & Pencil with a rainbow wash strongest near PPDB, fading toward the logo. Supersedes the permanent underline/bold treatment: ordinary menu link, red text only, still last. White header only, inline decorative pencil sketch and paper grain, CSS mask mirrored in RTL (bottom-to-top in compact mode), opacity transition on hover/focus-visible; reduced motion is static, touch follows the existing link. No new requests, JS, dependencies or layout changes.

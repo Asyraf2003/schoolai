@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('partials.seo-head', [
-        'seoTitle' => $copy['meta']['title'] ?? 'PPDB · Al Mustaqbal School',
+        'seoTitle' => $copy['meta']['title'],
         'seoDescription' => $copy['meta']['description'] ?? __('home.meta.description'),
         'seoCanonical' => route('ppdb'),
         'seoType' => 'website',
@@ -34,7 +34,7 @@
 <body class="ppdb-body">
     @php($brochureUrl = rtrim(config('media.public_url'), '/').'/site/ppdb/flyer-sd-v1.webp?v=1')
     <a class="skip-link" href="#main-content">{{ __('home.accessibility.skip_to_content') }}</a>
-    @include('landing.header', $navigation)
+    @include('landing.header', [...$navigation, 'ppdbBackLabel' => $copy['brochure']['back']])
     <main id="main-content" class="ppdb" data-ppdb-page data-scene-mode="overview" data-scene-dimension="spiritual"
           style="--ppdb-ornament: url('{{ $ornamentUrl }}')" tabindex="-1">
         <div class="ppdb__stage" data-ppdb-stage aria-hidden="true">

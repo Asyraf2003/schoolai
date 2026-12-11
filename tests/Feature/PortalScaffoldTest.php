@@ -3,6 +3,7 @@
 use App\Enums\AccountRole;
 use App\Models\User;
 use App\Services\ActiveSessionManager;
+use App\Services\PpdbAccess;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 
@@ -57,6 +58,10 @@ it('links the header to home like the logo plus gallery articles PPDB and login'
                 foreach ($item['mega']['links'] ?? [] as $link) {
                     expect($link['href'])->toBe(route('galeri'));
                 }
+            } elseif ($index === 1) {
+                expect($item['href'])->toBe('#');
+                expect(collect($item['mega']['links'])->pluck('href')->all())
+                    ->toBe([PpdbAccess::TK_FORM_URL, PpdbAccess::SD_FORM_URL, '#', '#']);
             } elseif ($index === 4) {
                 expect($item['href'])->toBe($pageUrl === route('home') ? '#kontak' : route('home').'#kontak');
             } else {

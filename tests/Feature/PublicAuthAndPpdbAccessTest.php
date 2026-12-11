@@ -5,7 +5,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-it('renders localized Login and PPDB links while other navigation links remain placeholders', function (string $locale, string $login): void {
+it('renders localized sign-in and PPDB links on the homepage', function (string $locale, string $login): void {
     PpdbSetting::query()->firstOrFail()->update(['registration_url' => 'https://forms.gle/PublicForm']);
 
     $response = $this->withSession(['locale' => $locale])->get(route('home'))->assertOk();
@@ -24,7 +24,7 @@ it('renders localized Login and PPDB links while other navigation links remain p
     expect(collect($items)->firstWhere('type', 'login')['href'])->toBe(route('portal.login'))
         ->and(collect($items)->firstWhere('type', 'ppdb')['href'])->toBe(route('ppdb'));
 })->with([
-    'Indonesia' => ['id', 'Login'],
+    'Indonesia' => ['id', 'Masuk'],
     'English' => ['en', 'Login'],
     'Arabic' => ['ar', 'تسجيل الدخول'],
 ]);
@@ -45,16 +45,16 @@ it('renders Coming Soon with the landing header on the public login page', funct
     ['ar', 'rtl'],
 ]);
 
-it('renders the localized Admissions Coming Soon page', function (string $locale, string $direction): void {
+it('renders the localized PPDB brochure controls and tab title', function (string $locale, string $direction): void {
     $this->withSession(['locale' => $locale])
         ->get(route('ppdb'))
         ->assertOk()
         ->assertSee('<html lang="'.$locale.'" dir="'.$direction.'">', false)
-        ->assertSee(trans('pages.common.nav.ppdb', [], $locale))
-        ->assertSee('data-coming-soon="ppdb"', false)
-        ->assertSee('data-header', false)
-        ->assertSee('coming-soon-v1.webp', false)
-        ->assertSee('<meta name="robots" content="noindex, nofollow">', false);
+        ->assertSee('<title>'.e(trans('ppdb_v2.meta.title', [], $locale)).'</title>', false)
+        ->assertSee('data-ppdb-brochure-trigger', false)
+        ->assertSee('data-ppdb-brochure-back aria-label="'.e(trans('ppdb_v2.brochure.back', [], $locale)).'"', false)
+        ->assertSee(trans('ppdb_v2.brochure.direct', [], $locale))
+        ->assertSee('flyer-sd-v1.webp', false);
 })->with([['id', 'ltr'], ['en', 'ltr'], ['ar', 'rtl']]);
 
 it('renders localized admin, teacher, and student login pages in the correct direction', function (string $locale, string $direction, string $teacher, string $student): void {
@@ -76,7 +76,7 @@ it('renders localized admin, teacher, and student login pages in the correct dir
         ->assertSee(route('portal.login'), escape: false)
         ->assertSee('pattern="[A-Za-z0-9]{1,32}"', escape: false);
 })->with([
-    ['id', 'ltr', 'Login Guru', 'Login Murid'],
+    ['id', 'ltr', 'Masuk Guru', 'Masuk Murid'],
     ['en', 'ltr', 'Teacher Login', 'Student Login'],
     ['ar', 'rtl', 'تسجيل دخول المعلم', 'تسجيل دخول الطالب'],
 ]);

@@ -26,7 +26,7 @@
                 </span>
                 <small class="ppdb-cta__sub">{{ $copy['hero']['cta_sd']['sub'] }}</small>
             </a>
-            <a class="ppdb-cta ppdb-cta--brochure" href="{{ $brochureUrl }}" data-ppdb-brochure-trigger>
+            <a class="ppdb-cta ppdb-cta--brochure" href="{{ $brochureUrl }}" data-ppdb-brochure-trigger data-ppdb-hover-mode="brochure">
                 <span class="ppdb-cta__meta">{{ $copy['hero']['cta_brochure']['badge'] }}</span>
                 <strong class="ppdb-cta__main">{{ $copy['hero']['cta_brochure']['label'] }}</strong>
                 <small class="ppdb-cta__sub">{{ $copy['hero']['cta_brochure']['sub'] }}</small>

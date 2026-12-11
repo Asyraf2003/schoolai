@@ -2,7 +2,7 @@
 
 return [
     'meta' => [
-        'title' => 'Interactive 3D Admissions (TK & SDIT) · Al Mustaqbal School',
+        'title' => 'Kindergarten & Primary Admissions · Al Mustaqbal School',
         'description' => 'New Student Admissions (PPDB) for Kindergarten (TK) and Islamic Primary School (SDIT) at Al Mustaqbal School Malang. Holistic Qur’anic, trilingual, small-class education.',
     ],
     'hero' => [

@@ -6,7 +6,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-it('keeps the saved Google Form in admin while Header and Hero link to Admissions Coming Soon', function (string $locale): void {
+it('keeps the saved Google Form in admin while Header and Hero link to the public PPDB page', function (string $locale): void {
     $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]));
     $url = 'https://forms.gle/SchoolForm123';
     $this->put(route('admin.ppdb.update'), ['registration_url' => $url])->assertRedirect(route('admin.ppdb'))->assertSessionHasNoErrors();
@@ -16,18 +16,18 @@ it('keeps the saved Google Form in admin while Header and Hero link to Admission
         ->assertSee('class="hero__copy-action" href="'.route('ppdb').'"', false)
         ->assertDontSee($url, false);
     expect(collect($response->viewData('navigation')['menuItems'])->firstWhere('type', 'ppdb')['href'])->toBe(route('ppdb'));
-    $this->get(route('ppdb'))->assertOk()->assertSee('data-coming-soon="ppdb"', false)->assertDontSee($url, false);
+    $this->get(route('ppdb'))->assertOk()->assertSee('data-ppdb-brochure-trigger', false)->assertDontSee($url, false);
     $replacement = 'https://docs.google.com/forms/d/e/SchoolForm456/viewform?usp=sf_link';
     $this->put(route('admin.ppdb.update'), ['registration_url' => $replacement])->assertSessionHasNoErrors();
     expect(PpdbSetting::count())->toBe(1)->and(PpdbSetting::sole()->registration_url)->toBe($replacement);
 })->with(['id', 'en', 'ar']);
 
-it('serves the temporary Admissions page when the Google Form is missing or invalid', function (): void {
+it('serves the public PPDB page when the Google Form is missing or invalid', function (): void {
     $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]));
     PpdbSetting::query()->delete();
 
     $this->get(route('home'))->assertOk()->assertSee('class="hero__cta" href="'.route('ppdb').'"', false);
-    $this->get(route('ppdb'))->assertOk()->assertSee('data-coming-soon="ppdb"', false);
+    $this->get(route('ppdb'))->assertOk()->assertSee('data-ppdb-brochure-trigger', false);
 
     PpdbSetting::query()->updateOrCreate(['id' => 1], ['registration_url' => 'https://evil.example/form']);
     $response = $this->get(route('home'))->assertOk()->assertDontSee('https://evil.example/form', false);

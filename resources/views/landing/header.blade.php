@@ -11,6 +11,14 @@
             <span data-audio-label>{{ __('shared.navbar.audio.off') }}</span>
             <canvas class="site-header__audio-wave" data-audio-wave aria-hidden="true"></canvas>
         </button>
+        @isset($ppdbBackLabel)
+            <button class="ppdb-brochure__back" type="button" data-ppdb-brochure-back aria-label="{{ $ppdbBackLabel }}">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 6-6 6 6 6M3 12h17"/>
+                </svg>
+            </button>
+        @endisset
         <button class="site-header__toggle" type="button" data-menu-toggle hidden
             aria-controls="landing-navigation" aria-expanded="false"
             aria-label="{{ __('pages.common.mobile_menu_open') }}"

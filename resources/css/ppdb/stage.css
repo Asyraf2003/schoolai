@@ -37,6 +37,7 @@
 }
 .ppdb[data-scene-mode="tk"] .ppdb__aurora { opacity: 1; background: radial-gradient(circle at 70% 34%, rgba(249, 115, 22, .18), transparent 54%); }
 .ppdb[data-scene-mode="sd"] .ppdb__aurora { opacity: 1; background: radial-gradient(circle at 70% 34%, rgba(56, 189, 248, .18), transparent 54%); }
+.ppdb[data-scene-mode="brochure"] .ppdb__aurora { opacity: 1; background: radial-gradient(circle at 70% 34%, rgba(255, 252, 246, .19), transparent 54%); }
 .ppdb__poster {
     position: absolute;
     inset: 0;

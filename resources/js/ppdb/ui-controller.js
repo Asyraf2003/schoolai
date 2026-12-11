@@ -19,15 +19,22 @@ export function mountPpdbUi(root, { onStateChange } = {}) {
         scrollProgress: 0,
     };
     let manualMode = false;
+    let hoveredMode;
+    let focusedMode;
     let scrollFrame = 0;
     let heroVisible = true;
     let finalVisible = false;
 
+    function snapshot() {
+        return { ...state, mode: hoveredMode ?? focusedMode ?? state.mode };
+    }
+
     function notify() {
-        root.dataset.sceneMode = state.mode;
+        const next = snapshot();
+        root.dataset.sceneMode = next.mode;
         root.dataset.sceneDimension = state.dimension;
         root.dataset.sceneChapter = state.chapter;
-        onStateChange?.({ ...state });
+        onStateChange?.(next);
     }
 
     function selectMode(mode, manual = true) {
@@ -64,11 +71,25 @@ export function mountPpdbUi(root, { onStateChange } = {}) {
 
     root.querySelectorAll('[data-ppdb-hover-mode], [data-ppdb-pathway]').forEach(element => {
         const targetMode = element.dataset.ppdbHoverMode || element.dataset.ppdbPathway;
-        const preview = () => { state.mode = targetMode; root.dataset.sceneMode = targetMode; onStateChange?.({ ...state }); };
         element.addEventListener('pointerenter', event => {
-            if (event.pointerType === 'mouse') preview();
+            if (event.pointerType !== 'mouse') return;
+            hoveredMode = targetMode;
+            notify();
         }, { signal, passive: true });
-        element.addEventListener('focusin', preview, { signal });
+        element.addEventListener('pointerleave', () => {
+            if (hoveredMode !== targetMode) return;
+            hoveredMode = undefined;
+            notify();
+        }, { signal, passive: true });
+        element.addEventListener('focusin', () => {
+            focusedMode = element.matches(':focus-visible') ? targetMode : undefined;
+            notify();
+        }, { signal });
+        element.addEventListener('focusout', () => {
+            if (focusedMode !== targetMode) return;
+            focusedMode = undefined;
+            notify();
+        }, { signal });
     });
 
     const chapterObserver = typeof IntersectionObserver === 'function'
@@ -108,7 +129,7 @@ export function mountPpdbUi(root, { onStateChange } = {}) {
             scrollFrame = 0;
             const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
             state.scrollProgress = Math.max(0, Math.min(1, window.scrollY / max));
-            onStateChange?.({ ...state });
+            onStateChange?.(snapshot());
         });
     }
     window.addEventListener('scroll', updateScroll, { signal, passive: true });
@@ -117,7 +138,7 @@ export function mountPpdbUi(root, { onStateChange } = {}) {
     return {
         selectMode,
         selectDimension,
-        snapshot: () => ({ ...state }),
+        snapshot,
         suspend() { cancelAnimationFrame(scrollFrame); scrollFrame = 0; },
         resume() { updateScroll(); },
         dispose() {

@@ -11,6 +11,8 @@
     pointer-events: none;
 }
 .ppdb-cta {
+    --action-light: var(--ppdb-gold-soft);
+    --action-surface: #493b22;
     position: relative;
     isolation: isolate;
     display: grid;
@@ -18,22 +20,50 @@
     gap: .3rem;
     min-inline-size: 0;
     min-block-size: 5.5rem;
-    padding: clamp(.8rem, 1.5vh, 1.2rem) clamp(1.15rem, 2.4vw, 1.75rem);
+    padding: clamp(.85rem, 1.6vh, 1.3rem) clamp(1rem, 2vw, 1.6rem);
+    padding-inline-end: clamp(3.2rem, 4vw, 4rem);
     border-radius: 1rem;
-    border: 1px solid #e5e7eb;
-    background: #fff;
-    box-shadow: 0 .7rem 1.7rem rgba(0, 0, 0, .23);
-    color: #071b18;
+    border: 1px solid color-mix(in srgb, var(--action-light) 42%, #132c27);
+    background: linear-gradient(118deg, var(--action-surface), #102722 85%);
+    box-shadow: inset 0 1px 0 #fff1, 0 .5rem 1.4rem #020d0c55;
+    color: var(--ppdb-ivory);
     text-decoration: none;
+    overflow: hidden;
     overflow-wrap: anywhere;
     pointer-events: auto;
 }
-.ppdb-cta__meta, .ppdb-cta__sub { color: #34463f; }
-.ppdb-cta__meta { font-size: .72rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+.ppdb-cta--sd { --action-light: #a8e3ff; --action-surface: #1a4250; }
+.ppdb-cta--brochure { --action-light: #a9e5c5; --action-surface: #245044; }
+.ppdb-cta::before {
+    content: '';
+    position: absolute;
+    inset-inline-end: -3rem;
+    inset-block-start: -3rem;
+    z-index: -1;
+    inline-size: 8rem;
+    aspect-ratio: 1;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    box-shadow: 0 0 0 .65rem #ffffff0a, 0 0 0 1.35rem #ffffff07;
+    color: var(--action-light);
+    opacity: .25;
+}
+.ppdb-cta::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: 1.15rem;
+    inset-block-start: calc(50% - .5rem);
+    inline-size: 1.25rem;
+    block-size: 1rem;
+    background: var(--action-light);
+    clip-path: polygon(0 44%, 77% 44%, 49% 8%, 59% 0, 100% 50%, 59% 100%, 49% 92%, 77% 56%, 0 56%);
+    transform: scaleX(var(--ppdb-inline-sign));
+}
+.ppdb-cta__meta { color: var(--action-light); font-size: .72rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
 .ppdb-cta__main { font-size: clamp(1.125rem, 1rem + .7vw, 1.6rem); line-height: 1.2; font-weight: 730; }
-.ppdb-cta__sub { font-size: clamp(.82rem, .76rem + .26vw, 1rem); }
+.ppdb-cta__sub { color: #e0e8df; font-size: clamp(.82rem, .76rem + .26vw, 1rem); }
 .ppdb-cta:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
-
+.ppdb-cta:is(:hover, :focus-visible) { border-color: var(--action-light); }
 @media (min-width: 1024px) and (orientation: landscape) {
     .ppdb-hero__actions {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -43,27 +73,8 @@
     }
     .ppdb-cta { inline-size: min(100%, 22rem); min-block-size: clamp(7rem, 15vh, 9.25rem); }
 }
-@media (min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine) {
-    .ppdb-hero__actions { --ppdb-wash-direction: to left; }
-    [dir="rtl"] .ppdb-hero__actions { --ppdb-wash-direction: to right; }
-    .ppdb-cta::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        border-radius: inherit;
-        background:
-            repeating-linear-gradient(118deg, transparent 0 6px, rgba(93, 71, 81, .045) 6px 7px),
-            linear-gradient(125deg, #ffd1d8, #ffe2b7 23%, #fff1b8 40%, #ccebdc 58%, #d4defa 78%, #ead2f2);
-        -webkit-mask-image: linear-gradient(var(--ppdb-wash-direction), #000 12%, #000c 46%, transparent 100%);
-        mask-image: linear-gradient(var(--ppdb-wash-direction), #000 12%, #000c 46%, transparent 100%);
-        opacity: 0;
-    }
-    .ppdb-cta:is(:hover, :focus-visible)::before { opacity: 1; }
-}
-@media (min-width: 1024px) and (orientation: landscape) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .ppdb-cta { transition: transform 220ms ease, box-shadow 220ms ease; }
-    .ppdb-cta::before { transition: opacity 350ms ease; }
-    .ppdb-cta:is(:hover, :focus-visible) { transform: translateY(-3px); box-shadow: 0 1rem 2rem rgba(0, 0, 0, .28); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ppdb-cta, .ppdb-cta::after { transition: transform 200ms ease; }
+    .ppdb-cta:is(:hover, :focus-visible) { transform: translateY(-3px); }
+    .ppdb-cta:is(:hover, :focus-visible)::after { transform: scaleX(var(--ppdb-inline-sign)) translateX(.2rem); }
 }
