@@ -15,7 +15,6 @@
                     <span class="ppdb-cta__meta">{{ $copy['hero']['cta_tk']['badge'] }}</span>
                     <span class="ppdb-cta__main">
                         <strong>{{ $copy['hero']['cta_tk']['label'] }}</strong>
-                        <span class="ppdb-cta__arrow" aria-hidden="true">↗</span>
                     </span>
                     <small class="ppdb-cta__sub">{{ $copy['hero']['cta_tk']['sub'] }}</small>
                 </a>
@@ -24,39 +23,16 @@
                     <span class="ppdb-cta__meta">{{ $copy['hero']['cta_sd']['badge'] }}</span>
                     <span class="ppdb-cta__main">
                         <strong>{{ $copy['hero']['cta_sd']['label'] }}</strong>
-                        <span class="ppdb-cta__arrow" aria-hidden="true">↗</span>
                     </span>
                     <small class="ppdb-cta__sub">{{ $copy['hero']['cta_sd']['sub'] }}</small>
                 </a>
+                <a class="ppdb-cta ppdb-cta--brochure" href="{{ config('media.public_url') }}/site/ppdb/brosur-sdit-v1.pdf">
+                    <span class="ppdb-cta__meta">{{ $copy['hero']['cta_brochure']['badge'] }}</span>
+                    <strong class="ppdb-cta__main">{{ $copy['hero']['cta_brochure']['label'] }}</strong>
+                    <small class="ppdb-cta__sub">{{ $copy['hero']['cta_brochure']['sub'] }}</small>
+                </a>
             </div>
         </div>
-
-        <div class="ppdb-hero__viewport">
-            <div class="ppdb-hero__hit" data-ppdb-stage-hit aria-hidden="true"></div>
-            <div class="ppdb-hero__hud">
-                <p class="ppdb-hero__hint" aria-hidden="true">
-                    <span class="ppdb-hero__hint-dot"></span>
-                    <span>{{ $copy['hero']['stage_hint'] }}</span>
-                </p>
-                <div class="ppdb-modes" role="group" aria-label="{{ $copy['hero']['stage_modes_label'] }}">
-                    @foreach ($copy['hero']['modes'] as $modeKey => $modeLabel)
-                        <button class="ppdb-modes__btn" type="button"
-                                data-ppdb-mode-btn="{{ $modeKey }}"
-                                aria-pressed="{{ $loop->first ? 'true' : 'false' }}">
-                            {{ $modeLabel }}
-                        </button>
-                    @endforeach
-                </div>
-            </div>
-        </div>
+        <div class="ppdb-hero__viewport" data-ppdb-stage-hit aria-hidden="true"></div>
     </div>
-
-    <dl class="ppdb-facts">
-        @foreach ($copy['hero']['facts'] as $fact)
-            <div class="ppdb-facts__item">
-                <dt>{{ $fact['value'] }}</dt>
-                <dd>{{ $fact['label'] }}</dd>
-            </div>
-        @endforeach
-    </dl>
 </section>
