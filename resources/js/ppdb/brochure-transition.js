@@ -1,65 +1,84 @@
-// Rotate the visible layers at different speeds around one point in the viewport.
-export function consumePpdbPage({ root, portal, x, y, gsap, complete }) {
-    const stage = root.querySelector('[data-ppdb-stage]');
-    const surfaces = [
-        ...stage.querySelectorAll('.ppdb__canvas, .ppdb__poster'),
-        root.querySelector('.ppdb-hero__copy'),
-        ...root.querySelectorAll('[data-ppdb-hero-actions] a'),
-        document.querySelector('[data-header]'),
-    ].filter(Boolean);
-    const animations = [];
-    const timeline = gsap?.timeline({ onComplete: complete });
-    const diagonal = Math.hypot(window.innerWidth, window.innerHeight);
-    portal.style.left = `${x}px`;
-    portal.style.top = `${y}px`;
+import { snapshotPpdb } from './brochure-snapshot.js';
 
-    for (const surface of surfaces) {
-        const box = surface.getBoundingClientRect();
-        const dx = x - box.left;
-        const dy = y - box.top;
-        const distance = Math.hypot(dx - box.width / 2, dy - box.height / 2);
-        const radius = Math.min(1, distance / diagonal);
-        const turn = Math.round(170 - radius * 75);
-        const delay = .035 + radius * .085;
-        surface.style.transformOrigin = `${dx}px ${dy}px`;
-        if (timeline) {
-            timeline.to(surface, { rotation: turn * .24, scale: .59, duration: .32, ease: 'power2.in' }, delay)
-                .to(surface, { rotation: turn, scale: .012, opacity: 0, duration: .28, ease: 'power1.in' }, delay + .32);
-        } else {
-            animations.push(surface.animate([
-                { transform: 'none', opacity: getComputedStyle(surface).opacity },
-                { transform: `rotate(${turn * .24}deg) scale(.59)`, offset: .53 },
-                { transform: `rotate(${turn}deg) scale(.012)`, opacity: 0 },
-            ], { duration: 600, delay: delay * 1000, easing: 'ease-in', fill: 'both' }));
+// The two color channels encode the inverse rotation at each sample. The edge
+// barely turns while pixels beside the fingertip wind around it.
+function makeTwistField(width, height, x, y) {
+    const canvas = document.createElement('canvas');
+    const resolution = 128 / Math.max(width, height);
+    canvas.width = Math.max(2, Math.round(width * resolution));
+    canvas.height = Math.max(2, Math.round(height * resolution));
+    const context = canvas.getContext('2d');
+    if (!context) return null;
+
+    const field = context.createImageData(canvas.width, canvas.height);
+    const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
+    const strength = radius * 1.7;
+    for (let row = 0; row < canvas.height; row++) {
+        for (let column = 0; column < canvas.width; column++) {
+            const dx = (column + .5) * width / canvas.width - x;
+            const dy = (row + .5) * height / canvas.height - y;
+            const distance = Math.min(1, Math.hypot(dx, dy) / radius);
+            const angle = -2.8 * (1 - distance) ** 1.4;
+            const cos = Math.cos(angle);
+            const sin = Math.sin(angle);
+            const index = (row * canvas.width + column) * 4;
+            field.data[index] = 255 * (.5 + (dx * cos - dy * sin - dx) / strength);
+            field.data[index + 1] = 255 * (.5 + (dx * sin + dy * cos - dy) / strength);
+            field.data[index + 3] = 255;
         }
     }
+    context.putImageData(field, 0, 0);
+    return { url: canvas.toDataURL(), strength };
+}
 
-    if (timeline) {
-        timeline.to(stage, { opacity: 0, duration: .5, ease: 'power1.inOut' }, .16)
-            .fromTo(portal, { scale: .025, rotation: -40, opacity: 0 }, { scale: 1, rotation: 25, opacity: 1, duration: .22, ease: 'power2.out' }, 0)
-            .to(portal, { rotation: 145, duration: .33, ease: 'power1.in' }, .22)
-            .to(portal, { rotation: 245, scale: .012, opacity: 0, duration: .19, ease: 'power1.in' }, .55);
-    } else {
-        animations.push(stage.animate([{ opacity: 1 }, { opacity: 0 }], { delay: 160, duration: 500, fill: 'both' }));
-        const collapse = portal.animate([
-            { transform: 'rotate(-40deg) scale(.025)', opacity: 0 },
-            { transform: 'rotate(25deg) scale(1)', opacity: 1, offset: .3 },
-            { transform: 'rotate(145deg) scale(1)', opacity: 1, offset: .74 },
-            { transform: 'rotate(245deg) scale(.012)', opacity: 0 },
-        ], { duration: 740, fill: 'both' });
-        animations.push(collapse);
-        collapse.onfinish = complete;
+export function twistPpdbSnapshot({ x, y, root, gsap, renderScene, show, complete }) {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const field = makeTwistField(width, height, x, y);
+    if (!field) return null;
+
+    const frame = snapshotPpdb(root, renderScene);
+    const filter = root.querySelector('#ppdb-cloth-twist');
+    const image = filter.querySelector('feImage');
+    const displacement = filter.querySelector('feDisplacementMap');
+    for (const node of [filter, image]) {
+        node.setAttribute('width', width);
+        node.setAttribute('height', height);
     }
+    image.setAttribute('href', field.url);
+    displacement.setAttribute('scale', '0');
+    frame.style.transformOrigin = `${x}px ${y}px`;
+    document.body.append(frame);
+    show();
+
+    const duration = 840;
+    const fold = frame.animate([
+        { transform: 'none', opacity: 1, easing: 'ease-in' },
+        { transform: 'rotate(8deg) scale(.88)', opacity: 1, offset: .45, easing: 'ease-in-out' },
+        { transform: 'rotate(58deg) scale(.32)', opacity: .96, offset: .79, easing: 'ease-in' },
+        { transform: 'rotate(105deg) scale(.006)', opacity: 0 },
+    ], { duration, fill: 'both' });
+    let tween;
+    let animationFrame = 0;
+    if (gsap) {
+        tween = gsap.to(displacement, { attr: { scale: field.strength }, duration: .71, ease: 'sine.inOut' });
+    } else {
+        function update() {
+            const progress = Math.min(1, Number(fold.currentTime) / 710);
+            displacement.setAttribute('scale', field.strength * (.5 - .5 * Math.cos(Math.PI * progress)));
+            if (progress < 1) animationFrame = requestAnimationFrame(update);
+        }
+        animationFrame = requestAnimationFrame(update);
+    }
+    fold.onfinish = complete;
 
     return () => {
-        timeline?.kill();
-        for (const animation of animations) {
-            animation.onfinish = null;
-            animation.cancel();
-        }
-        if (gsap) gsap.set([...surfaces, stage, portal], { clearProps: 'transform,opacity' });
-        surfaces.forEach(surface => surface.style.removeProperty('transform-origin'));
-        portal.style.removeProperty('left');
-        portal.style.removeProperty('top');
+        fold.onfinish = null;
+        fold.cancel();
+        tween?.kill();
+        cancelAnimationFrame(animationFrame);
+        frame.remove();
+        image.removeAttribute('href');
+        displacement.setAttribute('scale', '0');
     };
 }

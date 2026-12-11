@@ -158,6 +158,7 @@ export function mountPpdbScene({ root, stage, canvas, hitZone, initialState, onS
     schedule();
 
     return {
+        renderSnapshot() { if (paintedOnce && !contextLost) renderer.render(scene, camera); },
         setState(nextState) { state = { ...state, ...nextState }; },
         setModalSuspended(open) {
             modalSuspended = open;

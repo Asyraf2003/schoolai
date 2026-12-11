@@ -10,8 +10,6 @@ html[data-ppdb-brochure-open] .ppdb { z-index: 2; }
     color: var(--ppdb-ivory);
     background: #061815;
 }
-.ppdb-brochure[data-phase="opening"] { z-index: -1; }
-html[data-ppdb-transition] .site-header { pointer-events: none; }
 .ppdb-brochure__back {
     display: none;
     place-items: center;
@@ -22,7 +20,7 @@ html[data-ppdb-transition] .site-header { pointer-events: none; }
     background: transparent;
     cursor: pointer;
 }
-html[data-ppdb-brochure-open]:not([data-landing-menu-open], [data-ppdb-transition]) .site-header[data-mode="compact"] .ppdb-brochure__back { display: grid; }
+html[data-ppdb-brochure-open]:not([data-landing-menu-open]) .site-header[data-mode="compact"] .ppdb-brochure__back { display: grid; }
 [dir="rtl"] .ppdb-brochure__back svg { transform: scaleX(-1); }
 .ppdb-brochure__reader {
     display: grid;
@@ -48,33 +46,15 @@ html[data-ppdb-brochure-open]:not([data-landing-menu-open], [data-ppdb-transitio
     min-block-size: 0;
     object-fit: contain;
 }
-.ppdb-black-hole {
-    display: none;
+.ppdb-brochure__filters { position: absolute; pointer-events: none; }
+.ppdb-snapshot {
     position: fixed;
-    z-index: 3;
-    inline-size: clamp(5rem, 12vmin, 9rem);
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    border-radius: 50%;
+    inset: 0;
+    z-index: 4;
+    isolation: isolate;
+    overflow: hidden;
     pointer-events: none;
-    background: radial-gradient(circle, #010303 0 51%, #07100e 56%, #f9d690 59%, #ab712d 61%, #101615c4 66%, transparent 72%);
+    background: #061815;
+    filter: url('#ppdb-cloth-twist');
 }
-.ppdb-black-hole::before {
-    content: '';
-    position: absolute;
-    inset: 22% -29%;
-    border: 2px solid #efb85c;
-    border-inline-color: #f9dc9961;
-    border-radius: 50%;
-    transform: rotate(-21deg) scaleY(.7);
-    box-shadow: 0 1px 6px #fcda8166, inset 0 -2px 4px #fff2b680;
-}
-html[data-ppdb-transition] .ppdb-black-hole { display: block; }
-.ppdb-black-hole::after {
-    content: '';
-    position: absolute;
-    inset: -12%;
-    border-radius: 50%;
-    background: conic-gradient(from 15deg, transparent 2%, #fcd48b 19%, transparent 25% 49%, #ffedc3 68%, transparent 75%);
-    mask-image: radial-gradient(circle, transparent 49%, #000 55%, transparent 68%);
-}
+.ppdb-snapshot__main { position: absolute; inset: 0; min-block-size: 0; pointer-events: none; }

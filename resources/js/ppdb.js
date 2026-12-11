@@ -34,6 +34,7 @@ const header = mountHeader(document.querySelector('[data-header]'), {
 
 const brochure = mountPpdbBrochure(main, {
     footer,
+    renderScene: () => scene?.renderSnapshot(),
     onOpenChange(open) {
         brochureOpen = open;
         syncSceneSuspension();
