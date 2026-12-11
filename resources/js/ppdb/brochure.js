@@ -1,43 +1,5 @@
-const OUTLINE_DURATION = 210;
-
-function createWall(wall) {
-    const portrait = window.matchMedia('(orientation: portrait)').matches;
-    const columns = portrait ? 5 : 8;
-    const rows = portrait ? 13 : 8;
-    const width = 100 / columns;
-    const height = 100 / rows;
-    const pileWidth = columns * 3;
-    const total = rows * columns + Math.floor(rows / 2);
-    const bricks = document.createDocumentFragment();
-    wall.style.setProperty('--brick-width', `${width}%`);
-    wall.style.setProperty('--brick-height', `${height}%`);
-
-    let index = 0;
-    for (let row = 0; row < rows; row++) {
-        const stagger = row % 2;
-        for (let column = 0; column < columns + stagger; column++) {
-            const brick = document.createElement('span');
-            const x = (column - stagger * .5) * width;
-            const y = row * height;
-            const pileIndex = (index * 7) % pileWidth;
-            const layer = Math.floor((total - index - 1) / pileWidth);
-            const destinationX = (pileIndex + .5 + (layer % 2) * .2) * 100 / pileWidth;
-            const destinationY = 99.3 - layer * 1.1;
-            brick.className = 'ppdb-brick';
-            brick.style.setProperty('--brick-x', `${x}%`);
-            brick.style.setProperty('--brick-y', `${y}%`);
-            brick.style.setProperty('--brick-pile-x', `${destinationX}%`);
-            brick.style.setProperty('--brick-pile-y', `${destinationY}%`);
-            brick.style.setProperty('--brick-drift', `${destinationX - x - width / 2}vw`);
-            brick.style.setProperty('--brick-drop', destinationY - y - height / 2);
-            brick.style.setProperty('--brick-turn', `${(index * 17) % 31 - 15}deg`);
-            brick.style.setProperty('--brick-delay', `${(rows - 1 - row) * 17 + (column % 3) * 23}ms`);
-            bricks.append(brick);
-            index++;
-        }
-    }
-    wall.replaceChildren(bricks);
-}
+import { loadGsapLibrary } from '../sections/gsap-loader.js';
+import { consumePpdbPage } from './brochure-transition.js';
 
 export function mountPpdbBrochure(root, { footer, onOpenChange }) {
     const viewer = root?.querySelector('[data-ppdb-brochure]');
@@ -45,15 +7,16 @@ export function mountPpdbBrochure(root, { footer, onOpenChange }) {
     if (!viewer || !trigger) return { dispose() {} };
 
     const hero = trigger.closest('[data-ppdb-hero]');
-    const back = viewer.querySelector('[data-ppdb-brochure-back]');
+    const back = document.querySelector('[data-ppdb-brochure-back]');
     const reader = viewer.querySelector('[data-ppdb-brochure-reader]');
     const template = viewer.querySelector('[data-ppdb-brochure-template]');
-    const wall = viewer.querySelector('[data-ppdb-bricks]');
+    const portal = root.querySelector('[data-ppdb-black-hole]');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const documentRoot = document.documentElement;
     const lifecycle = new AbortController();
     const { signal } = lifecycle;
-    let timer = 0;
+    let gsap;
+    let stopTransition;
     let image;
 
     function loadImage() {
@@ -61,20 +24,41 @@ export function mountPpdbBrochure(root, { footer, onOpenChange }) {
         image?.remove();
         image = template.content.firstElementChild.cloneNode(true);
         viewer.dataset.imageState = 'loading';
-        image.addEventListener('load', () => { viewer.dataset.imageState = 'ready'; }, { signal, once: true });
+        image.addEventListener('load', () => {
+            viewer.dataset.imageState = 'ready';
+        }, { signal, once: true });
         image.addEventListener('error', () => { viewer.dataset.imageState = 'error'; }, { signal, once: true });
         reader.prepend(image);
     }
 
-    function reveal() {
+    function prepareMotion() {
+        if (!motion.matches && !gsap) {
+            loadGsapLibrary('gsap', signal).then(library => { gsap = library; }).catch(() => {});
+        }
+    }
+
+    function finishTransition() {
         viewer.dataset.phase = 'open';
-        if (!documentRoot.hasAttribute('data-landing-menu-open')) back.focus({ preventScroll: true });
+        documentRoot.removeAttribute('data-ppdb-transition');
+        stopTransition?.();
+        stopTransition = undefined;
+    }
+
+    function reveal() {
+        finishTransition();
+        if (!documentRoot.hasAttribute('data-landing-menu-open')) {
+            const target = back?.getClientRects().length ? back : reader;
+            target.focus({ preventScroll: true });
+        }
     }
 
     function open(event) {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         if (!viewer.hidden) return;
+        const button = trigger.getBoundingClientRect();
+        const x = event.detail ? event.clientX : button.left + button.width / 2;
+        const y = event.detail ? event.clientY : button.top + button.height / 2;
         viewer.hidden = false;
         documentRoot.setAttribute('data-ppdb-brochure-open', '');
         hero.inert = true;
@@ -83,21 +67,21 @@ export function mountPpdbBrochure(root, { footer, onOpenChange }) {
         onOpenChange(true);
         loadImage();
 
-        if (motion.matches) {
+        if (motion.matches || !portal || (!gsap && !portal.animate)) {
             reveal();
-        } else {
-            createWall(wall);
-            viewer.dataset.phase = 'outline';
-            timer = window.setTimeout(reveal, OUTLINE_DURATION);
+            return;
         }
+        prepareMotion();
+        viewer.dataset.phase = 'opening';
+        documentRoot.setAttribute('data-ppdb-transition', '');
+        stopTransition = consumePpdbPage({ root, portal, x, y, gsap, complete: reveal });
     }
 
     function close(restoreFocus) {
         if (viewer.hidden) return;
-        window.clearTimeout(timer);
+        finishTransition();
         viewer.hidden = true;
         delete viewer.dataset.phase;
-        wall.replaceChildren();
         documentRoot.removeAttribute('data-ppdb-brochure-open');
         hero.inert = false;
         if (footer) footer.inert = false;
@@ -105,11 +89,25 @@ export function mountPpdbBrochure(root, { footer, onOpenChange }) {
         if (restoreFocus) trigger.focus({ preventScroll: true });
     }
 
+    function prepare() {
+        prepareMotion();
+        loadImage();
+    }
+
+    trigger.addEventListener('pointerenter', prepare, { signal, once: true });
+    trigger.addEventListener('pointerdown', prepare, { signal, once: true });
+    trigger.addEventListener('focusin', prepare, { signal, once: true });
     trigger.addEventListener('click', open, { signal });
-    back.addEventListener('click', () => close(true), { signal });
-    wall.addEventListener('animationend', event => {
-        if (event.animationName === 'ppdb-brick-drop') event.target.setAttribute('data-settled', '');
+    back?.addEventListener('click', () => close(true), { signal });
+    reader.addEventListener('click', event => {
+        if (event.target === reader && !back?.getClientRects().length) close(true);
     }, { signal });
+    function finishOpening() {
+        if (viewer.dataset.phase === 'opening') reveal();
+    }
+    motion.addEventListener('change', finishOpening, { signal });
+    window.addEventListener('resize', finishOpening, { signal });
+    window.addEventListener('pagehide', finishOpening, { signal });
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && !event.defaultPrevented && !documentRoot.hasAttribute('data-landing-menu-open')) close(true);
     }, { signal });

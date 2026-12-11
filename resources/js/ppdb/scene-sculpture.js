@@ -105,6 +105,7 @@ export function createAstrolabeSculpture(THREE, { moteCount = 140, highDetail = 
 
     const dummy = new THREE.Object3D();
     const targetPos = new THREE.Vector3();
+    const tint = new THREE.Color();
     let pulse = 0;
 
     function targetForSatellite(i, mode, time) {
@@ -117,6 +118,10 @@ export function createAstrolabeSculpture(THREE, { moteCount = 140, highDetail = 
             const stepY = -1.15 + i * 0.46;
             const spiral = i * 0.85 + time * 0.35;
             return targetPos.set(Math.cos(spiral) * 0.78, stepY, Math.sin(spiral) * 0.78);
+        }
+        if (mode === 'brochure') {
+            const column = i % 2 ? 1 : -1;
+            return targetPos.set(column * .67, .76 - Math.floor(i / 2) * .76, .36 - i * .07);
         }
         if (mode === 'assurance') {
             const arc = -1.25 + (i / 5) * 2.5;
@@ -143,20 +148,22 @@ export function createAstrolabeSculpture(THREE, { moteCount = 140, highDetail = 
                 const rx = mode === 'assurance' ? Math.PI * 0.44 + index * 0.06
                     : (mode === 'sd' ? (index % 2 === 0 ? 0.22 : Math.PI / 2 - 0.2) : 0.38 + index * 0.42 + Math.sin(time * 0.3 + index) * 0.18);
                 const ry = time * (0.14 + index * 0.04) * (index % 2 === 0 ? 1 : -1);
-                mesh.rotation.x = THREE.MathUtils.lerp(mesh.rotation.x, selected ? 0.25 : rx, damp);
-                mesh.rotation.y = ry;
+                mesh.rotation.x = THREE.MathUtils.lerp(mesh.rotation.x, selected ? 0.25 : mode === 'brochure' ? .2 + index * .06 : rx, damp);
+                const targetY = mode === 'brochure' ? .16 : ry;
+                const deltaY = targetY - mesh.rotation.y;
+                mesh.rotation.y += Math.atan2(Math.sin(deltaY), Math.cos(deltaY)) * damp;
                 const s = mode === 'holistic' ? (selected ? 1.14 : 1.03) : (mode === 'tk' ? 0.88 : 1);
                 mesh.scale.setScalar(THREE.MathUtils.lerp(mesh.scale.x, s, damp));
                 material.emissiveIntensity = THREE.MathUtils.lerp(material.emissiveIntensity, selected ? 0.65 : 0.08, damp);
             });
 
+            tint.setHex(mode === 'tk' ? 0xf97316 : mode === 'sd' ? 0x38bdf8 : mode === 'brochure' ? 0xa9e5c5 : 0xffb20b);
             satellites.forEach(sat => {
                 const next = targetForSatellite(sat.index, mode, time);
                 sat.pos.lerp(next, damp);
                 sat.mesh.position.copy(sat.pos);
                 sat.mesh.rotation.set(time * 0.4 + sat.index, time * 0.5, 0);
-                const tint = mode === 'tk' ? 0xf97316 : (mode === 'sd' ? 0x38bdf8 : 0xffb20b);
-                sat.material.emissive.lerp(new THREE.Color(tint), damp);
+                sat.material.emissive.lerp(tint, damp);
                 sat.material.emissiveIntensity = mode === 'tk' || mode === 'sd' ? 0.22 : 0.05;
             });
 

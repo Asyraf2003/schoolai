@@ -2,7 +2,7 @@
 
 return [
     'meta' => [
-        'title' => 'PPDB Interaktif TK & SDIT · Al Mustaqbal School',
+        'title' => 'PPDB TK & SDIT · Al Mustaqbal School',
         'description' => 'Penerimaan Peserta Didik Baru (PPDB) TK dan SDIT Al Mustaqbal School Malang. Pendidikan Islam holistik berakar Al-Qur’an, 3 bahasa, kelas kecil, dan teknologi.',
     ],
     'hero' => [

@@ -51,6 +51,7 @@ export function createStudioLighting(THREE, renderer, scene) {
         overview: new THREE.Color(0xffb20b),
         tk: new THREE.Color(0xf97316),
         sd: new THREE.Color(0x38bdf8),
+        brochure: new THREE.Color(0xa9e5c5),
         holistic: new THREE.Color(0xf8c56d),
         assurance: new THREE.Color(0xffd166),
     };
