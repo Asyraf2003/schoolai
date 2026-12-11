@@ -19,12 +19,12 @@ return [
         'cta_brochure' => [
             'badge' => 'School Information',
             'label' => 'View SDIT Brochure',
-            'sub' => 'Official brochure · PDF',
+            'sub' => 'Official brochure',
         ],
         'cta_tk' => [
             'badge' => 'Ages 4–6 Years',
-            'label' => 'Apply for TK (Kindergarten)',
-            'sub' => 'Official TK Google Form',
+            'label' => 'Apply for TK',
+            'sub' => 'Official Kindergarten Form',
         ],
         'cta_sd' => [
             'badge' => 'Grades 1–6 · Full Day',

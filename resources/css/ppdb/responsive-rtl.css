@@ -45,7 +45,6 @@ html[data-landing-menu-open] .ppdb-dock {
 .ppdb-dock__btn--sd { background: var(--ppdb-ivory); color: #071b18; }
 
 @media (min-width: 640px) {
-    .ppdb-hero__actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ppdb-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) {
@@ -58,12 +57,10 @@ html[data-landing-menu-open] .ppdb-dock {
 @media (min-width: 1024px) {
     .ppdb-hero__grid {
         grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
-        min-block-size: min(40rem, calc(100svh - var(--v2-header-block-size) - 6rem));
+        column-gap: clamp(1.5rem, 3.5vw, 3rem);
     }
-    .ppdb-hero__viewport {
-        min-block-size: clamp(23rem, 52svh, 31rem);
-        background: transparent;
-    }
+    .ppdb-hero__copy { margin-block-start: clamp(0rem, 14vh - 5rem, 5rem); }
+    .ppdb-hero__viewport { grid-column: 2; }
     .ppdb__poster {
         justify-items: end;
         padding-inline-end: clamp(3rem, 8vw, 9rem);
@@ -75,9 +72,6 @@ html[data-landing-menu-open] .ppdb-dock {
 }
 @media (min-width: 1536px) {
     .ppdb__flow { inline-size: min(100% - 2 * var(--v2-space-page), 92rem); }
-}
-@media (max-height: 540px) and (orientation: landscape) {
-    .ppdb-hero__viewport { min-block-size: 13.5rem; }
 }
 
 [dir="rtl"] .ppdb { --ppdb-inline-sign: -1; }
