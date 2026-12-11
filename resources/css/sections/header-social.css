@@ -1,0 +1,72 @@
+/* Compact burger drawer social & direct contact strip. */
+.site-header__social {
+    margin-block-start: auto;
+    padding-block-start: clamp(1.25rem, 3vh, 2rem);
+    border-block-start: 1px solid rgba(128, 128, 128, .22);
+}
+@supports (border-color: color-mix(in srgb, currentColor 15%, transparent)) {
+    .site-header__social {
+        border-block-start-color: color-mix(in srgb, currentColor 15%, transparent);
+    }
+}
+.site-header__social-title {
+    margin: 0 0 .75rem;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: .72;
+}
+[lang="ar"] .site-header__social-title {
+    letter-spacing: normal;
+    text-transform: none;
+    font-size: .85rem;
+    line-height: 1.45;
+}
+.site-header__social-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .625rem;
+}
+.site-header__social-link {
+    --social-accent: currentColor;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(128, 128, 128, .28);
+    background: rgba(128, 128, 128, .06);
+    color: inherit;
+    transition: transform 200ms ease, color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+.site-header__social-link svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    display: block;
+}
+.site-header__social-link--facebook { --social-accent: #1877f2; }
+.site-header__social-link--instagram { --social-accent: #e1306c; }
+.site-header__social-link--youtube { --social-accent: #ff0033; }
+.site-header__social-link--whatsapp { --social-accent: #1da851; }
+.site-header__social-link--gmail { --social-accent: #d93025; }
+.site-header__social-link:is(:hover, :focus-visible, :active) {
+    color: var(--social-accent);
+    border-color: var(--social-accent);
+    background: rgba(128, 128, 128, .11);
+    transform: translateY(-2px);
+}
+@media (min-width: 1181px), (min-width: 1024px) and (orientation: landscape) {
+    .site-header__social {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-header__social-link {
+        transition: none;
+    }
+    .site-header__social-link:is(:hover, :focus-visible, :active) {
+        transform: none;
+    }
+}
