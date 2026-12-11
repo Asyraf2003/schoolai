@@ -54,20 +54,23 @@ html[data-landing-menu-open] .ppdb-dock {
     .ppdb-assurance__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ppdb-holistic__controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (orientation: landscape) {
     .ppdb-hero__grid {
-        grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
         column-gap: clamp(1.5rem, 3.5vw, 3rem);
     }
-    .ppdb-hero__copy { margin-block-start: clamp(0rem, 14vh - 5rem, 5rem); }
+    .ppdb-hero__copy { container-type: inline-size; margin-block-start: clamp(0rem, 14vh - 5rem, 4.5rem); }
+    .ppdb-hero__title {
+        font-size: clamp(3.25rem, 5vw, 5.625rem);
+        font-size: clamp(3.25rem, 10.6cqi, 5.625rem);
+    }
     .ppdb-hero__viewport { grid-column: 2; }
     .ppdb__poster {
         justify-items: end;
         padding-inline-end: clamp(3rem, 8vw, 9rem);
     }
 }
-@media (min-width: 1280px) {
-    .ppdb-hero__grid { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); }
+@media (min-width: 1280px) and (orientation: landscape) {
     .ppdb__poster-emblem { inline-size: min(34vw, 29rem); }
 }
 @media (min-width: 1536px) {
@@ -83,7 +86,6 @@ html[data-landing-menu-open] .ppdb-dock {
 [lang="ar"] .ppdb-section__title,
 [lang="ar"] .ppdb-card__title,
 [lang="ar"] .ppdb-final__title { letter-spacing: normal; line-height: 1.32; }
-[lang="ar"] .ppdb-hero__eyebrow,
 [lang="ar"] .ppdb-section__eyebrow,
 [lang="ar"] .ppdb-cta__meta,
 [lang="ar"] .ppdb-card__badge,
@@ -97,8 +99,6 @@ html[data-landing-menu-open] .ppdb-dock {
     .ppdb__aurora,
     .ppdb__poster,
     .ppdb__canvas,
-    .ppdb-cta,
     .ppdb-dim,
     .ppdb-dock { transition: none; }
-    .ppdb-cta:is(:hover, :focus-visible) { transform: none; }
 }

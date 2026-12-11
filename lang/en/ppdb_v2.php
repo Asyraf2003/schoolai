@@ -6,7 +6,6 @@ return [
         'description' => 'New Student Admissions (PPDB) for Kindergarten (TK) and Islamic Primary School (SDIT) at Al Mustaqbal School Malang. Holistic Qur’anic, trilingual, small-class education.',
     ],
     'hero' => [
-        'foundation' => 'Manar Al-Mustaqbal Educational Foundation · Malang',
         'title_lines' => ['Together We Invest', 'A Golden Future'],
         'lead' => 'A warm, future-ready Islamic learning ecosystem for modern families uniting Qur’anic character, national academic rigor, trilingual fluency, and digital literacy.',
         'stage_hint' => 'Drag the 3D compass or switch education level',
@@ -37,6 +36,12 @@ return [
             ['value' => 'Juz 29–30', 'label' => 'Guided Qur’an memorization'],
             ['value' => 'Klojen, Malang', 'label' => 'Jl. Mayjen Panjaitan No. 19'],
         ],
+    ],
+    'brochure' => [
+        'back' => 'Back',
+        'loading' => 'Loading the SDIT brochure…',
+        'direct' => 'Open the brochure image directly',
+        'alt' => 'Official Al-Mustaqbal Malang Islamic Primary School brochure',
     ],
     'pathways' => [
         'eyebrow' => 'Two Admission Pathways',

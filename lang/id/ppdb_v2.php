@@ -6,7 +6,6 @@ return [
         'description' => 'Penerimaan Peserta Didik Baru (PPDB) TK dan SDIT Al Mustaqbal School Malang. Pendidikan Islam holistik berakar Al-Qur’an, 3 bahasa, kelas kecil, dan teknologi.',
     ],
     'hero' => [
-        'foundation' => 'Manar Al-Mustaqbal Educational Foundation · Malang',
         'title_lines' => ['Bersama Menanam', 'Masa Depan Emas'],
         'lead' => 'Ruang tumbuh ramah anak bagi keluarga modern yang mengutamakan fondasi Al-Qur’an, adab harian, keunggulan akademik nasional, komunikasi 3 bahasa, dan literasi teknologi.',
         'stage_hint' => 'Geser kompas 3D atau pilih fokus jenjang',
@@ -37,6 +36,12 @@ return [
             ['value' => 'Juz 29–30', 'label' => 'Target hafalan & murajaah terjaga'],
             ['value' => 'Klojen, Malang', 'label' => 'Jl. Mayjen Panjaitan No. 19'],
         ],
+    ],
+    'brochure' => [
+        'back' => 'Kembali',
+        'loading' => 'Memuat brosur SDIT…',
+        'direct' => 'Buka gambar brosur langsung',
+        'alt' => 'Brosur resmi SDIT Al-Mustaqbal Malang',
     ],
     'pathways' => [
         'eyebrow' => 'Dua Jalur Pendaftaran',

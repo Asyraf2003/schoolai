@@ -10,5 +10,7 @@
 @import './sections/cursor.css';
 @import './sections/footer.css';
 @import './ppdb/stage.css';
+@import './ppdb/actions.css';
+@import './ppdb/brochure.css';
 @import './ppdb/sections.css';
 @import './ppdb/responsive-rtl.css';
