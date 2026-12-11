@@ -50,7 +50,7 @@
                                     </figure>
                                     <div class="site-header__links">
                                         @foreach ($item['mega']['links'] as $link)
-                                            <a href="{{ $link['href'] }}">
+                                            <a href="{{ $link['href'] }}"@if ($link['is_external'] ?? false) target="_blank" rel="noopener noreferrer"@endif>
                                                 <strong data-menu-label>{{ $link['label'] }}</strong>
                                                 @if (! empty($link['description']))<small>{{ $link['description'] }}</small>@endif
                                             </a>
@@ -59,13 +59,14 @@
                                 </div>
                             </details>
                         @else
-                            <a href="{{ $item['href'] }}" @if (($item['type'] ?? null) === 'ppdb') class="site-header__admission" @endif @if ($item['is_active']) aria-current="page" @endif>
+                            <a href="{{ $item['href'] }}"@if (($item['type'] ?? null) === 'ppdb') class="site-header__admission"@endif @if ($item['is_active']) aria-current="page"@endif>
                                 <span data-menu-label>{{ $item['label'] }}</span>
                             </a>
                         @endif
                     </li>
                 @endforeach
             </ul>
+            @include('landing.header-social')
         </nav>
     </div>
 </header>
