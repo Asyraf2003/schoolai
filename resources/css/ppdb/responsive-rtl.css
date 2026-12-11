@@ -45,7 +45,7 @@ html[data-landing-menu-open] .ppdb-dock {
 .ppdb-dock__btn--sd { background: var(--ppdb-ivory); color: #071b18; }
 
 @media (min-width: 640px) {
-    .ppdb-hero__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ppdb-hero__actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ppdb-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) {
@@ -62,7 +62,7 @@ html[data-landing-menu-open] .ppdb-dock {
     }
     .ppdb-hero__viewport {
         min-block-size: clamp(23rem, 52svh, 31rem);
-        background: radial-gradient(circle at 50% 45%, rgba(255, 178, 11, .06), rgba(6, 24, 21, .14));
+        background: transparent;
     }
     .ppdb__poster {
         justify-items: end;

@@ -53,20 +53,8 @@
 
         <div class="ppdb__flow">
             @include('ppdb.hero')
-            @include('ppdb.pathways')
-            @include('ppdb.holistic')
-            @include('ppdb.assurance')
         </div>
     </main>
-
-    <aside class="ppdb-dock" data-ppdb-dock aria-label="{{ $copy['dock']['aria_label'] }}">
-        <a class="ppdb-dock__btn ppdb-dock__btn--tk" href="{{ $tkFormUrl }}" target="_blank" rel="noopener noreferrer">
-            <span>{{ $copy['dock']['tk'] }}</span><span aria-hidden="true">↗</span>
-        </a>
-        <a class="ppdb-dock__btn ppdb-dock__btn--sd" href="{{ $sdFormUrl }}" target="_blank" rel="noopener noreferrer">
-            <span>{{ $copy['dock']['sd'] }}</span><span aria-hidden="true">↗</span>
-        </a>
-    </aside>
 
     @include('landing.footer')
 </body>
