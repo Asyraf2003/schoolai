@@ -26,6 +26,8 @@ function createWall(wall) {
             brick.className = 'ppdb-brick';
             brick.style.setProperty('--brick-x', `${x}%`);
             brick.style.setProperty('--brick-y', `${y}%`);
+            brick.style.setProperty('--brick-pile-x', `${destinationX}%`);
+            brick.style.setProperty('--brick-pile-y', `${destinationY}%`);
             brick.style.setProperty('--brick-drift', `${destinationX - x - width / 2}vw`);
             brick.style.setProperty('--brick-drop', destinationY - y - height / 2);
             brick.style.setProperty('--brick-turn', `${(index * 17) % 31 - 15}deg`);
@@ -105,6 +107,9 @@ export function mountPpdbBrochure(root, { footer, onOpenChange }) {
 
     trigger.addEventListener('click', open, { signal });
     back.addEventListener('click', () => close(true), { signal });
+    wall.addEventListener('animationend', event => {
+        if (event.animationName === 'ppdb-brick-drop') event.target.setAttribute('data-settled', '');
+    }, { signal });
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && !event.defaultPrevented && !documentRoot.hasAttribute('data-landing-menu-open')) close(true);
     }, { signal });

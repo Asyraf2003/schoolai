@@ -73,6 +73,11 @@ html[data-ppdb-brochure-open] .ppdb { z-index: 2; }
 }
 .ppdb-brochure[data-phase="open"] .ppdb-brick:nth-child(3n) { --brick-fill: #a86b58; }
 .ppdb-brochure[data-phase="open"] .ppdb-brick:nth-child(5n) { --brick-fill: #65423b; }
+.ppdb-brochure[data-phase="open"] .ppdb-brick[data-settled] {
+    inset: var(--brick-pile-y) auto auto var(--brick-pile-x);
+    transform: translate(-50%, -50%) rotate(var(--brick-turn)) scale(.25);
+    animation: none;
+}
 @keyframes ppdb-brick-outline {
     from { opacity: 0; }
     to { opacity: 1; }
