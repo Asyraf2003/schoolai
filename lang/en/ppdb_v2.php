@@ -16,6 +16,11 @@ return [
             'tk' => 'TK Pathway',
             'sd' => 'SDIT Pathway',
         ],
+        'cta_brochure' => [
+            'badge' => 'School Information',
+            'label' => 'View SDIT Brochure',
+            'sub' => 'Official brochure · PDF',
+        ],
         'cta_tk' => [
             'badge' => 'Ages 4–6 Years',
             'label' => 'Apply for TK (Kindergarten)',
