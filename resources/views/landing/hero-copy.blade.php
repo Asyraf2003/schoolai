@@ -29,7 +29,7 @@
             @endif
         </p>
     @endif
-    @if (! empty($slide['cta']['href']) && ! empty($slide['cta']['label']))
+    @if (! empty($slide['cta']['label']) && ! empty($slide['cta']['href']))
         @if (! empty($slide['campaign_link_label']))
             <span class="hero__cta">
         @else
@@ -38,5 +38,9 @@
             {{ $slide['cta']['label'] }} <span aria-hidden="true">→</span>
         @if (! empty($slide['campaign_link_label']))</span>@else</a>@endif
     @endif
-    @if (! empty($slide['campaign_link_label']) && ! empty($slide['title_href']))</a>@else</div>@endif
+    @if (! empty($slide['campaign_link_label']) && ! empty($slide['title_href']))
+        </a>
+    @else
+        </div>
+    @endif
 </div>
