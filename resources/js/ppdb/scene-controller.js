@@ -102,7 +102,7 @@ export function mountPpdbScene({ root, stage, canvas, hitZone, initialState, onS
         const targetX = bounds.desktop ? sign * (1.28 - state.scrollProgress * 0.25) : 0;
         const targetY = bounds.desktop
             ? -0.05 + Math.sin(state.scrollProgress * Math.PI) * 0.18
-            : THREE.MathUtils.lerp(bounds.hitCenterY, 0.35, Math.min(1, state.scrollProgress * 2.4));
+            : THREE.MathUtils.lerp(THREE.MathUtils.clamp(bounds.hitCenterY, -0.65, 0.65), 0.35, Math.min(1, state.scrollProgress * 2.4));
         const targetZ = bounds.desktop ? 6.15 : 6.95;
 
         sculpture.root.position.x = THREE.MathUtils.lerp(sculpture.root.position.x, targetX, damp);
