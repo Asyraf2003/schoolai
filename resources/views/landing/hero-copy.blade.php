@@ -35,7 +35,8 @@
         @else
             <a class="hero__cta" href="{{ $slide['cta']['href'] }}">
         @endif
-            {{ $slide['cta']['label'] }} <span aria-hidden="true">→</span>
+            {{ $slide['cta']['label'] }}
+            @if (empty($slide['campaign_link_label']))<span aria-hidden="true">→</span>@endif
         @if (! empty($slide['campaign_link_label']))</span>@else</a>@endif
     @endif
     @if (! empty($slide['campaign_link_label']) && ! empty($slide['title_href']))
