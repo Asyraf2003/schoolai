@@ -10,7 +10,8 @@
     }
 }
 .site-header__social-title {
-    margin: 0 0 .75rem;
+    margin: .75rem 0 0;
+    text-align: center;
     font-size: .75rem;
     font-weight: 700;
     letter-spacing: .1em;
@@ -27,34 +28,25 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: .625rem;
 }
 .site-header__social-link {
-    --social-accent: currentColor;
     display: inline-grid;
     place-items: center;
     inline-size: 2.75rem;
     block-size: 2.75rem;
-    border-radius: 999px;
-    border: 1px solid rgba(128, 128, 128, .28);
-    background: rgba(128, 128, 128, .06);
     color: inherit;
-    transition: transform 200ms ease, color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+    transition: transform 200ms ease;
 }
-.site-header__social-link svg {
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
+.site-header__social-link img {
+    inline-size: auto;
+    block-size: 1.5rem;
+    max-inline-size: 100%;
+    object-fit: contain;
     display: block;
 }
-.site-header__social-link--facebook { --social-accent: #1877f2; }
-.site-header__social-link--instagram { --social-accent: #e1306c; }
-.site-header__social-link--youtube { --social-accent: #ff0033; }
-.site-header__social-link--whatsapp { --social-accent: #1da851; }
-.site-header__social-link--gmail { --social-accent: #d93025; }
 .site-header__social-link:is(:hover, :focus-visible, :active) {
-    color: var(--social-accent);
-    border-color: var(--social-accent);
-    background: rgba(128, 128, 128, .11);
     transform: translateY(-2px);
 }
 @media (min-width: 1181px), (min-width: 1024px) and (orientation: landscape) {
