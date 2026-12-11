@@ -19,7 +19,7 @@ return [
         'cta_brochure' => [
             'badge' => 'Informasi Sekolah',
             'label' => 'Lihat Brosur SDIT',
-            'sub' => 'Brosur resmi · PDF',
+            'sub' => 'Brosur resmi',
         ],
         'cta_tk' => [
             'badge' => 'Usia 4–6 Tahun',
