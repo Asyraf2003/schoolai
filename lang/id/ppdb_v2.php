@@ -16,6 +16,11 @@ return [
             'tk' => 'Jalur TK',
             'sd' => 'Jalur SDIT',
         ],
+        'cta_brochure' => [
+            'badge' => 'Informasi Sekolah',
+            'label' => 'Lihat Brosur SDIT',
+            'sub' => 'Brosur resmi · PDF',
+        ],
         'cta_tk' => [
             'badge' => 'Usia 4–6 Tahun',
             'label' => 'Daftar PPDB TK',
