@@ -2,12 +2,6 @@
 .site-header__social {
     margin-block-start: auto;
     padding-block-start: clamp(1.25rem, 3vh, 2rem);
-    border-block-start: 1px solid rgba(128, 128, 128, .22);
-}
-@supports (border-color: color-mix(in srgb, currentColor 15%, transparent)) {
-    .site-header__social {
-        border-block-start-color: color-mix(in srgb, currentColor 15%, transparent);
-    }
 }
 .site-header__social-title {
     margin: .75rem 0 0;
@@ -41,7 +35,7 @@
 }
 .site-header__social-link img {
     inline-size: auto;
-    block-size: 1.5rem;
+    block-size: 1.75rem;
     max-inline-size: 100%;
     object-fit: contain;
     display: block;
