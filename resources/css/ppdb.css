@@ -1,0 +1,14 @@
+@import './foundation/fonts.css';
+@import './foundation/tokens.css';
+@import './foundation/base.css';
+@import './direction/ltr.css';
+@import './direction/rtl.css';
+@import './locale/id.css';
+@import './locale/en.css';
+@import './locale/ar.css';
+@import './sections/header.css';
+@import './sections/cursor.css';
+@import './sections/footer.css';
+@import './ppdb/stage.css';
+@import './ppdb/sections.css';
+@import './ppdb/responsive-rtl.css';
