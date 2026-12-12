@@ -83,6 +83,6 @@ test('Without JavaScript About renders three poster/copy stories without any hyd
         assert.equal(await browser.evaluate(`document.querySelector('[data-about-stage]').hidden`),true);
         assert.equal(await browser.evaluate(`document.documentElement.scrollWidth>innerWidth`),false);
         proof.noJavaScript='Three localized stories/posters, hidden stage/triggers, no video src, no overflow';
-        await fs.writeFile('docs2/proof/about-fallbacks.json',JSON.stringify(proof,null,2));
+        await fs.writeFile('storage/framework/testing/about-fallbacks.json',JSON.stringify(proof,null,2));
     } finally {await browser.close();}
 });

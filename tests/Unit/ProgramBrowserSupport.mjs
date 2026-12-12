@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 export const url = process.env.PROGRAM_BROWSER_URL;
 export const enabled = !!url && !!process.env.PROGRAM_PLAYWRIGHT_MODULE;
 export const engines = (process.env.PROGRAM_ENGINES ?? 'chromium,firefox,webkit').split(',');
-export const directory = process.env.PROGRAM_PROOF_DIRECTORY ?? 'docs2/proof';
+export const directory = process.env.PROGRAM_PROOF_DIRECTORY ?? 'storage/framework/testing';
 
 export async function session(engine, options = {}) {
+    await fs.mkdir(directory, { recursive: true });
     const playwright = await import(process.env.PROGRAM_PLAYWRIGHT_MODULE);
     const launch = { headless: true };
     if (engine === 'chromium') launch.executablePath = process.env.PROGRAM_CHROMIUM_PATH ?? '/usr/bin/chromium';

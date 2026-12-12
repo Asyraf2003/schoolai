@@ -141,7 +141,7 @@ for (const file of files.filter((target) => /resources\/(?:js|css)\/.+\.(?:js|cs
     }
 }
 
-const manifestPath = path.join(root, 'docs/architecture/source-module-equivalence.json');
+const manifestPath = path.join(root, 'scripts/source-module-equivalence.json');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 for (const [entry, data] of Object.entries(manifest.css ?? {})) {
     const entryPath = path.join(root, entry);
