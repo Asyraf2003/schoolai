@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import { openBrowserSession } from './AboutBrowserSession.mjs';
 
 const url = process.env.ABOUT_BROWSER_URL;
-const directory = 'docs2/proof';
+const directory = 'storage/framework/testing';
 const forbidden = /ad3344ec-86c3-42d6-98d0-4e35b3863888\.mp4|site\/vision\/(mission|vision)-video-v1\.mp4/;
 const rect = selector => `(() => { const r = document.querySelector('${selector}').getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; })()`;
 const snapshot = `(() => {

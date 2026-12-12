@@ -53,7 +53,7 @@ test('Desktop Sound shares menu typography and vertical alignment across locales
                 cases.push({width,height,...s});
             }
         }
-        await fs.writeFile('docs2/proof/header-sound-alignment.json',JSON.stringify({profile:'System Chromium153/Linux, reduced motion, three locales/11 viewport cases',cases},null,2));
+        await fs.writeFile('storage/framework/testing/header-sound-alignment.json',JSON.stringify({profile:'System Chromium153/Linux, reduced motion, three locales/11 viewport cases',cases},null,2));
     } finally {await b.close();}
 });
 
@@ -75,7 +75,7 @@ test('Sound water tap responds once to pointer/keyboard and cancels for reduced 
         proof.after=await b.evaluate(metrics);
         await b.send('Input.dispatchMouseEvent',{type:'mouseMoved',x:20,y:300});
         await pause(80);
-        await b.screenshot('docs2/proof/header-sound-ripple.png');
+        await b.screenshot('storage/framework/testing/header-sound-ripple.png');
         proof.ripple=await b.evaluate(`(() => {const r=document.querySelector('.site-header__audio-ripple'),s=getComputedStyle(r);return {opacity:s.opacity,transform:s.transform,duration:s.animationDuration,iterations:s.animationIterationCount,pointer:s.pointerEvents,originX:r.style.getPropertyValue('--sound-ripple-x')};})()`);
         assert.equal(proof.ripple.iterations,'1');
         assert.equal(proof.ripple.pointer,'none');
@@ -104,7 +104,7 @@ test('Sound water tap responds once to pointer/keyboard and cancels for reduced 
         assert.equal(await b.evaluate(count),0);
         await click(b);assert.equal(await b.evaluate(count),0);
         proof.compactWaveUnchanged=true;
-        await fs.writeFile('docs2/proof/header-sound-interaction.json',JSON.stringify({profile:'System Chromium153/Linux, actual pointer and Enter clicks/real Hero audio',...proof},null,2));
+        await fs.writeFile('storage/framework/testing/header-sound-interaction.json',JSON.stringify({profile:'System Chromium153/Linux, actual pointer and Enter clicks/real Hero audio',...proof},null,2));
     } finally {await b.close();}
 });
 
@@ -123,6 +123,6 @@ test('Desktop Sound ripple remains usable without a canvas context and cleanup h
         assert.equal(await b.evaluate(count),0);
         await b.evaluate(`document.querySelector('[data-audio]').hidden=false;document.querySelector('[data-audio]').click()`);
         assert.equal(await b.evaluate(count),0);
-        await fs.writeFile('docs2/proof/header-sound-fallback.json',JSON.stringify({canvasUnavailable:true,rippleWorks:true,syntheticPersistedPagehideResumes:true,syntheticDisposeNoNewFeedback:true},null,2));
+        await fs.writeFile('storage/framework/testing/header-sound-fallback.json',JSON.stringify({canvasUnavailable:true,rippleWorks:true,syntheticPersistedPagehideResumes:true,syntheticDisposeNoNewFeedback:true},null,2));
     } finally {await b.close();}
 });

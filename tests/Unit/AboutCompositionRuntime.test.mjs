@@ -47,11 +47,11 @@ test('Header and About desktop composition has a shared usable-viewport center a
         await browser.evaluate('scrollTo(0,0)');
         await pause(150);
         proof.header=await browser.evaluate(measure);
-        await browser.screenshot(`docs2/proof/${family}-${phase}-header.png`);
+        await browser.screenshot(`storage/framework/testing/${family}-${phase}-header.png`);
         await browser.evaluate('scrollTo(0,innerHeight*.6)');
         await pause(150);
         await browser.wait(`document.querySelector('[data-about-layer] img').naturalWidth>0`);
-        await browser.screenshot(`docs2/proof/${family}-${phase}-entry.png`);
+        await browser.screenshot(`storage/framework/testing/${family}-${phase}-entry.png`);
         for (const key of ['about','vision','mission']) {
             await browser.evaluate(`(() => {const r=document.querySelector('[data-about-story="${key}"]').getBoundingClientRect();const h=document.querySelector('.site-header__bar').getBoundingClientRect().height;scrollTo(0,scrollY+r.top-h);})()`);
             await browser.wait(`document.querySelector('[data-about]').dataset.activeStory==='${key}'`);
@@ -78,7 +78,7 @@ test('Header and About desktop composition has a shared usable-viewport center a
                 assert.ok(casts.length===2&&casts.every(c=>Number(c[1])>0&&Number(c[2])>0));
             }
             proof.states.push(state);
-            await browser.screenshot(`docs2/proof/${family}-${phase}-${key}.png`);
+            await browser.screenshot(`storage/framework/testing/${family}-${phase}-${key}.png`);
         }
         for (let index=0;index<3;index++) {
             await browser.evaluate(`document.querySelectorAll('.site-header__group>summary')[${index}].click()`);
@@ -87,14 +87,14 @@ test('Header and About desktop composition has a shared usable-viewport center a
             assert.equal(menu.overflow,false);
             assert.ok(Math.abs(menu.height-menu.linkHeight)<1);
             proof.menus.push(menu);
-            if(index===0) await browser.screenshot(`docs2/proof/${family}-${phase}-menu.png`);
+            if(index===0) await browser.screenshot(`storage/framework/testing/${family}-${phase}-menu.png`);
             await browser.evaluate(`document.querySelectorAll('.site-header__group>summary')[${index}].click()`);
         }
         if(phase==='after') {
             assert.equal(new Set(proof.states.map(s=>s.background)).size,3);
             assert.ok(proof.states.every(s=>Math.abs(s.frame.centerY-proof.states[0].frame.centerY)<1));
         }
-        await fs.writeFile(`docs2/proof/${family}-${phase}.json`,JSON.stringify(proof,null,2));
+        await fs.writeFile(`storage/framework/testing/${family}-${phase}.json`,JSON.stringify(proof,null,2));
     } finally {await browser.close();}
 });
 
@@ -130,7 +130,7 @@ test('All localized desktop stories share the media center and preserve readable
                 await browser.evaluate(`document.querySelector('.site-header__group>summary').click()`);
             }
         }
-        await fs.writeFile(`docs2/proof/${family}-locales.json`,JSON.stringify({profile:'Chromium, reduced motion, all three stories; six wide width/height cases x three locales',cells,menus},null,2));
+        await fs.writeFile(`storage/framework/testing/${family}-locales.json`,JSON.stringify({profile:'Chromium, reduced motion, all three stories; six wide width/height cases x three locales',cells,menus},null,2));
         const scale=cells.filter(s=>s.locale==='en'&&s.key==='vision'&&s.height!==1366);
         assert.ok(scale.every((s,i)=>!i||(parseFloat(s.headlineFont)>parseFloat(scale[i-1].headlineFont)&&parseFloat(s.bodyFont)>parseFloat(scale[i-1].bodyFont))));
         const failures=cells.filter(s=>s.overflow||Math.abs(s.frame.centerY-s.copy.centerY)>1);
@@ -157,7 +157,7 @@ test('About color fields interpolate with CSS while motif and media geometry rem
         assert.ok(samples.every(s=>s.duration==='0.7s'&&s.property==='background-color'&&s.position==='50% 50%'&&s.transform==='none'&&s.filter==='none'));
         await browser.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
         assert.equal(await browser.evaluate(`getComputedStyle(document.querySelector('[data-about]')).transitionDuration`),'0s');
-        await fs.writeFile(`docs2/proof/${family}-color-motion.json`,JSON.stringify({profile:'Chromium normal motion, actual scroll/IntersectionObserver activation',start,samples,reducedMotionDuration:'0s'},null,2));
+        await fs.writeFile(`storage/framework/testing/${family}-color-motion.json`,JSON.stringify({profile:'Chromium normal motion, actual scroll/IntersectionObserver activation',start,samples,reducedMotionDuration:'0s'},null,2));
     } finally {await browser.close();}
 });
 
@@ -188,6 +188,6 @@ test('Scaled Header keeps dropdown, underline, language and sound interactions i
         await browser.wait(`document.querySelector('[data-audio]').getAttribute('aria-pressed')==='true'`);
         await click('[data-audio]');
         await browser.wait(`document.querySelector('[data-audio]').getAttribute('aria-pressed')==='false'`);
-        await fs.writeFile(`docs2/proof/${family}-header-interactions.json`,JSON.stringify({profile:'Chromium1920x1080 normal motion, real CDP pointer gestures',dropdown:true,uniqueUnderline:true,languageModalIndependent:true,escape:true,soundOnOff:true},null,2));
+        await fs.writeFile(`storage/framework/testing/${family}-header-interactions.json`,JSON.stringify({profile:'Chromium1920x1080 normal motion, real CDP pointer gestures',dropdown:true,uniqueUnderline:true,languageModalIndependent:true,escape:true,soundOnOff:true},null,2));
     } finally {await browser.close();}
 });

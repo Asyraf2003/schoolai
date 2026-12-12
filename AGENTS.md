@@ -2,42 +2,9 @@
 
 ## Canonical instruction source
 
-`docs/architecture/` is the canonical UI/UX rulebook for Codex, Web AI with
-GitHub access, humans, and future agents.
-
-Before UI/UX analysis, planning, editing, or command suggestions, read:
-
-1. `docs/architecture/README.md`
-2. `docs/architecture/UI_UX_DECISION_POLICY.md`
-3. `docs/architecture/UI_UX_SESSION_PROTOCOL.md`
-4. `docs/architecture/UI_UX_CURRENT_STATE.md`
-5. `docs/architecture/UI_UX_ENGINEERING.md`
-6. `docs/architecture/UI_UX_EXECUTION_FOUNDATION.md`
-7. `docs/architecture/UI_UX_RESPONSIVE_LOCALE_MATRIX.md`
-8. `docs/architecture/UI_UX_DOD.md`
-
-Also read:
-
-- `UI_UX_LUSION_REFERENCE.md` for visual, motion, or 3D work;
-- `UI_UX_PERFORMANCE_BROWSER_MATRIX.md` for performance, media, browser,
-  animation, canvas, WebGL, or responsive work;
-- `UI_UX_WEBGL_3D_PIPELINE.md` for 3D, models, shaders, canvas, cinematic
-  scenes, or render-frame timing;
-- `UI_UX_BLUEPRINT_TEMPLATE.md` before proposing or implementing a surface.
-- `UI_UX_PROMPT_TEMPLATES.md` when starting a bounded agent task;
-- `UI_UX_HANDOFF_TEMPLATE.md` when work crosses sessions or agents.
-
-When visible text or Arabic is affected, inspect the current semantic DOM, lang
-files/DB source, and live typography owners:
-
-- `resources/css/text-system.css`
-- `resources/css/public-latin-inter.css`
-- `resources/css/arabic-typography.css`
-- `resources/css/arabic-typography-base.css`
-- `resources/css/arabic-type-scale.css`
-
-Do not depend on deleted Unified Text System milestone documents. Current source
-and runtime proof are authoritative.
+Read [structure](docs/BLUEPRINT.md) and [maintenance rules](docs/MAINTENANCE.md).
+Inspect the rendered DOM, locale sources, CSS entry point, foundation, direction and locale modules for typography changes.
+Keep only structure, standing rules and unresolved goals in docs.
 
 ## Mandatory working protocol
 
@@ -98,8 +65,7 @@ ADR-level decision.
 - Cross-agent work requires a scope packet with editable, read-only, and
   forbidden files, accepted blueprint, proof gates, and exactly one next
   execution channel.
-- Durable proof that changes status must update
-  `UI_UX_CURRENT_STATE.md` before a new implementation step is named.
+- Record proof in the relevant issue or PR.
 
 ## UI/UX architecture guardrails
 
@@ -150,13 +116,6 @@ ADR-level decision.
 
 ## Known scope protections
 
-- About may be disabled in rendered homepage while source remains present.
-- Testimonial source may exist without rendering. Do not alter either unless
-  active scope names it.
-- Typography milestone docs were intentionally removed; do not resurrect or
-  claim their old progress without new source/runtime evidence.
-- Current absence of a 3D dependency is a fact, not permission to choose an
-  engine without a blueprint.
 - The owner's “six frames” means the six responsive viewport tiers. It never
   means six required models, scenes, renderers, or parallel implementations.
 - Experiments must use the isolated lab contract. Production must never import,
@@ -173,7 +132,7 @@ npm run build
 php artisan test
 ```
 
-Runtime proof must cover `UI_UX_DOD.md`. An unavailable gate is
+Runtime proof must cover the affected scope. An unavailable gate is
 `BLOCKED_BY_MISSING_EVIDENCE`, never `PASS`.
 
 Direct writes to `main` require explicit permission for the exact repository and

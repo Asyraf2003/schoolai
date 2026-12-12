@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { enabled, engines, session, locale, evidence } from './ProgramBrowserSupport.mjs';
+import { directory, enabled, engines, session, locale, evidence } from './ProgramBrowserSupport.mjs';
 
 const widths = [360, 390, 639, 640, 767, 768, 1023, 1024, 1180, 1181, 1279, 1280, 1535, 1536, 1920];
 const profiles = [...widths.map(width => [width, width < 640 ? 844 : 900]), [1024, 1400], [1180, 1400], [1181, 1400]];
@@ -108,7 +108,7 @@ test('Header field and main label tone agree during actual state changes', { ski
             await page.locator('[data-panel] > summary').first().click(); await settled(page);
             await page.waitForFunction(() => [...document.querySelectorAll('.menu-roll > span')].every(span => span.getAnimations().length === 0));
             await page.mouse.move(-20, -20);
-            await page.screenshot({ path: `docs2/proof/menu-heading-light-open-${language}.png` });
+            await page.screenshot({ path: `${directory}/menu-heading-light-open-${language}.png` });
             await page.locator('[data-hero]').scrollIntoViewIfNeeded();
             await page.waitForFunction(() => document.querySelector('[data-header]').dataset.scrolled === 'false');
             await page.keyboard.press('Escape'); await settled(page);

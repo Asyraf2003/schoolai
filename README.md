@@ -18,6 +18,8 @@
 
 ---
 
+[Structure](docs/BLUEPRINT.md) · [Maintenance rules](docs/MAINTENANCE.md) · [Third-party licenses](licenses/)
+
 ## Verification Snapshot
 
 Point-in-time verification from **2026-10-01** after the Laravel security update:
