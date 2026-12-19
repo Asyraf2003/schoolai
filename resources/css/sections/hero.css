@@ -26,6 +26,14 @@
 @supports (text-wrap: balance) { .hero__title { text-wrap: balance; } }
 .hero__description { margin-block: 1.25rem 0; max-inline-size: 58ch; font-size: clamp(.95rem, .85rem + .25vw, 1.15rem); line-height: 1.6; }
 .hero__cta { display: inline-flex; align-items: center; gap: 1rem; min-block-size: 3rem; margin-block-start: 1.25rem; font-weight: 650; }
+.hero__cta--campaign {
+    max-inline-size: 100%; padding: .625rem 1.25rem; border-radius: .5rem;
+    border: 1px solid #f8c56d; background: #754521; color: #fff; text-shadow: none;
+}
+.hero__copy-action:focus-visible .hero__cta--campaign { background: #8c542b; }
+@media (hover: hover) and (pointer: fine) {
+    .hero__copy-action:hover .hero__cta--campaign { background: #8c542b; }
+}
 .hero__controls { position: absolute; inset-inline-end: var(--v2-space-page); inset-block-end: 1.5rem; display: grid; grid-template-columns: repeat(2, auto); align-items: center; gap: .5rem 1rem; }
 .hero__arrow { inline-size: clamp(4.25rem, 7vw, 8rem); min-block-size: 2.75rem; border: 0; padding: 0; color: var(--v2-accent); background: none; filter: drop-shadow(0 4px 6px #0009); }
 .hero__arrow svg { display: block; inline-size: 100%; fill: currentColor; }
