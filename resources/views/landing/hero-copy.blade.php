@@ -31,7 +31,7 @@
     @endif
     @if (! empty($slide['cta']['label']) && ! empty($slide['cta']['href']))
         @if (! empty($slide['campaign_link_label']))
-            <span class="hero__cta">
+            <span class="hero__cta hero__cta--campaign">
         @else
             <a class="hero__cta" href="{{ $slide['cta']['href'] }}">
         @endif

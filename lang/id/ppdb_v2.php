@@ -2,8 +2,8 @@
 
 return [
     'meta' => [
-        'title' => 'PPDB TK & SDIT · Al Mustaqbal School',
-        'description' => 'Penerimaan Peserta Didik Baru (PPDB) TK dan SDIT Al Mustaqbal School Malang. Pendidikan Islam holistik berakar Al-Qur’an, 3 bahasa, kelas kecil, dan teknologi.',
+        'title' => 'PPDB KB & TK dan SDIT · Al Mustaqbal School',
+        'description' => 'Penerimaan Peserta Didik Baru (PPDB) KB & TK serta SDIT Al Mustaqbal School Malang. Pendidikan Islam holistik berakar Al-Qur’an, 3 bahasa, kelas kecil, dan teknologi.',
     ],
     'hero' => [
         'title_lines' => ['Bersama Menanam', 'Masa Depan Emas'],
@@ -22,8 +22,8 @@ return [
         ],
         'cta_tk' => [
             'badge' => 'Usia 4–6 Tahun',
-            'label' => 'Daftar PPDB TK',
-            'sub' => 'Formulir Resmi TK',
+            'label' => 'Daftar PPDB KB & TK',
+            'sub' => 'Formulir Resmi KB & TK',
         ],
         'cta_sd' => [
             'badge' => 'Kelas 1–6 · Full Day',

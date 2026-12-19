@@ -2,8 +2,8 @@
 
 return [
     'meta' => [
-        'title' => 'Kindergarten & Primary Admissions · Al Mustaqbal School',
-        'description' => 'New Student Admissions (PPDB) for Kindergarten (TK) and Islamic Primary School (SDIT) at Al Mustaqbal School Malang. Holistic Qur’anic, trilingual, small-class education.',
+        'title' => 'Playgroup, Kindergarten & Primary Admissions · Al Mustaqbal School',
+        'description' => 'New Student Admissions (PPDB) for Playgroup and Kindergarten (KB & TK) and Islamic Primary School (SDIT) at Al Mustaqbal School Malang. Holistic Qur’anic, trilingual, small-class education.',
     ],
     'hero' => [
         'title_lines' => ['Together We Invest', 'A Golden Future'],
@@ -22,8 +22,8 @@ return [
         ],
         'cta_tk' => [
             'badge' => 'Ages 4–6 Years',
-            'label' => 'Apply for TK',
-            'sub' => 'Official Kindergarten Form',
+            'label' => 'Apply for KB & TK',
+            'sub' => 'Official Playgroup & Kindergarten Form',
         ],
         'cta_sd' => [
             'badge' => 'Grades 1–6 · Full Day',
