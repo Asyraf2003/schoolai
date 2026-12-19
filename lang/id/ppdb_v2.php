@@ -12,7 +12,7 @@ return [
         'stage_modes_label' => 'Pilih fokus tampilan 3D',
         'modes' => [
             'overview' => 'Kompas Holistik',
-            'tk' => 'Jalur KB & TK',
+            'tk' => 'Jalur TK',
             'sd' => 'Jalur SDIT',
         ],
         'cta_brochure' => [
@@ -21,7 +21,7 @@ return [
             'sub' => 'Brosur resmi',
         ],
         'cta_tk' => [
-            'badge' => 'Usia Dini',
+            'badge' => 'Usia 4–6 Tahun',
             'label' => 'Daftar PPDB KB & TK',
             'sub' => 'Formulir Resmi KB & TK',
         ],
@@ -50,9 +50,9 @@ return [
         'items' => [
             [
                 'key' => 'tk',
-                'code' => '01 · KB & TK',
-                'badge' => 'Fondasi Usia Dini',
-                'title' => 'KB & TK Al-Mustaqbal',
+                'code' => '01 · TK',
+                'badge' => 'Fondasi Usia Dini · 4–6 Tahun',
+                'title' => 'TK Al-Mustaqbal',
                 'tagline' => 'Hangat, tematik, dan menumbuhkan rasa ingin tahu sejak langkah pertama.',
                 'description' => 'Pembelajaran aktif berbasis eksplorasi dan bermain terarah untuk membangun kematangan sosial-emosional, kemandirian, adab harian, serta kesiapan masuk jenjang dasar tanpa tekanan berlebih.',
                 'highlights' => [
@@ -61,7 +61,7 @@ return [
                     'Pengembangan sosial-emosional & keberanian bercerita',
                     'Pra-literasi & numerasi menyenangkan sesuai ritme anak',
                 ],
-                'cta_label' => 'Daftar PPDB KB & TK Sekarang',
+                'cta_label' => 'Daftar PPDB TK Sekarang',
                 'media_alt' => 'Suasana belajar hangat anak usia dini di Al Mustaqbal',
             ],
             [
@@ -140,7 +140,7 @@ return [
         ],
         'steps_heading' => '4 Langkah Ringkas PPDB',
         'steps' => [
-            ['number' => '01', 'title' => 'Isi Formulir Online', 'detail' => 'Pilih tombol Daftar PPDB KB & TK atau SD dan lengkapi data awal keluarga melalui Google Form resmi.'],
+            ['number' => '01', 'title' => 'Isi Formulir Online', 'detail' => 'Pilih tombol Daftar PPDB TK atau SD dan lengkapi data awal keluarga melalui Google Form resmi.'],
             ['number' => '02', 'title' => 'Verifikasi & Jadwal', 'detail' => 'Tim PPDB menghubungi orang tua melalui WhatsApp untuk konfirmasi berkas dan jadwal kunjungan.'],
             ['number' => '03', 'title' => 'Sesi Kenal Ramah Anak', 'detail' => 'Observasi kesiapan anak dilakukan secara hangat melalui cerita, bermain, dan dialog keluarga.'],
             ['number' => '04', 'title' => 'Pengumuman & Orientasi', 'detail' => 'Keluarga menerima hasil penerimaan resmi beserta panduan persiapan hari pertama sekolah.'],
@@ -148,7 +148,7 @@ return [
         'final' => [
             'title' => 'Siap Memulai Perjalanan Belajar Anak Bersama Al-Mustaqbal?',
             'description' => 'Pilih formulir jenjang di bawah ini atau diskusikan kebutuhan putra-putri Anda langsung bersama tim PPDB kami di Malang.',
-            'cta_tk' => 'Buka Form PPDB KB & TK',
+            'cta_tk' => 'Buka Form PPDB TK',
             'cta_sd' => 'Buka Form PPDB SD',
             'cta_wa' => 'Tanya Admin via WhatsApp',
             'address' => 'Kampus Al-Mustaqbal · Jl. Mayjen Panjaitan No. 19, Penanggungan, Klojen, Kota Malang',
@@ -156,7 +156,7 @@ return [
     ],
     'dock' => [
         'aria_label' => 'Pintasan pendaftaran cepat PPDB',
-        'tk' => 'Daftar KB & TK',
+        'tk' => 'Daftar TK',
         'sd' => 'Daftar SD',
     ],
 ];

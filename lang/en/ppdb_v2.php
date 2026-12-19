@@ -12,7 +12,7 @@ return [
         'stage_modes_label' => 'Choose 3D scene focus',
         'modes' => [
             'overview' => 'Holistic Compass',
-            'tk' => 'Playgroup & Kindergarten Pathway',
+            'tk' => 'TK Pathway',
             'sd' => 'SDIT Pathway',
         ],
         'cta_brochure' => [
@@ -21,9 +21,9 @@ return [
             'sub' => 'Official brochure',
         ],
         'cta_tk' => [
-            'badge' => 'Early Childhood',
-            'label' => 'Apply for Playgroup & Kindergarten',
-            'sub' => 'Official KB & TK Form',
+            'badge' => 'Ages 4–6 Years',
+            'label' => 'Apply for KB & TK',
+            'sub' => 'Official Playgroup & Kindergarten Form',
         ],
         'cta_sd' => [
             'badge' => 'Grades 1–6 · Full Day',
@@ -50,9 +50,9 @@ return [
         'items' => [
             [
                 'key' => 'tk',
-                'code' => '01 · KB & TK',
-                'badge' => 'Early Childhood Foundation',
-                'title' => 'Al-Mustaqbal Playgroup & Kindergarten',
+                'code' => '01 · TK',
+                'badge' => 'Early Childhood Foundation · Ages 4–6',
+                'title' => 'TK Al-Mustaqbal',
                 'tagline' => 'Warm thematic discovery that nurtures curiosity, confidence, and daily adab.',
                 'description' => 'Active, play-guided learning tailored to early developmental milestones, building social-emotional security, independence, daily Islamic manners, and primary readiness.',
                 'highlights' => [
@@ -61,7 +61,7 @@ return [
                     'Social-emotional confidence, storytelling, & empathy',
                     'Unhurried pre-literacy & numeracy matched to each child',
                 ],
-                'cta_label' => 'Open KB & TK Registration Form',
+                'cta_label' => 'Open TK Registration Form',
                 'media_alt' => 'Warm early childhood learning activity at Al Mustaqbal',
             ],
             [
@@ -140,7 +140,7 @@ return [
         ],
         'steps_heading' => '4 Simple Admission Steps',
         'steps' => [
-            ['number' => '01', 'title' => 'Submit Online Form', 'detail' => 'Choose the KB & TK or SD button and complete your family’s initial details via our official Google Form.'],
+            ['number' => '01', 'title' => 'Submit Online Form', 'detail' => 'Choose the TK or SD button and complete your family’s initial details via our official Google Form.'],
             ['number' => '02', 'title' => 'Verification & Scheduling', 'detail' => 'Our admissions team reaches out via WhatsApp to confirm documents and arrange a campus visit.'],
             ['number' => '03', 'title' => 'Child-Friendly Observation', 'detail' => 'Teachers get to know your child’s readiness through warm play, stories, and family conversation.'],
             ['number' => '04', 'title' => 'Confirmation & Orientation', 'detail' => 'Receive official admission confirmation and a clear onboarding guide before school begins.'],
@@ -148,7 +148,7 @@ return [
         'final' => [
             'title' => 'Ready to Begin Your Child’s Journey at Al-Mustaqbal?',
             'description' => 'Open the official registration form for your chosen level below or chat directly with our admissions team in Malang.',
-            'cta_tk' => 'Open KB & TK Registration Form',
+            'cta_tk' => 'Apply for TK Form',
             'cta_sd' => 'Apply for SD Form',
             'cta_wa' => 'Ask Admissions on WhatsApp',
             'address' => 'Al-Mustaqbal Campus · Jl. Mayjen Panjaitan No. 19, Penanggungan, Klojen, Malang',
@@ -156,7 +156,7 @@ return [
     ],
     'dock' => [
         'aria_label' => 'Quick admissions registration bar',
-        'tk' => 'Apply for KB & TK',
+        'tk' => 'Apply TK',
         'sd' => 'Apply SD',
     ],
 ];
