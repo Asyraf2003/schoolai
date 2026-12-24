@@ -50,4 +50,8 @@ return [
         ],
     ],
 
+    'erapor' => [
+        'url' => env('ERAPOR_URL', 'https://erapor.almustaqbal.sch.id'),
+    ],
+
 ];

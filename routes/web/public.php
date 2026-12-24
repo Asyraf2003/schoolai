@@ -39,3 +39,6 @@ Route::get('/artikel', [PublicArticleController::class, 'index'])->name('artikel
 Route::get('/artikel/{article:slug}', [PublicArticleController::class, 'show'])
     ->name('artikel.native');
 Route::get('/galeri', PublicGalleryController::class)->name('galeri');
+Route::get('/erapor', function () {
+    return redirect()->away((string) config('services.erapor.url', 'https://erapor.almustaqbal.sch.id'));
+})->name('erapor');

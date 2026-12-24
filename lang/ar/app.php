@@ -78,6 +78,11 @@ return [
             'logged_in' => 'تم تسجيل الدخول بنجاح.',
             'logged_out' => 'تم تسجيل الخروج بنجاح.',
         ],
+
+        'erapor' => [
+            'label' => 'e-Rapor SD',
+            'cta' => 'فتح e-Rapor SD',
+        ],
     ],
 
     'dashboard' => [

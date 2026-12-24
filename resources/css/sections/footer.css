@@ -125,12 +125,15 @@
     object-fit: contain;
 }
 .site-footer-v2__copyright {
-    grid-column: 1 / -1;
-    align-self: end;
-    text-align: center;
-    padding-block-start: .5rem;
-    font-size: .8rem;
+    grid-column: 1 / -1; align-self: end;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem;
+    text-align: center; padding-block-start: .5rem; font-size: .8rem;
 }
+.site-footer-v2__erapor {
+    display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: .35rem;
+    color: #17362f; font-weight: 500; text-decoration: underline; text-underline-offset: .25em;
+}
+.site-footer-v2__erapor:focus-visible { outline: 3px solid var(--v2-focus); outline-offset: 2px; border-radius: .25rem; }
 .site-footer-v2__visual {
     position: absolute;
     z-index: 1;
