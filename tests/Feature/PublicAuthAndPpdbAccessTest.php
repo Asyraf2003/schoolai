@@ -29,21 +29,11 @@ it('renders localized sign-in and PPDB links on the homepage', function (string 
     'Arabic' => ['ar', 'تسجيل الدخول'],
 ]);
 
-it('renders Coming Soon with the landing header on the public login page', function (string $locale, string $direction): void {
+it('redirects public login directly to e-Rapor in every locale', function (string $locale): void {
     $this->withSession(['locale' => $locale])
         ->get(route('portal.login'))
-        ->assertOk()
-        ->assertSee('dir="'.$direction.'"', escape: false)
-        ->assertSee('data-coming-soon="login"', escape: false)
-        ->assertSee('data-header', escape: false)
-        ->assertSee('coming-soon-v1.webp', escape: false)
-        ->assertDontSee(route('google.redirect'), escape: false)
-        ->assertDontSee(route('google.guru.redirect'), escape: false);
-})->with([
-    ['id', 'ltr'],
-    ['en', 'ltr'],
-    ['ar', 'rtl'],
-]);
+        ->assertRedirect((string) config('services.erapor.url'));
+})->with(['id', 'en', 'ar']);
 
 it('renders the localized PPDB brochure controls and tab title', function (string $locale, string $direction): void {
     $this->withSession(['locale' => $locale])

@@ -41,7 +41,11 @@
                     @endforeach
                 </div>
             </div>
-            <div class="site-footer-v2__copyright">© {{ now()->year }} {{ __('home.footer.copyright') }}</div>
+            <div class="site-footer-v2__copyright">
+                <span>© {{ now()->year }} {{ __('home.footer.copyright') }}</span>
+                <span aria-hidden="true">·</span>
+                <a class="site-footer-v2__erapor" href="{{ route('erapor') }}" target="_blank" rel="noopener noreferrer">{{ __('app.auth.erapor.label') }}</a>
+            </div>
         </div>
     </div>
 </footer>

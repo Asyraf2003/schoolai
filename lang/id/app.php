@@ -78,6 +78,11 @@ return [
             'logged_in' => 'Berhasil masuk.',
             'logged_out' => 'Berhasil keluar.',
         ],
+
+        'erapor' => [
+            'label' => 'e-Rapor SD',
+            'cta' => 'Buka e-Rapor SD',
+        ],
     ],
 
     'dashboard' => [

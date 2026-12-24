@@ -33,7 +33,7 @@ it('renders SEO for article listings and detail pages', function (): void {
 });
 
 it('does not advertise login or admin pages to search engines', function (): void {
-    $this->get(route('portal.login'))->assertOk()
+    $this->get(route('login'))->assertOk()
         ->assertSee('name="robots" content="noindex, nofollow"', false)
         ->assertDontSee('rel="canonical"', false);
 
