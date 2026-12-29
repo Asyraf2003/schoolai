@@ -23,7 +23,7 @@ return [
         'whatsapp_url' => 'https://wa.me/6281234567890?text=Assalamu%27alaikum%2C%20I%20would%20like%20to%20ask%20about%20admissions%20at%20Al%20Mustaqbal%20School',
         'nav' => [
             'home' => 'Home',
-            'ppdb' => 'Admissions',
+            'spmb' => 'Admissions',
             'artikel' => 'Articles',
             'galeri' => 'Gallery',
             'contact' => 'Contact',
@@ -45,7 +45,7 @@ return [
         ],
     ],
 
-    'ppdb' => [
+    'spmb' => [
         'title' => 'Al Mustaqbal School Admissions',
         'description' => 'Sample admission information for Al Mustaqbal School covering Playgroup, Kindergarten, Islamic Elementary School, and Tahfidz programs.',
         'hero' => [

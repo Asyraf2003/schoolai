@@ -1,0 +1,104 @@
+/* Six-tier responsive layout, mobile quick-apply dock, RTL, Cairo, and reduced-motion. */
+.spmb-dock {
+    position: fixed;
+    inset-inline: var(--v2-space-page);
+    inset-block-end: max(.75rem, env(safe-area-inset-bottom));
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .55rem;
+    padding: .5rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 252, 246, .18);
+    background: rgba(6, 24, 21, .94);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .42);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(1rem);
+    transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease;
+}
+.spmb-dock[data-visible="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+}
+html[data-landing-menu-open] .spmb-dock {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.spmb-dock__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-block-size: 2.75rem;
+    padding: .45rem .75rem;
+    border-radius: .7rem;
+    font-size: .84rem;
+    font-weight: 740;
+    text-decoration: none;
+}
+.spmb-dock__btn--tk { background: var(--spmb-gold); color: #161104; }
+.spmb-dock__btn--sd { background: var(--spmb-ivory); color: #071b18; }
+
+@media (min-width: 640px) {
+    .spmb-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+    .spmb-dock { display: none; }
+    .spmb-pathways__grid,
+    .spmb-holistic__grid,
+    .spmb-assurance__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .spmb-holistic__controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) and (orientation: landscape) {
+    .spmb-hero__grid {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+        column-gap: clamp(1.5rem, 3.5vw, 3rem);
+    }
+    .spmb-hero__copy { container-type: inline-size; margin-block-start: clamp(0rem, 14vh - 5rem, 4.5rem); }
+    .spmb-hero__title {
+        font-size: clamp(3.25rem, 5vw, 5.625rem);
+        font-size: clamp(3.25rem, 10.6cqi, 5.625rem);
+    }
+    .spmb-hero__viewport { grid-column: 2; }
+    .spmb__poster {
+        justify-items: end;
+        padding-inline-end: clamp(3rem, 8vw, 9rem);
+    }
+}
+@media (min-width: 1280px) and (orientation: landscape) {
+    .spmb__poster-emblem { inline-size: min(34vw, 29rem); }
+}
+@media (min-width: 1536px) {
+    .spmb__flow { inline-size: min(100% - 2 * var(--v2-space-page), 92rem); }
+}
+
+[dir="rtl"] .spmb { --spmb-inline-sign: -1; }
+[dir="rtl"] .spmb-cta__arrow,
+[dir="rtl"] .spmb-card__cta-arrow { display: inline-block; transform: scaleX(-1); }
+[lang="ar"] .spmb,
+[lang="ar"] .spmb-dock { font-family: Cairo, var(--v2-font); }
+[lang="ar"] .spmb-hero__title { letter-spacing: normal; line-height: 1.24; }
+[lang="ar"] .spmb-section__title,
+[lang="ar"] .spmb-card__title,
+[lang="ar"] .spmb-final__title { letter-spacing: normal; line-height: 1.32; }
+[lang="ar"] .spmb-section__eyebrow,
+[lang="ar"] .spmb-cta__meta,
+[lang="ar"] .spmb-card__badge,
+[lang="ar"] .spmb-ring-btn__pillar { letter-spacing: normal; text-transform: none; line-height: 1.45; }
+[lang="ar"] .spmb-hero__lead,
+[lang="ar"] .spmb-section__subtitle,
+[lang="ar"] .spmb-card__description,
+[lang="ar"] .spmb-dim__description { line-height: 1.7; }
+
+@media (prefers-reduced-motion: reduce) {
+    .spmb__aurora,
+    .spmb__poster,
+    .spmb__canvas,
+    .spmb-dim,
+    .spmb-dock { transition: none; }
+}

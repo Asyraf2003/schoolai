@@ -8,12 +8,12 @@ return [
         'teacher' => ['title' => 'Teacher Dashboard', 'description' => 'The teacher area is being prepared.'],
         'student' => ['title' => 'Student Dashboard', 'description' => 'The student area is being prepared.'],
     ],
-    'ppdb' => [
+    'spmb' => [
         'description' => 'Admissions at Al Mustaqbal School.',
         'apply' => 'Apply Now',
         'information' => 'Admissions Information',
     ],
-    'ppdb_closed' => [
+    'spmb_closed' => [
         'title' => 'Admissions are currently closed',
         'description' => 'More information will be available when registration reopens.',
     ],

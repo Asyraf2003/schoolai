@@ -20,7 +20,7 @@ return [
         'label' => 'Admin menu',
         'dashboard' => 'Dashboard',
         'accounts' => 'Akun',
-        'ppdb' => 'Admissions',
+        'spmb' => 'Admissions',
         'artikel' => 'Articles',
         'galery' => 'Gallery',
         'stats' => 'Statistics',
@@ -100,7 +100,7 @@ return [
             ],
         ],
 
-        'ppdb' => [
+        'spmb' => [
             'title' => 'Admissions Admin',
             'heading' => 'Admissions',
             'description' => 'A management area for admission information.',

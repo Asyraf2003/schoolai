@@ -3,7 +3,7 @@
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PublicArticleController;
 use App\Http\Controllers\PublicGalleryController;
-use App\Http\Controllers\PublicPpdbController;
+use App\Http\Controllers\PublicSpmbController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -34,7 +34,8 @@ Route::post('/bahasa/{locale}', function (string $locale, Request $request) {
     return redirect($previous)->withCookie(cookie('site_locale', $locale, 60 * 24 * 365));
 })->whereIn('locale', ['id', 'en', 'ar'])->name('language.switch');
 
-Route::get('/ppdb', PublicPpdbController::class)->name('ppdb');
+Route::get('/spmb', PublicSpmbController::class)->name('spmb');
+Route::permanentRedirect('/ppdb', '/spmb');
 Route::get('/artikel', [PublicArticleController::class, 'index'])->name('artikel');
 Route::get('/artikel/{article:slug}', [PublicArticleController::class, 'show'])
     ->name('artikel.native');

@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\PpdbSetting;
+use App\Models\SpmbSetting;
 use App\Support\PublicUrl;
 
 it('accepts only public HTTP and HTTPS targets without credentials', function (): void {
@@ -44,10 +44,10 @@ it('rejects punycode and DNS names that resolve to any private address', functio
         ->toBeTrue();
 });
 
-it('blocks application-sensitive paths and protects PPDB legacy data', function (): void {
+it('blocks application-sensitive paths and protects SPMB legacy data', function (): void {
     expect(PublicUrl::isSafe('https://93.184.216.34/admin/users', ['/admin']))
         ->toBeFalse();
 
-    expect(PpdbSetting::safeRegistrationUrl('http://[::1]/registration'))->toBeNull()
-        ->and(PpdbSetting::safeRegistrationUrl('https://user:pass@forms.gle/a'))->toBeNull();
+    expect(SpmbSetting::safeRegistrationUrl('http://[::1]/registration'))->toBeNull()
+        ->and(SpmbSetting::safeRegistrationUrl('https://user:pass@forms.gle/a'))->toBeNull();
 });

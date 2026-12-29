@@ -2,7 +2,7 @@ import { createAboutMedia } from './about-media.js';
 import { mountAboutDialog } from './about-dialog.js';
 import { observeAboutStories } from './about-story.js';
 
-export function mountAbout(root) {
+export function mountAbout(root, { dialogChanged } = {}) {
     if (!root) return { suspend() {}, resume() {}, dispose() {} };
     const controller = new AbortController();
     const { signal } = controller;
@@ -36,7 +36,7 @@ export function mountAbout(root) {
             play: prepare && visible && !modal && !suspended && !document.hidden,
         });
     };
-    const dialog = mountAboutDialog(root, open => { modal = open; render(); }, signal);
+    const dialog = mountAboutDialog(root, open => { modal = open; dialogChanged?.(open); render(); }, signal);
     root.addEventListener('click', event => {
         const trigger = event.target.closest('[data-about-open], [data-about-stage-open]');
         if (trigger) dialog.open(trigger === stageButton ? active : trigger.closest('[data-about-story]'), trigger);

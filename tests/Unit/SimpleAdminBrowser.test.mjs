@@ -21,7 +21,7 @@ async function launch(engine) {
         ...(engine === 'chromium' ? {executablePath: process.env.PROGRAM_CHROMIUM_PATH ?? '/usr/bin/chromium'} : (process.env.PROGRAM_WEBKIT_PATH ? {executablePath:process.env.PROGRAM_WEBKIT_PATH} : {}))});
 }
 
-for (const engine of engines) test(`Simple admin, localized articles and direct PPDB in ${engine}`, {skip: !enabled}, async () => {
+for (const engine of engines) test(`Simple admin, localized articles and direct SPMB in ${engine}`, {skip: !enabled}, async () => {
     const browser = await launch(engine);
     const context = await browser.newContext({storageState: statePath, reducedMotion: 'reduce'});
     const page = await context.newPage();
@@ -29,7 +29,7 @@ for (const engine of engines) test(`Simple admin, localized articles and direct 
     page.on('pageerror', e => errors.push(e.message));
     const cells = [];
     try {
-        for (const route of ['/admin/akun', '/admin/galeri', '/admin/galeri/create', '/admin/artikel', '/admin/artikel/create', '/admin/ppdb']) {
+        for (const route of ['/admin/akun', '/admin/galeri', '/admin/galeri/create', '/admin/artikel', '/admin/artikel/create', '/admin/spmb']) {
             const response = await page.goto(url + route, {waitUntil: 'domcontentloaded'});
             assert.equal(response.status(), 200, route);
             assert.equal(new URL(page.url()).pathname, route);
@@ -37,7 +37,7 @@ for (const engine of engines) test(`Simple admin, localized articles and direct 
                 await page.setViewportSize({width, height: width <= 640 ? 780 : 900});
                 const cell = await page.evaluate(geometry);
                 assert.equal(cell.overflow, false, `${route}/${width}`);
-                assert.deepEqual(cell.menu, ['Akun', 'Galeri', 'Artikel', 'Link PPDB']);
+                assert.deepEqual(cell.menu, ['Akun', 'Galeri', 'Artikel', 'Link SPMB']);
                 if (width >= 1024) {
                     const sidebar = await page.locator('.admin-sidebar').boundingBox();
                     const main = await page.locator('.admin-main').boundingBox();
@@ -60,7 +60,7 @@ for (const engine of engines) test(`Simple admin, localized articles and direct 
         const source = await page.locator('textarea[name="content_id"]').inputValue();
         assert.match(source, /Teks browser/);
         assert.equal(await page.locator('[data-editor-surface]').nth(2).evaluate(node => getComputedStyle(node).fontFamily.includes('Cairo')), true);
-        await page.goto(url + '/admin/ppdb');
+        await page.goto(url + '/admin/spmb');
         await page.locator('input[name="registration_url"]').fill('https://forms.gle/BrowserChanged');
         await Promise.all([page.waitForNavigation(), page.getByRole('button', {name:'Simpan link'}).click()]);
         await page.goto(url + '/');
@@ -72,14 +72,14 @@ for (const engine of engines) test(`Simple admin, localized articles and direct 
                 const snapshot = await page.evaluate(() => ({...({
                     overflow: document.documentElement.scrollWidth > innerWidth + 1,
                     lang: document.documentElement.lang, dir:document.documentElement.dir,
-                    ppdb: [...document.querySelectorAll('[data-header] a, [data-hero] a')]
+                    spmb: [...document.querySelectorAll('[data-header] a, [data-hero] a')]
                         .filter(a => a.href.includes('forms.gle')).map(a => a.href),
                     articles: document.querySelectorAll('[data-stories-feature] h3 a').length,
                 })}));
                 assert.equal(snapshot.overflow, false, `${locale}/${width}`);
                 assert.equal(snapshot.dir, locale === 'ar' ? 'rtl' : 'ltr');
-                assert.ok(snapshot.ppdb.length >= 2);
-                assert.ok(snapshot.ppdb.every(href => href === 'https://forms.gle/BrowserChanged'));
+                assert.ok(snapshot.spmb.length >= 2);
+                assert.ok(snapshot.spmb.every(href => href === 'https://forms.gle/BrowserChanged'));
                 assert.equal(snapshot.articles, 4);
                 cells.push({route:'/', locale, width, ...snapshot});
             }
@@ -90,7 +90,7 @@ for (const engine of engines) test(`Simple admin, localized articles and direct 
             assert.equal((await page.evaluate(geometry)).overflow, false);
             await page.goto(url + '/');
         }
-        await page.goto(url + '/admin/ppdb');
+        await page.goto(url + '/admin/spmb');
         await page.locator('input[name="registration_url"]').fill('');
         await Promise.all([page.waitForNavigation(), page.getByRole('button', {name:'Simpan link'}).click()]);
         await page.goto(url + '/');
@@ -128,7 +128,7 @@ for (const engine of engines) test(`Simple admin, localized articles and direct 
     } finally {
         try {
         // Leave shared browser fixtures consistent for other regression jobs.
-        await page.goto(url + '/admin/ppdb');
+        await page.goto(url + '/admin/spmb');
         await page.locator('input[name="registration_url"]').fill('https://forms.gle/BrowserFixture');
         await Promise.all([page.waitForNavigation(), page.getByRole('button', {name:'Simpan link'}).click()]);
         } finally { await browser.close(); }

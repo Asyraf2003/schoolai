@@ -2,7 +2,7 @@
 
 namespace App\View\Presenters;
 
-use App\Services\PpdbAccess;
+use App\Services\SpmbAccess;
 use App\View\Presenters\Concerns\PreparesNavbarMediaMenus;
 use Illuminate\Contracts\Translation\Translator;
 
@@ -12,7 +12,7 @@ final class SiteNavbarMenuPresenter
 
     public function __construct(
         private Translator $translator,
-        private PpdbAccess $ppdb,
+        private SpmbAccess $spmb,
     ) {}
 
     /**
@@ -101,11 +101,11 @@ final class SiteNavbarMenuPresenter
         }
         unset($item);
 
-        $ppdbItem = [
-            'label' => $this->translator->get('pages.common.nav.ppdb'),
-            'type' => 'ppdb',
-            'href' => route('ppdb'),
-            'route_patterns' => ['ppdb'],
+        $spmbItem = [
+            'label' => $this->translator->get('pages.common.nav.spmb'),
+            'type' => 'spmb',
+            'href' => route('spmb'),
+            'route_patterns' => ['spmb'],
         ];
         $loginItem = [
             'label' => $this->translator->get('app.auth.navigation.login'),
@@ -130,7 +130,7 @@ final class SiteNavbarMenuPresenter
         if ($languageIndex === false) {
             $menuItems[] = $languageItem;
         }
-        $menuItems[] = $ppdbItem;
+        $menuItems[] = $spmbItem;
 
         return $menuItems;
     }
@@ -151,11 +151,11 @@ final class SiteNavbarMenuPresenter
 
         $links = array_values(array_filter(
             $item['mega']['links'],
-            fn (array $link): bool => ($link['href'] ?? null) !== '/ppdb',
+            fn (array $link): bool => ! in_array($link['href'] ?? null, ['/spmb', '/ppdb'], true),
         ));
         $formUrls = [
-            0 => $this->ppdb->tkRegistrationUrl(),
-            1 => $this->ppdb->sdRegistrationUrl(),
+            0 => $this->spmb->tkRegistrationUrl(),
+            1 => $this->spmb->sdRegistrationUrl(),
         ];
 
         foreach ($links as $index => &$link) {

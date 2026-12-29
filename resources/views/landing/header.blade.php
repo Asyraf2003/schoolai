@@ -11,8 +11,8 @@
             <span data-audio-label>{{ __('shared.navbar.audio.off') }}</span>
             <canvas class="site-header__audio-wave" data-audio-wave aria-hidden="true"></canvas>
         </button>
-        @isset($ppdbBackLabel)
-            <button class="ppdb-brochure__back" type="button" data-ppdb-brochure-back aria-label="{{ $ppdbBackLabel }}">
+        @isset($spmbBackLabel)
+            <button class="spmb-brochure__back" type="button" data-spmb-brochure-back aria-label="{{ $spmbBackLabel }}">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="m9 6-6 6 6 6M3 12h17"/>
@@ -67,7 +67,7 @@
                                 </div>
                             </details>
                         @else
-                            <a href="{{ $item['href'] }}"@if (($item['type'] ?? null) === 'ppdb') class="site-header__admission"@endif @if ($item['is_active']) aria-current="page"@endif>
+                            <a href="{{ $item['href'] }}"@if (($item['type'] ?? null) === 'spmb') class="site-header__admission"@endif @if ($item['is_active']) aria-current="page"@endif>
                                 <span data-menu-label>{{ $item['label'] }}</span>
                             </a>
                         @endif

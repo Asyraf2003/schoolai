@@ -20,10 +20,10 @@ return [
         'mobile_menu_close' => 'Tutup menu',
         'media_video' => 'Video',
         'media_photo' => 'Foto',
-        'whatsapp_url' => 'https://wa.me/6281234567890?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20tentang%20PPDB%20Al%20Mustaqbal%20School',
+        'whatsapp_url' => 'https://wa.me/6281234567890?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20tentang%20SPMB%20Al%20Mustaqbal%20School',
         'nav' => [
             'home' => 'Beranda',
-            'ppdb' => 'PPDB',
+            'spmb' => 'SPMB',
             'artikel' => 'Artikel',
             'galeri' => 'Galeri',
             'contact' => 'Kontak',
@@ -45,13 +45,13 @@ return [
         ],
     ],
 
-    'ppdb' => [
-        'title' => 'PPDB Al Mustaqbal School',
-        'description' => 'Informasi dummy PPDB Al Mustaqbal School untuk jenjang KB, TK, SDIT, dan Tahfidz.',
+    'spmb' => [
+        'title' => 'SPMB Al Mustaqbal School',
+        'description' => 'Informasi dummy SPMB Al Mustaqbal School untuk jenjang KB, TK, SDIT, dan Tahfidz.',
         'hero' => [
             'heading' => 'Temani langkah pertama anak menuju ilmu, adab, dan keberanian.',
             'subtitle' => 'Halaman ini berisi simulasi informasi penerimaan murid baru Al Mustaqbal School. Kontennya dummy, tetapi strukturnya dibuat realistis agar siap dikembangkan menjadi halaman publik resmi.',
-            'primary_cta' => 'Tanya PPDB via WhatsApp',
+            'primary_cta' => 'Tanya SPMB via WhatsApp',
             'secondary_cta' => 'Lihat Alur Pendaftaran',
             'note' => 'Kuota dummy terbatas per rombongan belajar.',
             'stats' => [
@@ -91,8 +91,8 @@ return [
                     'highlight' => 'Mulai percaya diri',
                 ],
             ],
-            'note' => 'Ingin tahu gambaran PPDB lebih lengkap? Orang tua dapat lanjut melihat alur pendaftaran di bawah ini.',
-            'button' => 'Lihat Alur PPDB',
+            'note' => 'Ingin tahu gambaran SPMB lebih lengkap? Orang tua dapat lanjut melihat alur pendaftaran di bawah ini.',
+            'button' => 'Lihat Alur SPMB',
         ],
 
         'steps_intro' => [
@@ -100,7 +100,7 @@ return [
             'subtitle' => 'Alur dibuat jelas supaya orang tua tidak perlu menebak-nebak seperti mencari bug tanpa log.',
         ],
         'steps' => [
-            ['title' => 'Konsultasi Awal', 'text' => 'Orang tua menghubungi admin PPDB untuk memilih jenjang dan jadwal kunjungan.'],
+            ['title' => 'Konsultasi Awal', 'text' => 'Orang tua menghubungi admin SPMB untuk memilih jenjang dan jadwal kunjungan.'],
             ['title' => 'Isi Formulir', 'text' => 'Data calon murid dan wali diisi melalui formulir dummy yang akan disiapkan.'],
             ['title' => 'Observasi Anak', 'text' => 'Guru mengenal kesiapan anak melalui sesi bermain, cerita, dan interaksi ringan.'],
             ['title' => 'Daftar Ulang', 'text' => 'Keluarga melengkapi dokumen dan menerima jadwal orientasi sekolah.'],
@@ -126,7 +126,7 @@ return [
             'Catatan alergi atau kebutuhan khusus jika ada.',
         ],
         'timeline_intro' => [
-            'heading' => 'Ritme PPDB dibuat bertahap dan mudah dipantau.',
+            'heading' => 'Ritme SPMB dibuat bertahap dan mudah dipantau.',
         ],
         'timeline' => [
             ['date' => 'Januari–Februari', 'title' => 'Gelombang Prioritas', 'text' => 'Konsultasi awal, tur sekolah, dan pengambilan formulir.'],
@@ -144,9 +144,9 @@ return [
             ['q' => 'Apakah biaya sudah final?', 'a' => 'Belum. Angka biaya sengaja tidak dicantumkan karena halaman ini masih dummy publik.'],
         ],
         'final_cta' => [
-            'heading' => 'Siap bertanya langsung ke admin PPDB?',
+            'heading' => 'Siap bertanya langsung ke admin SPMB?',
             'subtitle' => 'Gunakan tombol WhatsApp dummy ini untuk simulasi CTA. Nanti tinggal ganti nomor resmi sekolah.',
-            'button' => 'Hubungi Admin PPDB',
+            'button' => 'Hubungi Admin SPMB',
         ],
     ],
 

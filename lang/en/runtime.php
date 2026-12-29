@@ -4,11 +4,11 @@ return [
     'home' => [
         'apply_online_now' => 'Apply for Admission Online',
         'admission_info' => 'Admission Information',
-        'ppdb_cta_label' => 'Apply for Admission',
-        'ppdb_campaign_eyebrow' => 'New Student Admissions',
-        'ppdb_campaign_title' => 'Begin a Meaningful Learning Journey',
-        'ppdb_campaign_description' => 'Join Al-Mustaqbal and nurture every child’s potential through education rooted in Islamic values.',
-        'ppdb_campaign_link_label' => 'Click here to register',
+        'spmb_cta_label' => 'Apply for Admission',
+        'spmb_campaign_eyebrow' => 'New Student Admissions',
+        'spmb_campaign_title' => 'Begin a Meaningful Learning Journey',
+        'spmb_campaign_description' => 'Join Al-Mustaqbal and nurture every child’s potential through education rooted in Islamic values.',
+        'spmb_campaign_link_label' => 'Click here to register',
         'latest_story_by' => 'Read the latest school story by :author.',
         'article' => 'Article',
         'min_read' => ':count min read',
@@ -16,7 +16,7 @@ return [
         'photo' => 'Photo',
         'video' => 'Video',
     ],
-    'ppdb' => [
+    'spmb' => [
         'register_button' => 'Apply for Admission Online',
         'guide_button' => 'View Admission Guide / Requirements',
         'final_button' => 'Apply Now',

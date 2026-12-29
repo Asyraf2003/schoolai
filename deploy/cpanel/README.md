@@ -260,7 +260,7 @@ Periksa secara berurutan:
 1. `https://almustaqbal.sch.id/up` memberikan respons sukses.
 2. Homepage dapat dibuka tanpa error 500.
 3. Pergantian bahasa ID/EN bekerja.
-4. Halaman `/ppdb`, `/artikel`, `/galeri`, dan `/login` dapat dibuka.
+4. Halaman `/spmb`, `/artikel`, `/galeri`, dan `/login` dapat dibuka.
 5. Login admin dan logout bekerja.
 6. Upload satu media uji melalui admin.
 7. Media uji memakai URL `https://media.almustaqbal.sch.id/...` dan tidak

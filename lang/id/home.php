@@ -3,7 +3,7 @@
 return [
     'meta' => [
         'title' => 'Al Mustaqbal School',
-        'description' => 'Website resmi Al Mustaqbal School untuk informasi pendidikan, PPDB, program, kegiatan, dan kontak sekolah.',
+        'description' => 'Website resmi Al Mustaqbal School untuk informasi pendidikan, SPMB, program, kegiatan, dan kontak sekolah.',
     ],
 
     'accessibility' => [
@@ -75,8 +75,8 @@ return [
                 'title' => 'Satu Perjalanan Besar Dimulai dari Lingkungan yang Tepat',
                 'description' => 'Sekolah dan keluarga bertumbuh sebagai satu tim untuk menyiapkan anak menghadapi dunia tanpa kehilangan iman dan jati dirinya.',
                 'cta' => [
-                    'label' => 'Mulai Perjalanan PPDB',
-                    'href' => '/ppdb',
+                    'label' => 'Mulai Perjalanan SPMB',
+                    'href' => '/spmb',
                     'action' => 'admission',
                 ],
                 'focal_position' => 'center 42%',
@@ -169,7 +169,7 @@ return [
         ],
         'cta' => [
             'label' => 'Daftar Sekarang',
-            'href' => '/ppdb',
+            'href' => '/spmb',
         ],
         'mobile_open_label' => 'Buka menu',
     ],
@@ -226,8 +226,8 @@ return [
             [
                 'icon' => '📝',
                 'background' => 'var(--color-blue-soft)',
-                'title' => 'PPDB Online',
-                'description' => 'Pendaftaran peserta didik baru dapat dilakukan dengan lebih mudah.',
+                'title' => 'SPMB Online',
+                'description' => 'Pendaftaran murid baru dapat dilakukan dengan lebih mudah.',
             ],
             [
                 'icon' => '🎒',
@@ -238,12 +238,12 @@ return [
         ],
     ],
 
-    'ppdb' => [
+    'spmb' => [
         'title' => 'Daftar Sekarang di Al Mustaqbal School',
-        'description' => 'Pendaftaran peserta didik baru dapat dilakukan dengan lebih mudah. Informasi akademik, kegiatan, dan proses PPDB tersedia dalam satu tempat.',
+        'description' => 'Pendaftaran murid baru dapat dilakukan dengan lebih mudah. Informasi akademik, kegiatan, dan proses SPMB tersedia dalam satu tempat.',
         'cta' => [
             'label' => 'Daftar Sekarang',
-            'href' => '/ppdb',
+            'href' => '/spmb',
         ],
         'steps' => [
             [
@@ -792,8 +792,8 @@ return [
                 'href' => '/galeri',
             ],
             [
-                'label' => 'PPDB',
-                'href' => '/ppdb',
+                'label' => 'SPMB',
+                'href' => '/spmb',
             ],
         ],
         'gallery_links_title' => 'Galeri Kami',

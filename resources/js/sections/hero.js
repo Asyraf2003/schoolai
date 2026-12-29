@@ -2,9 +2,10 @@ import { mountMediaFallback } from './media-fallback.js';
 import { mountHeroTitles } from './hero-title.js';
 import { createHeroState } from './hero-state.js';
 import { createHeroMedia } from './hero-media.js';
+import { createHeroAudioDucker } from './hero-audio.js';
 
-export function mountHero(root, { audioChanged }) {
-    if (!root) return { toggleAudio() {}, boundary: () => null, suspend() {}, resume() {}, dispose() {} };
+export function mountHero(root, { audioChanged, aboutRoot = null }) {
+    if (!root) return { toggleAudio() {}, setModalMedia() {}, boundary: () => null, suspend() {}, resume() {}, dispose() {} };
     const slides = [...root.querySelectorAll('[data-slide]')];
     const controls = root.querySelector('[data-hero-controls]');
     const live = root.querySelector('[data-hero-live]');
@@ -25,6 +26,11 @@ export function mountHero(root, { audioChanged }) {
         onAudioBlocked: () => state.send({ type: 'audio-blocked' }),
         onFailure: index => { if (state.snapshot().index === index) state.send({ type: 'refresh' }); },
     });
+    const audioDucker = createHeroAudioDucker({
+        root,
+        targetSection: aboutRoot ?? document.querySelector('[data-about]'),
+        getVideo: () => media.activeVideo(state.snapshot().index),
+    });
     const state = createHeroState({ count: slides.length, reduced: reduced.matches, render(value, event) {
         clearTimeout(timer);
         const changed = current !== value.index;
@@ -44,6 +50,7 @@ export function mountHero(root, { audioChanged }) {
         const failed = media.failed(value.index);
         root.dataset.mediaState = failed ? 'fallback' : (value.canPlay ? 'active' : 'paused');
         media.sync(value);
+        audioDucker.sync(value.audio && value.canPlay && !failed);
         audioChanged({ enabled: value.audio && !failed, available: media.isVideo(value.index) && !failed });
         if (event.type === 'step') {
             const label = root.dataset.slideLabel.replace(':current', String(value.index + 1)).replace(':total', String(slides.length));
@@ -94,11 +101,12 @@ export function mountHero(root, { audioChanged }) {
     state.send({ type: 'environment', values: { visible: !document.hidden } });
     return {
         toggleAudio() { media.retry(state.snapshot().index); state.send({ type: 'audio' }); },
+        setModalMedia(active) { state.send({ type: 'environment', values: { modalMedia: Boolean(active) } }); },
         boundary: () => root.getBoundingClientRect().bottom,
-        suspend() { state.send({ type: 'environment', values: { suspended: true } }); },
-        resume() { state.send({ type: 'environment', values: { suspended: false, visible: !document.hidden } }); },
+        suspend() { audioDucker.suspend(); state.send({ type: 'environment', values: { suspended: true } }); },
+        resume() { audioDucker.resume(); state.send({ type: 'environment', values: { suspended: false, visible: !document.hidden } }); },
         dispose() {
-            clearTimeout(timer); observer?.disconnect(); media.dispose(); cleanups.forEach(cleanup => cleanup());
+            clearTimeout(timer); observer?.disconnect(); audioDucker.dispose(); media.dispose(); cleanups.forEach(cleanup => cleanup());
             delete root.dataset.enhanced;
             controls.hidden = true;
             slides.forEach(slide => { slide.removeAttribute('aria-hidden'); slide.inert = false; slide.querySelectorAll('a').forEach(link => link.removeAttribute('tabindex')); });

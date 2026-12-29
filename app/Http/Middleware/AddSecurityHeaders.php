@@ -56,7 +56,7 @@ final class AddSecurityHeaders
         return config('app.env') === 'production'
             && $request->routeIs(
                 'home',
-                'ppdb',
+                'spmb',
                 'artikel',
                 'artikel.native',
                 'galeri'

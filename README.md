@@ -136,7 +136,7 @@ The codebase includes regression coverage around:
 - article media lifecycle;
 - gallery media lifecycle;
 - hero media behavior;
-- PPDB media lifecycle;
+- SPMB media lifecycle;
 - canonical media ownership;
 - image dimensions and presentation metadata;
 - replacement/archive/restore behavior;
@@ -151,12 +151,12 @@ This matters because “upload an image” is not a single operation once media 
 
 | Surface | What it handles |
 |---|---|
-| Public website | homepage experience, multilingual navigation, PPDB/admissions, articles, gallery |
+| Public website | homepage experience, multilingual navigation, SPMB/admissions, articles, gallery |
 | Language system | Indonesian, English, and Arabic public locales, including RTL presentation paths |
 | Article platform | native article pages, administration, visual canvas workflow, autosave, media, publishing |
 | Homepage editorial control | article pinning, hero/homepage placement, and explicit ordering |
 | Gallery system | canonical media, configurable page sections, visibility, ordering, placement, archive/restore |
-| PPDB / admissions | public admissions state, settings, showcase items, ordering, archive/restore |
+| SPMB / admissions | public admissions state, settings, showcase items, ordering, archive/restore |
 | Admin portal | content operations, account administration, editorial controls, presentation controls |
 | Teacher portal | dedicated authenticated teacher entry and dashboard boundary |
 | Student portal | dedicated login, dashboard, account page, and password management |
@@ -216,11 +216,11 @@ The gallery system supports both canonical media inventory and higher-level page
 
 Media is not only stored. It is composed into controlled presentation structures with lifecycle rules.
 
-### PPDB / admissions presentation
+### SPMB / admissions presentation
 
 Admissions content is controlled from the admin surface through:
 
-- PPDB settings;
+- SPMB settings;
 - open/closed behavior;
 - localized public state;
 - showcase items;
@@ -261,11 +261,11 @@ Routes are split by product area instead of accumulating unrelated behavior in o
 
 ### Account and audit concerns
 
-The application includes dedicated services for account directory behavior, account revision handling, active-session management, audit logging, and PPDB access policy. This keeps account state and operational history from becoming incidental controller logic.
+The application includes dedicated services for account directory behavior, account revision handling, active-session management, audit logging, and SPMB access policy. This keeps account state and operational history from becoming incidental controller logic.
 
 ### Soft-delete and restore behavior
 
-Articles, gallery content, PPDB content, and related presentation records use explicit archive/restore behavior where applicable. Regression coverage verifies replacement candidates and protects unrelated active records from accidental replacement.
+Articles, gallery content, SPMB content, and related presentation records use explicit archive/restore behavior where applicable. Regression coverage verifies replacement candidates and protects unrelated active records from accidental replacement.
 
 ### Regression-first maintenance
 
@@ -281,7 +281,7 @@ The test suite is intentionally broad because the application has many coupled p
 - accessibility-sensitive presentation;
 - article publishing and placement;
 - gallery canonicalization and media placement;
-- PPDB behavior;
+- SPMB behavior;
 - R2/S3-compatible media lifecycle;
 - homepage composition;
 - CSS ownership and stylesheet deferral;

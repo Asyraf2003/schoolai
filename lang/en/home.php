@@ -76,7 +76,7 @@ return [
                 'description' => 'School and family grow together as one team to prepare children for the world without losing their faith and sense of identity.',
                 'cta' => [
                     'label' => 'Begin the Admission Journey',
-                    'href' => '/ppdb',
+                    'href' => '/spmb',
                     'action' => 'admission',
                 ],
                 'focal_position' => 'center 42%',
@@ -169,7 +169,7 @@ return [
         ],
         'cta' => [
             'label' => 'Apply Now',
-            'href' => '/ppdb',
+            'href' => '/spmb',
         ],
         'mobile_open_label' => 'Open menu',
     ],
@@ -238,12 +238,12 @@ return [
         ],
     ],
 
-    'ppdb' => [
+    'spmb' => [
         'title' => 'Apply Now to Al Mustaqbal School',
         'description' => 'New student registration is now easier. Academic information, activities, and the admission process are available in one place.',
         'cta' => [
             'label' => 'Apply Now',
-            'href' => '/ppdb',
+            'href' => '/spmb',
         ],
         'steps' => [
             [
@@ -804,7 +804,7 @@ return [
             ],
             [
                 'label' => 'Admissions',
-                'href' => '/ppdb',
+                'href' => '/spmb',
             ],
         ],
 

@@ -3,7 +3,7 @@
 use App\Enums\AccountRole;
 use App\Models\User;
 use App\Services\ActiveSessionManager;
-use App\Services\PpdbAccess;
+use App\Services\SpmbAccess;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 
@@ -33,7 +33,7 @@ it('renders public pages in all three languages', function (string $locale, stri
     }
 })->with([['id', 'ltr'], ['en', 'ltr'], ['ar', 'rtl']]);
 
-it('links the header to home like the logo plus gallery articles PPDB and login', function (): void {
+it('links the header to home like the logo plus gallery articles SPMB and login', function (): void {
     foreach ([route('home') => '#beranda', route('galeri') => route('home')] as $pageUrl => $expectedHomeHref) {
         $response = $this->withSession(['locale' => 'id'])->get($pageUrl)->assertOk();
         $navigation = $response->viewData('navigation');
@@ -45,8 +45,8 @@ it('links the header to home like the logo plus gallery articles PPDB and login'
                 continue;
             }
 
-            if (($item['type'] ?? null) === 'ppdb') {
-                expect($item['href'])->toBe(route('ppdb'));
+            if (($item['type'] ?? null) === 'spmb') {
+                expect($item['href'])->toBe(route('spmb'));
             } elseif (($item['type'] ?? null) === 'login') {
                 expect($item['href'])->toBe(route('portal.login'));
             } elseif (in_array('home', $item['route_patterns'] ?? [], true)) {
@@ -61,7 +61,7 @@ it('links the header to home like the logo plus gallery articles PPDB and login'
             } elseif ($index === 1) {
                 expect($item['href'])->toBe('#');
                 expect(collect($item['mega']['links'])->pluck('href')->all())
-                    ->toBe([PpdbAccess::TK_FORM_URL, PpdbAccess::SD_FORM_URL, '#', '#']);
+                    ->toBe([SpmbAccess::TK_FORM_URL, SpmbAccess::SD_FORM_URL, '#', '#']);
             } elseif ($index === 4) {
                 expect($item['href'])->toBe($pageUrl === route('home') ? '#kontak' : route('home').'#kontak');
             } else {
@@ -78,7 +78,7 @@ it('links the header to home like the logo plus gallery articles PPDB and login'
 });
 
 it('renders the Contact anchor on the home and public subpage headers', function (string $locale): void {
-    foreach (['home', 'galeri', 'artikel', 'ppdb'] as $routeName) {
+    foreach (['home', 'galeri', 'artikel', 'spmb'] as $routeName) {
         $response = $this->withSession(['locale' => $locale])->get(route($routeName))->assertOk();
         $href = $routeName === 'home' ? '#kontak' : route('home').'#kontak';
         $document = new DOMDocument;
