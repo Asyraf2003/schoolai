@@ -118,6 +118,7 @@ export function createHeroMedia(slides, { onEnded, onAudioBlocked, onFailure }) 
     }
     return {
         sync,
+        activeVideo: index => videos[index] ?? null,
         isVideo: index => Boolean(videos[index]),
         failed: index => failed.has(index),
         retry(index) { failed.delete(index); appliedPolicy = null; },

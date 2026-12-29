@@ -29,10 +29,14 @@ const header = mountHeader(document.querySelector('[data-header]'), {
         else main.removeAttribute('aria-hidden');
     },
 });
+const aboutRoot = document.querySelector('[data-about]');
 hero = mountHero(document.querySelector('[data-hero]'), {
     audioChanged: status => header.setAudio(status),
+    aboutRoot,
 });
-const about = mountAbout(document.querySelector('[data-about]'));
+const about = mountAbout(aboutRoot, {
+    dialogChanged: open => hero.setModalMedia(open),
+});
 const program = mountProgram(document.querySelector('[data-program]'));
 const values = mountValues(document.querySelector('[data-program-values]'));
 const valuesLine = mountValuesLine(document.querySelector('[data-values]'));

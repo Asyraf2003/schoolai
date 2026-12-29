@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHeaderState } from '../../resources/js/sections/header-state.js';
 import { createHeroState } from '../../resources/js/sections/hero-state.js';
+import { heroAudioVolumeForRect, stepVolume } from '../../resources/js/sections/hero-audio.js';
 
 test('Header resets panels at viewport changes and keeps open/focused navigation visible', () => {
     const header = createHeaderState(() => {});
@@ -73,4 +74,50 @@ test('Header uses scroll hysteresis without hiding over the Hero', () => {
     assert.equal(header.snapshot().scrolled, true);
     header.send({ type: 'scroll', y: 24, outsideHero: false });
     assert.equal(header.snapshot().scrolled, false);
+});
+
+test('Hero keeps audio active across landing page while pausing on tab hide, modal video, or mute offscreen', () => {
+    let rendered;
+    const hero = createHeroState({ count: 2, render: value => { rendered = value; } });
+    hero.send({ type: 'audio' });
+    assert.equal(rendered.audio, true);
+    assert.equal(rendered.canPlay, true);
+
+    hero.send({ type: 'environment', values: { inViewport: false } });
+    assert.equal(rendered.canPlay, true);
+    assert.equal(rendered.canAdvance, false);
+
+    hero.send({ type: 'environment', values: { modalMedia: true } });
+    assert.equal(rendered.canPlay, false);
+    hero.send({ type: 'environment', values: { modalMedia: false } });
+    assert.equal(rendered.canPlay, true);
+
+    hero.send({ type: 'environment', values: { visible: false } });
+    assert.equal(rendered.canPlay, false);
+    hero.send({ type: 'environment', values: { visible: true } });
+    assert.equal(rendered.canPlay, true);
+
+    hero.send({ type: 'audio' });
+    assert.equal(rendered.audio, false);
+    assert.equal(rendered.canPlay, false);
+});
+
+test('Hero audio smoothly ducks from 100% to 50% across the Hero-to-About scroll transition', () => {
+    assert.equal(heroAudioVolumeForRect({ top: 0, height: 900 }, { top: 900 }), 1);
+    assert.equal(heroAudioVolumeForRect({ top: -36, height: 900 }, { top: 864 }), 0.98);
+    assert.equal(heroAudioVolumeForRect({ top: -72, height: 900 }, { top: 828 }), 0.96);
+    assert.equal(heroAudioVolumeForRect({ top: -450, height: 900 }, { top: 450 }), 0.75);
+    assert.equal(heroAudioVolumeForRect({ top: -900, height: 900 }, { top: 0 }), 0.5);
+    assert.equal(heroAudioVolumeForRect({ top: -2400, height: 900 }, { top: -1500 }), 0.5);
+
+    let level = 1;
+    const sequence = [level];
+    while (level > 0.5) {
+        level = stepVolume(level, 0.5);
+        sequence.push(level);
+    }
+    assert.deepEqual(sequence.slice(0, 4), [1, 0.98, 0.96, 0.94]);
+    assert.equal(sequence.at(-1), 0.5);
+    assert.equal(sequence.length, 26);
+    assert.equal(stepVolume(0.5, 1), 0.52);
 });
