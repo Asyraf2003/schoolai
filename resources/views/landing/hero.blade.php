@@ -11,7 +11,7 @@
                         alt="{{ $slide['media_alt'] }}" width="1920" height="1080" decoding="async"
                         @if ($loop->first) fetchpriority="high" loading="eager" @else loading="lazy" @endif>
                     @if ($slide['render_type'] === 'video')
-                        <video data-video muted playsinline preload="none" aria-hidden="true" tabindex="-1">
+                        <video data-video data-start-time="10" muted playsinline preload="none" aria-hidden="true" tabindex="-1">
                             <source data-src="{{ $slide['media_url'] }}" type="{{ $slide['video_mime_type'] }}">
                         </video>
                     @endif

@@ -21,6 +21,7 @@ it('preserves one opening video and the V2 sections while articles remain separa
     SpmbSetting::query()->firstOrFail()->update(['registration_url' => null]);
     $response = $this->get(route('home'))->assertOk()->assertSee('id="kontak"', false)
         ->assertSee('id="program"', false)->assertSee(config('media.homepage_hero_video_url'), false)
+        ->assertSee('data-start-time="10"', false)
         ->assertSee(config('media.static.hero_school'), false)->assertDontSee('data-next', false)->assertDontSee('data-previous', false);
     expect($response->viewData('hero')['slides'])->toHaveCount(1);
     expect($response->viewData('hero')['slides'][0]['is_opening'])->toBeTrue();
