@@ -10,17 +10,18 @@ export function isInteractiveClickTarget(target) {
 
 function playTactileClick(context) {
     const now = context.currentTime;
-    const duration = 0.024;
+    const duration = 0.036;
     const master = context.createGain();
     master.gain.setValueAtTime(0.0001, now);
-    master.gain.exponentialRampToValueAtTime(0.085, now + 0.002);
+    master.gain.exponentialRampToValueAtTime(0.95, now + 0.0015);
+    master.gain.exponentialRampToValueAtTime(0.55, now + 0.009);
     master.gain.exponentialRampToValueAtTime(0.0001, now + duration);
     master.connect(context.destination);
 
     const osc = context.createOscillator();
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(920, now);
-    osc.frequency.exponentialRampToValueAtTime(240, now + 0.018);
+    osc.frequency.exponentialRampToValueAtTime(240, now + 0.022);
     osc.connect(master);
     osc.start(now);
     osc.stop(now + duration);
