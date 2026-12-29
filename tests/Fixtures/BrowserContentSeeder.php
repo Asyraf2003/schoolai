@@ -4,7 +4,7 @@ namespace Tests\Fixtures;
 
 use App\Models\Article;
 use App\Models\GalleryItem;
-use App\Models\PpdbSetting;
+use App\Models\SpmbSetting;
 use App\Models\User;
 use App\Services\ActiveSessionManager;
 use Database\Seeders\StoryArticleSeeder;
@@ -33,7 +33,7 @@ final class BrowserContentSeeder extends Seeder
         Article::query()->delete();
         Article::onlyTrashed()->whereIn('slug', ['menjelajah-dunia-digital', 'belajar-nilai-dalam-keseharian', 'berani-mencoba-hal-baru', 'disiplin-dalam-gerak'])->restore();
         $this->call(StoryArticleSeeder::class);
-        PpdbSetting::query()->updateOrCreate(['id' => 1], ['registration_url' => 'https://forms.gle/BrowserFixture']);
+        SpmbSetting::query()->updateOrCreate(['id' => 1], ['registration_url' => 'https://forms.gle/BrowserFixture']);
         $admin = User::query()->firstOrNew(['email' => 'browser-proof@example.test']);
         $admin->forceFill(['name' => 'Browser Proof', 'role' => User::ROLE_ADMIN, 'password' => Str::random(64)])->save();
         $session = app('session')->driver();

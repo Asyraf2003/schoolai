@@ -1,5 +1,5 @@
 <nav class="public-nav" aria-label="{{ __('pages.common.main_nav') }}">
-    @foreach(['home', 'galeri', 'artikel', 'ppdb'] as $page)
+    @foreach(['home', 'galeri', 'artikel', 'spmb'] as $page)
         <a href="{{ route($page) }}" @if(request()->routeIs($page, $page.'.*')) aria-current="page" @endif>{{ __('pages.common.nav.'.$page) }}</a>
     @endforeach
 </nav>

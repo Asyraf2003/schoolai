@@ -53,7 +53,7 @@ jobs:
           done
           cat /tmp/simple-admin-server.log
           exit 1
-      - name: Verify six tiers, locale, forms and PPDB
+      - name: Verify six tiers, locale, forms and SPMB
         env:
           SCHOOLAI_BROWSER_URL: http://127.0.0.1:8000
           PROGRAM_PLAYWRIGHT_MODULE: playwright

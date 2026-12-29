@@ -43,7 +43,7 @@ for (const engine of engines) {
                         href: new URL(link.href).pathname,
                         fits: link.getBoundingClientRect().left >= 0 && link.getBoundingClientRect().right <= innerWidth,
                     }));
-                    assert.equal(cta.href, '/ppdb');
+                    assert.equal(cta.href, '/spmb');
                     assert.equal(cta.background, 'rgba(0, 0, 0, 0)');
                     assert.equal(cta.color, cta.surface === 'light' ? 'rgb(180, 35, 45)' : 'rgb(255, 133, 138)');
                     assert.equal(cta.weight, desktop ? '600' : '400');

@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\Article;
-use App\Models\PpdbSetting;
+use App\Models\SpmbSetting;
 use App\Models\User;
 use Database\Seeders\StoryArticleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -9,7 +9,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 uses(RefreshDatabase::class);
 
 it('renders Coming Soon with the landing header on gallery and article pages in every locale', function (string $locale, string $direction): void {
-    PpdbSetting::query()->updateOrCreate(['id' => 1], ['registration_url' => 'https://forms.gle/RealForm']);
+    SpmbSetting::query()->updateOrCreate(['id' => 1], ['registration_url' => 'https://forms.gle/RealForm']);
 
     foreach (['galeri', 'artikel'] as $route) {
         $this->withSession(['locale' => $locale])->get(route($route))->assertOk()
@@ -38,7 +38,7 @@ it('publishes four original Stories with their own video posters and archives ea
             $this->withSession(['locale' => $locale])->get($article->linkForLocale($locale))->assertOk()
                 ->assertSee(trans('stories.features.'.$index.'.title', [], $locale))
                 ->assertSee($article->contentForLocale($locale), false)
-                ->assertSee('href="'.route('ppdb').'"', false)
+                ->assertSee('href="'.route('spmb').'"', false)
                 ->assertSee('poster="'.$article->cover_thumbnail_url.'"', false);
         }
     }

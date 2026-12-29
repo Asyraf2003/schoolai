@@ -17,7 +17,7 @@ return [
         'label' => 'Menu admin',
         'dashboard' => 'Dasbor',
         'accounts' => 'Akun',
-        'ppdb' => 'PPDB',
+        'spmb' => 'SPMB',
         'artikel' => 'Artikel',
         'galery' => 'Galeri',
         'stats' => 'Statistik',
@@ -87,18 +87,18 @@ return [
             'heading' => 'Dasbor',
             'description' => 'Ringkasan awal untuk pengelolaan situs web sekolah.',
             'empty_title' => 'Dasbor belum tersedia',
-            'empty_description' => 'Nanti area ini bisa diisi ringkasan PPDB, jumlah artikel, aktivitas galeri, dan status konten publik.',
+            'empty_description' => 'Nanti area ini bisa diisi ringkasan SPMB, jumlah artikel, aktivitas galeri, dan status konten publik.',
             'cards' => [
                 ['label' => 'Status Situs Web', 'value' => 'Simulasi publik aktif'],
                 ['label' => 'Modul Aktif', 'value' => 'Navbar, footer, halaman publik'],
                 ['label' => 'Aksi Berikutnya', 'value' => 'Siapkan data admin asli'],
             ],
         ],
-        'ppdb' => [
-            'title' => 'Admin PPDB',
-            'heading' => 'PPDB',
-            'description' => 'Ruang pengelolaan informasi PPDB.',
-            'empty_title' => 'Modul PPDB belum tersedia',
+        'spmb' => [
+            'title' => 'Admin SPMB',
+            'heading' => 'SPMB',
+            'description' => 'Ruang pengelolaan informasi SPMB.',
+            'empty_title' => 'Modul SPMB belum tersedia',
             'empty_description' => 'Nanti bisa berisi data pendaftar, jadwal, dokumen, FAQ, dan tombol publikasi.',
             'cards' => [
                 ['label' => 'Data Pendaftar', 'value' => 'Belum aktif'],

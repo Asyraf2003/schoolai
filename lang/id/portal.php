@@ -8,13 +8,13 @@ return [
         'teacher' => ['title' => 'Dashboard Guru', 'description' => 'Area guru sedang disiapkan.'],
         'student' => ['title' => 'Dashboard Murid', 'description' => 'Area murid sedang disiapkan.'],
     ],
-    'ppdb' => [
-        'description' => 'Pendaftaran peserta didik baru Al Mustaqbal School.',
+    'spmb' => [
+        'description' => 'Pendaftaran murid baru Al Mustaqbal School.',
         'apply' => 'Daftar Sekarang',
-        'information' => 'Informasi PPDB',
+        'information' => 'Informasi SPMB',
     ],
-    'ppdb_closed' => [
+    'spmb_closed' => [
         'title' => 'Pendaftaran saat ini sedang ditutup',
-        'description' => 'Informasi PPDB akan tersedia kembali saat pendaftaran dibuka.',
+        'description' => 'Informasi SPMB akan tersedia kembali saat pendaftaran dibuka.',
     ],
 ];

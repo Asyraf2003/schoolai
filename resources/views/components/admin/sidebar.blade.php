@@ -12,7 +12,7 @@
             <x-admin.nav-item route="admin.accounts.index" icon="users" :active="request()->routeIs('admin.accounts.*', 'admin.dashboard')">Akun</x-admin.nav-item>
             <x-admin.nav-item route="admin.galeri" icon="images" :active="request()->routeIs('admin.galeri*')">Galeri</x-admin.nav-item>
             <x-admin.nav-item route="admin.artikel" icon="article" :active="request()->routeIs('admin.artikel*')">Artikel</x-admin.nav-item>
-            <x-admin.nav-item route="admin.ppdb" icon="link" :active="request()->routeIs('admin.ppdb*')">Link PPDB</x-admin.nav-item>
+            <x-admin.nav-item route="admin.spmb" icon="link" :active="request()->routeIs('admin.spmb*')">Link SPMB</x-admin.nav-item>
         </nav>
     </div>
     <div class="admin-sidebar-footer">

@@ -20,11 +20,11 @@ return [
         'mobile_menu_close' => 'إغلاق القائمة',
         'media_video' => 'فيديو',
         'media_photo' => 'صورة',
-        'whatsapp_url' => 'https://wa.me/6281234567890?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20tentang%20PPDB%20Al%20Mustaqbal%20School',
+        'whatsapp_url' => 'https://wa.me/6281234567890?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20tentang%20SPMB%20Al%20Mustaqbal%20School',
 
         'nav' => [
             'home' => 'الرئيسية',
-            'ppdb' => 'التسجيل والقبول',
+            'spmb' => 'التسجيل والقبول',
             'artikel' => 'المقالات',
             'galeri' => 'المعرض',
             'contact' => 'تواصل معنا',
@@ -47,7 +47,7 @@ return [
         ],
     ],
 
-    'ppdb' => [
+    'spmb' => [
         'title' => 'التسجيل والقبول في Al Mustaqbal School',
         'description' => 'معلومات تجريبية حول التسجيل والقبول في Al Mustaqbal School لمراحل الحضانة والروضة والمرحلة الابتدائية الإسلامية وبرنامج تحفيظ القرآن.',
 

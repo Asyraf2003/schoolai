@@ -2,7 +2,7 @@
 
 use App\Models\Article;
 use App\Models\GalleryItem;
-use App\Models\PpdbSetting;
+use App\Models\SpmbSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 
@@ -24,12 +24,12 @@ it('keeps optional article dates independent of creation and publication schedul
     expect($article->fresh()->published_date)->toBeNull();
 });
 
-it('uses WIB for current gallery and PPDB CRUD timestamps', function (): void {
+it('uses WIB for current gallery and SPMB CRUD timestamps', function (): void {
     $this->travelTo(Carbon::create(2026, 7, 13, 6, 10, 0, 'Asia/Jakarta'));
     $gallery = GalleryItem::create(['type' => 'photo', 'media_url' => 'https://example.com/photo.jpg']);
-    $ppdb = PpdbSetting::query()->firstOrFail();
-    $ppdb->update(['registration_url' => 'https://forms.gle/TimezoneForm']);
-    foreach ([$gallery, $ppdb] as $model) {
+    $spmb = SpmbSetting::query()->firstOrFail();
+    $spmb->update(['registration_url' => 'https://forms.gle/TimezoneForm']);
+    foreach ([$gallery, $spmb] as $model) {
         expect($model->fresh()->updated_at->format('Y-m-d H:i:s P'))->toBe('2026-07-13 06:10:00 +07:00');
     }
 });

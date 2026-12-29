@@ -1,6 +1,9 @@
 @extends('portal.shell')
 
 @section('title', __('app.auth.login.title'))
+@if ($activeRole === 'admin')
+    @section('document_title', 'Al Mustaqbal Official')
+@endif
 
 @section('content')
     <section data-auth-entry>

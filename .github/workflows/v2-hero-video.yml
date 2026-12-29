@@ -51,7 +51,7 @@ jobs:
           php artisan test
           tests/Feature/LandingV2Test.php
           tests/Feature/SimpleArticleCrudTest.php
-          tests/Feature/SimplePpdbLinkTest.php
+          tests/Feature/SimpleSpmbLinkTest.php
       - name: Test existing single-video playback policy
         run: node --test tests/Unit/HeroMediaPolicyRuntime.test.mjs
       - name: Prepare browsers

@@ -18,10 +18,10 @@ it('keeps localized navigation and one reusable media node per submenu', functio
     expect($headers->length)->toBe(1);
     $admission = $dom->query('//header[@data-header]//a[@class="site-header__admission"]');
     expect($admission->length)->toBe(1);
-    expect($admission->item(0)->getAttribute('href'))->toBe(route('ppdb'));
+    expect($admission->item(0)->getAttribute('href'))->toBe(route('spmb'));
     expect($dom->query('.//svg', $admission->item(0))->length)->toBe(0);
     expect($dom->query('//header[@data-header]//ul[@class="site-header__items"]/li[last()]/a[@class="site-header__admission"]')->length)->toBe(1);
-    expect($items[array_key_last($items)]['type'])->toBe('ppdb');
+    expect($items[array_key_last($items)]['type'])->toBe('spmb');
     expect($items[2]['label'])->toBe($galleryLabel);
     expect($media->length)->toBe(count($expected));
     foreach ($expected as $index => $item) {

@@ -12,10 +12,10 @@ on:
       - 'routes/admin/core.php'
       - 'resources/views/portal/**'
       - 'resources/views/auth/login-perspective.blade.php'
-      - 'resources/views/pages/ppdb*.blade.php'
+      - 'resources/views/spmb/*.blade.php'
       - 'lang/*/portal.php'
       - 'tests/Feature/PortalScaffoldTest.php'
-      - 'tests/Feature/PublicAuthAndPpdbAccessTest.php'
+      - 'tests/Feature/PublicAuthAndSpmbAccessTest.php'
       - '.github/workflows/portal-scaffold.yml'
   workflow_dispatch:
 
@@ -47,7 +47,7 @@ jobs:
           cp .env.example .env
           php artisan key:generate
           touch database/database.sqlite
-      - name: Verify portal pages, authentication and PPDB
+      - name: Verify portal pages, authentication and SPMB
         env:
           APP_ENV: testing
           DB_CONNECTION: sqlite
@@ -55,4 +55,4 @@ jobs:
         run: |
           php artisan test --compact \
             tests/Feature/PortalScaffoldTest.php \
-            tests/Feature/PublicAuthAndPpdbAccessTest.php
+            tests/Feature/PublicAuthAndSpmbAccessTest.php

@@ -1,0 +1,60 @@
+html[data-spmb-brochure-open] { overflow: hidden; }
+html[data-spmb-brochure-open] .spmb { z-index: 2; }
+.spmb-brochure[hidden] { display: none; }
+.spmb-brochure {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    color: var(--spmb-ivory);
+    background: #061815;
+}
+.spmb-brochure__back {
+    display: none;
+    place-items: center;
+    inline-size: var(--header-control-size);
+    block-size: var(--header-control-size);
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+html[data-spmb-brochure-open]:not([data-landing-menu-open]) .site-header[data-mode="compact"] .spmb-brochure__back { display: grid; }
+[dir="rtl"] .spmb-brochure__back svg { transform: scaleX(-1); }
+.spmb-brochure__reader {
+    display: grid;
+    place-items: center;
+    overflow: auto;
+    overscroll-behavior: contain;
+    min-block-size: 0;
+    text-align: center;
+}
+.spmb-brochure__reader > :is(.spmb-brochure__image, .spmb-brochure__status, .spmb-brochure__direct) { display: none; }
+.spmb-brochure[data-image-state="loading"] .spmb-brochure__status,
+.spmb-brochure[data-image-state="error"] .spmb-brochure__direct {
+    display: block;
+    margin: 1rem var(--v2-space-page);
+}
+.spmb-brochure[data-image-state="ready"] .spmb-brochure__image {
+    display: block;
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 0;
+    object-fit: contain;
+}
+.spmb-brochure__filters { position: absolute; pointer-events: none; }
+.spmb-snapshot {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    isolation: isolate;
+    overflow: hidden;
+    pointer-events: none;
+    background: #061815;
+    filter: url('#spmb-cloth-twist');
+}
+.spmb-snapshot__main { position: absolute; inset: 0; min-block-size: 0; pointer-events: none; }

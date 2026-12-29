@@ -4,11 +4,11 @@ return [
     'home' => [
         'apply_online_now' => 'التسجيل الإلكتروني',
         'admission_info' => 'معلومات التسجيل والقبول',
-        'ppdb_cta_label' => 'التسجيل للقبول',
-        'ppdb_campaign_eyebrow' => 'التسجيل للطلاب الجدد',
-        'ppdb_campaign_title' => 'بداية رحلة تعليمية هادفة',
-        'ppdb_campaign_description' => 'انضموا إلى المستقبل، ولننمِّ قدرات أبنائنا من خلال تعليم راسخ في القيم الإسلامية.',
-        'ppdb_campaign_link_label' => 'اضغط هنا للتسجيل',
+        'spmb_cta_label' => 'التسجيل للقبول',
+        'spmb_campaign_eyebrow' => 'التسجيل للطلاب الجدد',
+        'spmb_campaign_title' => 'بداية رحلة تعليمية هادفة',
+        'spmb_campaign_description' => 'انضموا إلى المستقبل، ولننمِّ قدرات أبنائنا من خلال تعليم راسخ في القيم الإسلامية.',
+        'spmb_campaign_link_label' => 'اضغط هنا للتسجيل',
         'latest_story_by' => 'اقرأ أحدث قصص المدرسة بقلم :author.',
         'article' => 'مقال',
         'min_read' => 'مدة القراءة :count دقائق',
@@ -17,7 +17,7 @@ return [
         'video' => 'فيديو',
     ],
 
-    'ppdb' => [
+    'spmb' => [
         'register_button' => 'التسجيل الإلكتروني',
         'guide_button' => 'عرض دليل وشروط التسجيل',
         'final_button' => 'سجّل الآن',

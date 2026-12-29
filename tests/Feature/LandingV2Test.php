@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\Article;
-use App\Models\PpdbSetting;
+use App\Models\SpmbSetting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -18,7 +18,7 @@ it('delivers the saved Arabic locale with direction foundation', function (): vo
 
 it('preserves one opening video and the V2 sections while articles remain separate records', function (): void {
     Article::create(['title_id' => 'Cerita Sekolah', 'content_id' => '<p>Isi</p>']);
-    PpdbSetting::query()->firstOrFail()->update(['registration_url' => null]);
+    SpmbSetting::query()->firstOrFail()->update(['registration_url' => null]);
     $response = $this->get(route('home'))->assertOk()->assertSee('id="kontak"', false)
         ->assertSee('id="program"', false)->assertSee(config('media.homepage_hero_video_url'), false)
         ->assertSee(config('media.static.hero_school'), false)->assertDontSee('data-next', false)->assertDontSee('data-previous', false);
@@ -27,11 +27,11 @@ it('preserves one opening video and the V2 sections while articles remain separa
 });
 
 it('opens Admissions Coming Soon from the hero campaign when a Google Form is configured', function (): void {
-    PpdbSetting::query()->firstOrFail()->update(['registration_url' => 'https://forms.gle/V2Form']);
+    SpmbSetting::query()->firstOrFail()->update(['registration_url' => 'https://forms.gle/V2Form']);
     $this->get(route('home'))->assertSee('Begin a Meaningful Learning Journey')
-        ->assertSee('class="hero__copy-action" href="'.route('ppdb').'"', false)
+        ->assertSee('class="hero__copy-action" href="'.route('spmb').'"', false)
         ->assertDontSee('https://forms.gle/V2Form', false)
-        ->assertViewHas('hero', fn (array $hero): bool => $hero['slides'][0]['is_ppdb_campaign'] === true);
+        ->assertViewHas('hero', fn (array $hero): bool => $hero['slides'][0]['is_spmb_campaign'] === true);
 });
 
 it('switches the landing language through the existing route', function (string $locale, string $direction): void {

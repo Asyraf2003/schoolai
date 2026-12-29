@@ -3,8 +3,8 @@
 use App\Models\Article;
 use App\Models\Concerns\AuditsAdminChanges;
 use App\Models\GalleryItem;
-use App\Models\PpdbSetting;
 use App\Models\SecurityAuditLog;
+use App\Models\SpmbSetting;
 use App\Models\User;
 use App\Services\AuditLogger;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -47,7 +47,7 @@ it('attaches the audit concern to every admin content model', function (): void 
     $models = [
         Article::class,
         GalleryItem::class,
-        PpdbSetting::class,
+        SpmbSetting::class,
     ];
 
     foreach ($models as $model) {

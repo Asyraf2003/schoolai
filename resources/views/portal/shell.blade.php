@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @php
+        $seoDocumentTitle = trim(strip_tags($__env->yieldContent('document_title')));
         $seoIsArticle = request()->routeIs('artikel.native') && isset($article) && $article instanceof \App\Models\Article;
         $seoIsListing = request()->routeIs('artikel', 'galeri');
         $seoPageLabel = $seoIsArticle
@@ -23,7 +24,7 @@
             : ($seoIsListing ? route(request()->routeIs('galeri') ? 'galeri' : 'artikel').($seoListingPage > 1 ? '?page='.$seoListingPage : '') : null);
     @endphp
     @include('partials.seo-head', [
-        'seoTitle' => $seoPageLabel.' · Al Mustaqbal School',
+        'seoTitle' => $seoDocumentTitle !== '' ? $seoDocumentTitle : $seoPageLabel.' · Al Mustaqbal School',
         'seoDescription' => $seoPageDescription,
         'seoCanonical' => $seoCanonical,
         'seoIndexable' => $seoIsArticle || $seoIsListing,
