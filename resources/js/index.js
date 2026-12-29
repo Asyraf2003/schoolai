@@ -5,6 +5,7 @@ import { mountFooterHover } from './sections/footer-hover.js';
 import { mountGallery } from './sections/gallery.js';
 import { mountScrollPacing } from './sections/scroll-pacing.js';
 import { mountScrollIndicator } from './sections/scroll-indicator.js';
+import { mountClickSound } from './sections/click-sound.js';
 import { mountCursor } from './sections/cursor.js';
 import { mountHeader } from './sections/header.js';
 import { mountHero } from './sections/hero.js';
@@ -17,6 +18,7 @@ import { mountSectionHeading } from './sections/section-heading.js';
 
 // Composition root wires ports; each component owns its state and DOM.
 const cursor = mountCursor();
+const clickSound = mountClickSound();
 const scrollIndicator = mountScrollIndicator(document.querySelector('[data-scroll-indicator]'));
 let hero;
 const main = document.querySelector('main');
@@ -58,6 +60,7 @@ window.addEventListener('pagehide', event => {
     footerHover.suspend();
     scrollIndicator.suspend();
     scrollPacing.suspend();
+    clickSound.suspend();
     if (!event.persisted) { gallery.dispose(); testimonials.dispose(); storiesHeading.dispose(); storiesMedia.dispose(); storiesEdgeHeading.dispose(); footerHover.dispose(); }
     hero.suspend();
     about.suspend();
@@ -70,6 +73,6 @@ window.addEventListener('pagehide', event => {
     if (!event.persisted) values.dispose();
     if (!event.persisted) valuesLine.dispose();
     if (!event.persisted) valuesCards.dispose();
-    if (!event.persisted) { header.dispose(); hero.dispose(); cursor.dispose(); scrollIndicator.dispose(); scrollPacing.dispose(); }
+    if (!event.persisted) { header.dispose(); hero.dispose(); cursor.dispose(); clickSound.dispose(); scrollIndicator.dispose(); scrollPacing.dispose(); }
 });
-window.addEventListener('pageshow', () => { gallery.resume(); testimonials.resume(); storiesHeading.resume(); storiesMedia.resume(); storiesEdgeHeading.resume(); footerHover.resume(); scrollIndicator.resume(); scrollPacing.resume(); hero.resume(); about.resume(); program.resume(); values.resume(); valuesLine.resume(); valuesCards.resume(); });
+window.addEventListener('pageshow', () => { gallery.resume(); testimonials.resume(); storiesHeading.resume(); storiesMedia.resume(); storiesEdgeHeading.resume(); footerHover.resume(); scrollIndicator.resume(); scrollPacing.resume(); clickSound.resume(); hero.resume(); about.resume(); program.resume(); values.resume(); valuesLine.resume(); valuesCards.resume(); });

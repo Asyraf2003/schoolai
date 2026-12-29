@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createHeaderState } from '../../resources/js/sections/header-state.js';
 import { createHeroState } from '../../resources/js/sections/hero-state.js';
 import { heroAudioVolumeForRect, stepVolume } from '../../resources/js/sections/hero-audio.js';
+import { isInteractiveClickTarget } from '../../resources/js/sections/click-sound.js';
 
 test('Header resets panels at viewport changes and keeps open/focused navigation visible', () => {
     const header = createHeaderState(() => {});
@@ -120,4 +121,16 @@ test('Hero audio smoothly ducks from 100% to 50% across the Hero-to-About scroll
     assert.equal(sequence.at(-1), 0.5);
     assert.equal(sequence.length, 26);
     assert.equal(stepVolume(0.5, 1), 0.52);
+});
+
+test('Click sound targets only enabled interactive controls', () => {
+    const enabledButton = { disabled: false, getAttribute: () => null };
+    const disabledButton = { disabled: true, getAttribute: () => null };
+    const ariaDisabledLink = { disabled: false, getAttribute: name => (name === 'aria-disabled' ? 'true' : null) };
+
+    assert.equal(isInteractiveClickTarget({ closest: () => enabledButton }), true);
+    assert.equal(isInteractiveClickTarget({ closest: () => disabledButton }), false);
+    assert.equal(isInteractiveClickTarget({ closest: () => ariaDisabledLink }), false);
+    assert.equal(isInteractiveClickTarget({ closest: () => null }), false);
+    assert.equal(isInteractiveClickTarget(null), false);
 });
